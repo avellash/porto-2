@@ -127,6 +127,47 @@ button {
     cursor: pointer;
 }
 
+/* ========================================
+   LANGUAGE SWITCH
+   Tombol pergantian bahasa EN dan ID
+======================================== */
+
+.language-switch {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 9px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+}
+
+.language-btn {
+    padding: 4px 7px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.language-btn:hover {
+    color: var(--pink-dark);
+}
+
+/* Bahasa yang sedang dipilih */
+.language-btn.active {
+    color: var(--white);
+    background: var(--pink-dark);
+}
+
+.language-switch span {
+    color: var(--border);
+    font-size: 0.8rem;
+}
 
 /* ==================================================
    3. HOME / HERO SECTION
@@ -926,6 +967,14 @@ button {
     .nav-menu li a {
         display: block;
         padding: 11px 0;
+    }
+    /* Posisi tombol bahasa pada menu mobile */
+    .language-item {
+        padding-top: 8px;
+    }
+
+    .language-switch {
+        width: fit-content;
     }
 
     /* Hero berubah menjadi satu kolom */

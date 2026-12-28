@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,12 +26,27 @@
             </button>
 
             <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#home" data-i18n="navHome">Home</a></li>
+                <li><a href="#about" data-i18n="navAbout">About</a></li>
+                <li><a href="#education" data-i18n="navEducation">Education</a></li>
+                <li><a href="#skills" data-i18n="navSkills">Skills</a></li>
+                <li><a href="#projects" data-i18n="navProjects">Projects</a></li>
+                <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+                <li class="language-item">
+                    <div class="language-switch">
+                        <button type="button" class="language-btn active"
+                                data-lang="en" aria-pressed="true">
+                            EN
+                        </button>
+
+                        <span>|</span>
+
+                        <button type="button" class="language-btn"
+                                data-lang="id" aria-pressed="false">
+                            ID
+                        </button>
+                    </div>
+                </li>
             </ul>
         </nav>
     </header>
@@ -45,18 +59,18 @@
             <div class="hero-container">
 
                 <div class="hero-content">
-                    <span class="hero-subtitle">
+                    <span class="hero-subtitle" data-i18n="heroSubtitle">
                         ✿ WELCOME TO MY PORTFOLIO ✿
                     </span>
 
-                    <h1>
+                    <h1 data-i18n-html="heroTitle">
                         Hello, I'm
                         <span>Avella.</span>
                     </h1>
 
-                    <h2>Informatics Student</h2>
+                    <h2 data-i18n="heroRole">Informatics Student</h2>
 
-                    <p class="hero-description">
+                    <p class="hero-description" data-i18n-html="heroDescription">
                         I'm <strong>Avella Salsabella Hermawan</strong>,
                         but you can call me <strong>Avella</strong>.
                         I'm currently a student at
@@ -65,15 +79,16 @@
                         new things, exploring technology, and
                         creating fun projects along the way.
                         Welcome to my little corner of the internet! ♡
-
                     </p>
 
                     <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-primary">
+                        <a href="#projects" class="btn btn-primary"
+                        data-i18n="heroButton1">
                             Explore My Works
                         </a>
 
-                        <a href="#about" class="btn btn-secondary">
+                        <a href="#about" class="btn btn-secondary"
+                        data-i18n="heroButton2">
                             About Me
                         </a>
                     </div>
@@ -90,13 +105,15 @@
                     </div>
 
                     <div class="image-caption">
-                        <span>♡</span> a little piece of me
+                        <span>♡</span>
+                        <span data-i18n="heroCaption">a little piece of me</span>
                     </div>
                 </div>
 
             </div>
 
-            <div class="hero-bottom-decoration">
+            <div class="hero-bottom-decoration"
+                data-i18n="heroDecoration">
                 growing through creativity & technology ✿
             </div>
         </section>
@@ -105,9 +122,15 @@
         <!-- ABOUT SECTION -->
         <section class="about section" id="about">
             <div class="section-heading">
-                <span class="section-subtitle">GET TO KNOW ME</span>
-                <h2>A Little About Me</h2>
-                <p>Some things about the person behind this portfolio.</p>
+                <span class="section-subtitle" data-i18n="aboutSubtitle">
+                    GET TO KNOW ME
+                </span>
+
+                <h2 data-i18n="aboutTitle">A Little About Me</h2>
+
+                <p data-i18n="aboutDescription">
+                    Some things about the person behind this portfolio.
+                </p>
             </div>
 
             <div class="about-container">
@@ -119,37 +142,39 @@
                 </div>
 
                 <div class="about-content">
-                    <h3>Hello there! <span>♡</span></h3>
+                    <h3 data-i18n-html="aboutHello">
+                        Hello there! <span>♡</span>
+                    </h3>
 
                     <div class="about-info">
                         <div class="info-item">
-                            <span>Name</span>
+                            <span data-i18n="aboutName">Name</span>
                             <strong>Avella Salsabella Hermawan</strong>
                         </div>
 
                         <div class="info-item">
-                            <span>Nickname</span>
+                            <span data-i18n="aboutNickname">Nickname</span>
                             <strong>Avella / Avel / Vella / Ella</strong>
                         </div>
 
                         <div class="info-item">
-                            <span>Place of Birth</span>
+                            <span data-i18n="aboutBirth">Place of Birth</span>
                             <strong>Malang, Jawa Timur</strong>
                         </div>
 
                         <div class="info-item">
-                            <span>Currently Living</span>
+                            <span data-i18n="aboutLiving">Currently Living</span>
                             <strong>Samarinda</strong>
                         </div>
     
                         <div class="info-item">
-                            <span>Interests</span>
+                            <span data-i18n="aboutInterests">Interests</span>
                             <strong>Machine Learning & Cyber Security</strong>
                         </div>
                     </div>
 
                     <!-- Paragraf Perkenalan -->
-                    <p>
+                    <p data-i18n="aboutParagraph1">
                         I'm an Informatics student who enjoys exploring technology and
                         discovering how things work behind the scenes. I like learning
                         new concepts, experimenting with different tools, and challenging
@@ -157,7 +182,7 @@
                         and create meaningful solutions.
                     </p>
 
-                    <p>
+                    <p data-i18n-html="aboutParagraph2">
                         I'm particularly interested in <strong>Machine Learning,
                         Artificial Intelligence (AI), and Cyber Security</strong>.
                         I'm curious about how machines can learn from data, how AI can
@@ -166,7 +191,7 @@
                         and deepen my knowledge in these fields.
                     </p>
 
-                    <p>
+                    <p data-i18n="aboutParagraph3">
                         This portfolio is a collection of my learning journey, projects,
                         and experiences as I continue to grow in the world of technology.
                         I'm always open to learning new things, exploring new possibilities,
@@ -186,9 +211,15 @@
 
             <!-- Judul Section -->
             <div class="section-heading">
-                <span class="section-subtitle">MY JOURNEY</span>
-                <h2>Education History</h2>
-                <p>A little look at my educational journey.</p>
+                <span class="section-subtitle" data-i18n="educationSubtitle">
+                    MY JOURNEY
+                </span>
+
+                <h2 data-i18n="educationTitle">Education History</h2>
+
+                <p data-i18n="educationDescription">
+                    A little look at my educational journey.
+                </p>
             </div>
 
             <!-- Timeline Pendidikan -->
@@ -201,7 +232,7 @@
                         <div class="education-details">
                             <span class="education-year">2010 - 2012</span>
                             <h4>RA PERWANIDA 1</h4>
-                            <p>Kindergarten</p>
+                            <p data-i18n="kindergarten">Kindergarten</p>
                         </div>
                     </div>
 
@@ -211,7 +242,7 @@
                         <div class="education-details">
                             <span class="education-year">2012 - 2018</span>
                             <h4>MIN 1 Malang</h4>
-                            <p>Elementary School</p>
+                            <p data-i18n="elementary">Elementary School</p>
                         </div>
                     </div>
 
@@ -221,7 +252,7 @@
                         <div class="education-details">
                             <span class="education-year">2018 - 2021</span>
                             <h4>MTsN 5 Malang</h4>
-                            <p>Junior High School</p>
+                            <p data-i18n="juniorHigh">Junior High School</p>
                         </div>
                     </div>
 
@@ -231,7 +262,7 @@
                         <div class="education-details">
                             <span class="education-year">2021 - 2021</span>
                             <h4>MAN 3 Malang</h4>
-                            <p>Senior High School</p>
+                            <p data-i18n="seniorHigh">Senior High School</p>
                         </div>
                     </div>
 
@@ -241,7 +272,7 @@
                         <div class="education-details">
                             <span class="education-year">2022 - 2024</span>
                             <h4>SMAN 5 Samarinda</h4>
-                            <p>Senior High School</p>
+                            <p data-i18n="seniorHigh">Senior High School</p>
                         </div>
                     </div>
 
@@ -251,10 +282,9 @@
                         <div class="education-details">
                             <span class="education-year">2024 - now</span>
                             <h4>Universitas Mulawarman</h4>
-                            <p>University - Informatics</p>
+                            <p data-i18n="university">University - Informatics</p>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>
@@ -263,9 +293,15 @@
         <!-- SKILLS SECTION -->
         <section class="skills section" id="skills">
             <div class="section-heading">
-                <span class="section-subtitle">WHAT I CAN DO</span>
-                <h2>My Skills</h2>
-                <p>Technologies and tools I've been learning.</p>
+                <span class="section-subtitle" data-i18n="skillsSubtitle">
+                    WHAT I CAN DO
+                </span>
+
+                <h2 data-i18n="skillsTitle">My Skills</h2>
+
+                <p data-i18n="skillsDescription">
+                    Technologies and tools I've been learning.
+                </p>
             </div>
 
             <div class="skills-container">
@@ -273,37 +309,37 @@
                 <div class="skill-card">
                     <span class="skill-icon">🌷</span>
                     <h3>HTML</h3>
-                    <p>Building the structure of websites.</p>
+                    <p data-i18n="skillHTML">Building the structure of websites.</p>
                 </div>
 
                 <div class="skill-card">
                     <span class="skill-icon">🌸</span>
                     <h3>CSS</h3>
-                    <p>Styling and designing web pages.</p>
+                    <p data-i18n="skillCSS">Styling and designing web pages.</p>
                 </div>
 
                 <div class="skill-card">
                     <span class="skill-icon">🌼</span>
                     <h3>JavaScript</h3>
-                    <p>Adding interactions to websites.</p>
+                    <p data-i18n="skillJS">Adding interactions to websites.</p>
                 </div>
 
                 <div class="skill-card">
                     <span class="skill-icon">🌺</span>
                     <h3>TensorFlow & Keras</h3>
-                    <p>Building and training custom CNN models.</p>
+                    <p data-i18n="skillTensorFlow">Building and training custom CNN models.</p>
                 </div>
 
                 <div class="skill-card">
                     <span class="skill-icon">🌻</span>
                     <h3>Python</h3>
-                    <p>Exploring programming and data.</p>
+                    <p data-i18n="skillPython">Exploring programming and data.</p>
                 </div>
 
                 <div class="skill-card">
                     <span class="skill-icon">🪻</span>
                     <h3>Flutter</h3>
-                    <p>Creating mobile application interfaces.</p>
+                    <p data-i18n="skillFlutter">Creating mobile application interfaces.</p>
                 </div>
 
             </div>
@@ -312,9 +348,15 @@
         <!-- PROJECTS SECTION -->
         <section class="projects section" id="projects">
             <div class="section-heading">
-                <span class="section-subtitle">MY CREATIVE JOURNEY</span>
-                <h2>Featured Projects</h2>
-                <p>A collection of projects I've worked on.</p>
+                <span class="section-subtitle" data-i18n="projectsSubtitle">
+                    MY CREATIVE JOURNEY
+                </span>
+
+                <h2 data-i18n="projectsTitle">Featured Projects</h2>
+
+                <p data-i18n="projectsDescription">
+                    A collection of projects I've worked on.
+                </p>
             </div>
 
             <div class="projects-container">
@@ -327,19 +369,19 @@
                     </div>
 
                     <div class="project-content">
-                        <span class="project-category">
+                        <span class="project-category" data-i18n="categoryML">
                             Machine Learning
                         </span>
 
                         <h3>Citra CNN</h3>
 
-                        <p>
+                        <p data-i18n="projectCNN">
                             A web-based image classification project
                             that uses Convolutional Neural Network
                             (CNN) technology.
                         </p>
 
-                        <a href="https://klasifikasi-kucing-anjing-ak6j5vfijsaatfj28yaktk.streamlit.app/" class="project-link">
+                        <a href="https://klasifikasi-kucing-anjing-ak6j5vfijsaatfj28yaktk.streamlit.app/" class="project-link" data-i18n="viewProject">
                             View Project →
                         </a>
                     </div>
@@ -354,19 +396,19 @@
                     </div>
 
                     <div class="project-content">
-                        <span class="project-category">
+                        <span class="project-category" data-i18n="categoryWeb">
                             Web Development
                         </span>
 
                         <h3>I-LAND 2 Website</h3>
 
-                        <p>
+                        <p data-i18n="projectILAND">
                             A fan-made website featuring participant
                             profiles, performances, songs, and
                             information about the survival show.
                         </p>
 
-                        <a href="https://avellash.github.io/iland2_info/" class="project-link">
+                        <a href="https://avellash.github.io/iland2_info/" class="project-link" data-i18n="viewProject">
                             View Project →
                         </a>
                     </div>
@@ -381,19 +423,19 @@
                     </div>
 
                     <div class="project-content">
-                        <span class="project-category">
+                        <span class="project-category" data-i18n="categoryApp">
                             App Development
                         </span>
 
                         <h3>I-Stage</h3>
 
-                        <p>
+                        <p data-i18n="projectIStage">
                             A mobile application project developed
                             as part of my learning journey in
                             application development.
                         </p>
 
-                        <a href="https://github.com/avellash/POSTTEST_MOBILE" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/avellash/POSTTEST_MOBILE" class="project-link" target="_blank" rel="noopener noreferrer" data-i18n="viewSource">
                             View Source Code →
                         </a>
                     </div>
@@ -407,19 +449,19 @@
                     </div>
 
                     <div class="project-content">
-                        <span class="project-category">
+                        <span class="project-category" data-i18n="categoryEcommerce">
                             E-Commerce
                         </span>
 
                         <h3>ILLIT Album Store</h3>
 
-                        <p>
+                        <p data-i18n="projectILLIT">
                             An album store project inspired by ILLIT,
                             featuring album collections and a shopping
                             experience for fans.
                         </p>
 
-                        <a href="https://github.com/apela-la/Illit_Album_Store" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/apela-la/Illit_Album_Store" class="project-link" target="_blank" rel="noopener noreferrer" data-i18n="viewSource">
                             View Source Code →
                         </a>
                     </div>
@@ -433,25 +475,27 @@
         <section class="contact section" id="contact">
             <div class="contact-container">
 
-                <span class="section-subtitle">
+                <span class="section-subtitle" data-i18n="contactSubtitle">
                     LET'S CONNECT
                 </span>
 
-                <h2>Let's Stay in Touch!</h2>
+                <h2 data-i18n="contactTitle">
+                    Let's Stay in Touch!
+                </h2>
 
-                <p>
+                <p data-i18n="contactDescription">
                     Have something to share or just want to say hello?
                     Feel free to reach out. I'd love to hear from you!
                 </p>
 
                 <div class="contact-email">
-                    <span>Email Me</span>
+                    <span data-i18n="contactEmail">Email Me</span>
 
                     <a href="mailto:avellash.tik@gmail.com"
-                    class="btn btn-primary">
+                    class="btn btn-primary"
+                    data-i18n="contactButton">
                         Say Hello ♡
                     </a>
-                </div>
 
                 <div class="social-links">
                     <a href="https://github.com/avellash" target="_blank" rel="noopener noreferrer">
@@ -475,11 +519,13 @@
 
     <!-- FOOTER -->
     <footer class="footer">
-        <p>
+        <p data-i18n="footerMade">
             Made with <span>♡</span> by Avella
         </p>
 
-        <p>© 2026 All Rights Reserved.</p>
+        <p data-i18n="footerCopyright">
+            © 2026 All Rights Reserved.
+        </p>
     </footer>
 
 

@@ -1,1542 +1,1836 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal portfolio of Avella, an Informatics student.">
-    <title>Avella | Personal Portfolio</title>
 
-    <!-- Google Fonts -->
+    <title>Avella | My Portfolio</title>
+
+    <!-- Font dari Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- CSS -->
+    <!-- GSAP Animation Library -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+    <!-- File CSS utama -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
     <!-- ========================================
-        BLOOMING GARDEN LOADING SCREEN
-    ======================================== -->
+         1. LOADING SCREEN
+         Tampilan awal sebelum taman ditampilkan
+    ========================================= -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="loading-flower">🌸</div>
+            <h2>Preparing Your Garden...</h2>
+            <p>Something lovely is growing ♡</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
 
-    <div class="garden-loader" id="garden-loader">
 
-        <div class="loader-content">
+    <!-- ========================================
+         2. EFEK DEKORASI
+         Tempat kelopak bunga dan efek kecil
+    ========================================= -->
+    <div id="petal-container"></div>
+    <div id="sparkle-container"></div>
 
-            <!-- Bunga mekar -->
-            <div class="bloom-flower">
-                <span class="bloom-petal petal-one"></span>
-                <span class="bloom-petal petal-two"></span>
-                <span class="bloom-petal petal-three"></span>
-                <span class="bloom-petal petal-four"></span>
-                <span class="bloom-petal petal-five"></span>
-                <span class="bloom-petal petal-six"></span>
-                <span class="bloom-center"></span>
+
+    <!-- ========================================
+         3. NAVBAR
+         Menampilkan identitas dan progres level
+    ========================================= -->
+    <header class="navbar">
+        <div class="nav-logo">
+            <span class="logo-flower">✿</span>
+            <span>AVELLA</span>
+        </div>
+
+        <div class="nav-progress">
+            <div class="progress-info">
+                <span id="current-section">About</span>
+                <span id="progress-count">01 / 06</span>
             </div>
 
-            <!-- Kelopak berguguran -->
-            <div class="falling-petals" aria-hidden="true">
-                <span class="fall-petal fall-one">✿</span>
-                <span class="fall-petal fall-two">❀</span>
-                <span class="fall-petal fall-three">✿</span>
-                <span class="fall-petal fall-four">❀</span>
-                <span class="fall-petal fall-five">✿</span>
-                <span class="fall-petal fall-six">❀</span>
-                <span class="fall-petal fall-seven">✿</span>
-                <span class="fall-petal fall-eight">❀</span>
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ========================================
+         4. HALAMAN UTAMA
+         Sambutan dan petunjuk navigasi
+    ========================================= -->
+    <main class="main-container">
+
+        <section class="welcome-section">
+            <div class="welcome-decoration">✿</div>
+
+            <p class="welcome-subtitle">A Little Garden of My Journey</p>
+
+            <h1>Selamat Datang di <span>Portofolio Saya!</span></h1>
+
+            <p class="welcome-description">
+                Jelajahi perjalanan dan karya saya melalui taman kecil ini.
+                Setiap bunga menyimpan cerita yang berbeda.
+            </p>
+
+            <div class="guide-note">
+                <span>🐝</span>
+                <p>
+                    Mulai dari bunga pertama, ya!
+                    Buka setiap bagian secara berurutan.
+                    Setelah terbuka, kamu bebas mengunjunginya kembali.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- ========================================
+             5. GARDEN MAP
+             Peta taman berisi enam bagian portofolio
+        ========================================= -->
+        <section class="garden-section">
+
+            <div class="garden-heading">
+                <span>୨୧</span>
+                <h2>Explore My Garden</h2>
+                <span>୨୧</span>
             </div>
 
-            <!-- Tulisan -->
-            <div class="loader-text">
-                <h2>Blooming...</h2>
-                <p>A little world is growing ♡</p>
-            </div>
+            <div class="garden-map" id="garden-map">                
+                <!-- ========================================
+                    BENTUK DASAR RUMPUT SVG
+                    Digunakan ulang untuk semua rumpun
+                ======================================== -->
 
-            <!-- Progress bar -->
-            <div class="loader-progress">
-                <span></span>
+                <svg width="0" height="0"
+                    style="position: absolute;"
+                    aria-hidden="true">
+
+                    <defs>
+
+                        <!-- Simbol bunga kecil -->
+                        <g id="flower-shape">
+                            <path d="M0 8 Q-2 20 0 28"
+                                stroke="#729D68"
+                                stroke-width="2"
+                                fill="none"/>
+
+                            <circle cx="0" cy="-5" r="4.5" fill="var(--flower-color, #F5AFCB)"/>
+                            <circle cx="-7" cy="0" r="4.5" fill="var(--flower-color, #F5AFCB)"/>
+                            <circle cx="7" cy="0" r="4.5" fill="var(--flower-color, #F5AFCB)"/>
+                            <circle cx="-4" cy="7" r="4.5" fill="var(--flower-color, #F5AFCB)"/>
+                            <circle cx="4" cy="7" r="4.5" fill="var(--flower-color, #F5AFCB)"/>
+                            <circle cx="0" cy="2" r="3.5" fill="#F9D36B"/>
+                        </g>
+
+                        <g id="grass-shape">
+
+                            <!-- Tanah kecil -->
+                            <ellipse cx="100" cy="137" rx="78" ry="10"
+                                    fill="#A8B982" opacity="0.4"/>
+
+                            <!-- Rumput bagian belakang -->
+                            <g class="grass-back">
+                                <path d="M95 135 Q45 85 43 48 Q80 75 95 135Z"
+                                    fill="#91B77B"/>
+                                <path d="M105 135 Q145 75 165 57 Q155 105 105 135Z"
+                                    fill="#86AD72"/>
+                                <path d="M100 135 Q75 65 85 25 Q110 75 100 135Z"
+                                    fill="#A6C78A"/>
+                            </g>
+
+                            <!-- Rumput bagian depan -->
+                            <g class="grass-front">
+                                <path d="M90 135 Q25 105 20 78 Q65 85 90 135Z"
+                                    fill="#739F68"/>
+                                <path d="M100 135 Q100 65 125 35 Q130 90 100 135Z"
+                                    fill="#8FB77B"/>
+                                <path d="M110 135 Q160 100 180 88 Q165 125 110 135Z"
+                                    fill="#A6C98B"/>
+                                <path d="M98 135 Q65 100 65 68 Q95 90 98 135Z"
+                                    fill="#B4CF91"/>
+                            </g>
+
+                            <!-- Bunga pink -->
+                            <use href="#flower-shape"
+                                class="grass-flower"
+                                x="45" y="72"
+                                style="--flower-color: #F5AFCB"/>
+
+                            <!-- Bunga lavender -->
+                            <use href="#flower-shape"
+                                class="grass-flower"
+                                x="110" y="65"
+                                style="--flower-color: #BCA4E8"/>
+
+                        </g>
+                    </defs>
+                </svg>
+
+
+                <!-- Rumput tambahan di area kanan bawah -->
+                <svg class="grass-decoration grass-2" viewBox="0 0 200 150">
+                    <ellipse cx="100" cy="137" rx="78" ry="10" fill="#A8B982" opacity=".4"/>
+                    <g class="grass-back">
+                        <path d="M95 135 Q45 85 43 48 Q80 75 95 135Z" fill="#91B77B"/>
+                        <path d="M105 135 Q145 75 165 57 Q155 105 105 135Z" fill="#86AD72"/>
+                        <path d="M100 135 Q75 65 85 25 Q110 75 100 135Z" fill="#A6C78A"/>
+                    </g>
+                    <g class="grass-front">
+                        <path d="M90 135 Q25 105 20 78 Q65 85 90 135Z" fill="#739F68"/>
+                        <path d="M100 135 Q100 65 125 35 Q130 90 100 135Z" fill="#8FB77B"/>
+                        <path d="M110 135 Q160 100 180 88 Q165 125 110 135Z" fill="#A6C98B"/>
+                    </g>
+                </svg>
+
+                <!-- Rumput kecil di bagian kiri tengah -->
+                <svg class="grass-decoration grass-3" viewBox="0 0 200 150">
+                    <ellipse cx="100" cy="137" rx="78" ry="10" fill="#A8B982" opacity=".4"/>
+                    <g class="grass-back">
+                        <path d="M95 135 Q45 85 43 48 Q80 75 95 135Z" fill="#91B77B"/>
+                        <path d="M105 135 Q145 75 165 57 Q155 105 105 135Z" fill="#86AD72"/>
+                        <path d="M100 135 Q75 65 85 25 Q110 75 100 135Z" fill="#A6C78A"/>
+                    </g>
+                    <g class="grass-front">
+                        <path d="M90 135 Q25 105 20 78 Q65 85 90 135Z" fill="#739F68"/>
+                        <path d="M100 135 Q100 65 125 35 Q130 90 100 135Z" fill="#8FB77B"/>
+                        <path d="M110 135 Q160 100 180 88 Q165 125 110 135Z" fill="#A6C98B"/>
+                    </g>
+                </svg>
+
+                <!-- Rumput kecil di bagian kanan atas -->
+                <svg class="grass-decoration grass-4" viewBox="0 0 200 150">
+                    <ellipse cx="100" cy="137" rx="78" ry="10" fill="#A8B982" opacity=".4"/>
+                    <g class="grass-back">
+                        <path d="M95 135 Q45 85 43 48 Q80 75 95 135Z" fill="#91B77B"/>
+                        <path d="M105 135 Q145 75 165 57 Q155 105 105 135Z" fill="#86AD72"/>
+                        <path d="M100 135 Q75 65 85 25 Q110 75 100 135Z" fill="#A6C78A"/>
+                    </g>
+                    <g class="grass-front">
+                        <path d="M90 135 Q25 105 20 78 Q65 85 90 135Z" fill="#739F68"/>
+                        <path d="M100 135 Q100 65 125 35 Q130 90 100 135Z" fill="#8FB77B"/>
+                        <path d="M110 135 Q160 100 180 88 Q165 125 110 135Z" fill="#A6C98B"/>
+                    </g>
+                </svg>
+
+                <!-- Rumput kecil di bagian kiri atas -->
+                <svg class="grass-decoration grass-5" viewBox="0 0 200 150">
+                    <ellipse cx="100" cy="137" rx="78" ry="10" fill="#A8B982" opacity=".4"/>
+                    <g class="grass-back">
+                        <path d="M95 135 Q45 85 43 48 Q80 75 95 135Z" fill="#91B77B"/>
+                        <path d="M105 135 Q145 75 165 57 Q155 105 105 135Z" fill="#86AD72"/>
+                        <path d="M100 135 Q75 65 85 25 Q110 75 100 135Z" fill="#A6C78A"/>
+                    </g>
+                    <g class="grass-front">
+                        <path d="M90 135 Q25 105 20 78 Q65 85 90 135Z" fill="#739F68"/>
+                        <path d="M100 135 Q100 65 125 35 Q130 90 100 135Z" fill="#8FB77B"/>
+                        <path d="M110 135 Q160 100 180 88 Q165 125 110 135Z" fill="#A6C98B"/>
+                    </g>
+                </svg>
+
+                <!-- Rumput kanan atas -->
+                <svg class="grass-decoration grass-top-right"
+                    viewBox="0 0 200 150"
+                    xmlns="http://www.w3.org/2000/svg">
+
+                    <ellipse cx="100" cy="137" rx="78" ry="10"
+                            fill="#A8B982" opacity=".4"/>
+
+                    <g class="grass-back">
+                        <path d="M95 135 Q45 85 43 48 Q80 75 95 135Z" fill="#91B77B"/>
+                        <path d="M105 135 Q145 75 165 57 Q155 105 105 135Z" fill="#86AD72"/>
+                        <path d="M100 135 Q75 65 85 25 Q110 75 100 135Z" fill="#A6C78A"/>
+                    </g>
+
+                    <g class="grass-front">
+                        <path d="M90 135 Q25 105 20 78 Q65 85 90 135Z" fill="#739F68"/>
+                        <path d="M100 135 Q100 65 125 35 Q130 90 100 135Z" fill="#8FB77B"/>
+                        <path d="M110 135 Q160 100 180 88 Q165 125 110 135Z" fill="#A6C98B"/>
+                    </g>
+                </svg>
+
+                <!-- Rumput tengah agak kanan -->
+                <svg class="grass-decoration grass-middle-right"
+                    viewBox="0 0 200 150"
+                    xmlns="http://www.w3.org/2000/svg">
+
+                    <ellipse cx="100" cy="137" rx="78" ry="10"
+                            fill="#A8B982" opacity=".4"/>
+
+                    <g class="grass-back">
+                        <path d="M95 135 Q45 85 43 48 Q80 75 95 135Z" fill="#91B77B"/>
+                        <path d="M105 135 Q145 75 165 57 Q155 105 105 135Z" fill="#86AD72"/>
+                        <path d="M100 135 Q75 65 85 25 Q110 75 100 135Z" fill="#A6C78A"/>
+                    </g>
+
+                    <g class="grass-front">
+                        <path d="M90 135 Q25 105 20 78 Q65 85 90 135Z" fill="#739F68"/>
+                        <path d="M100 135 Q100 65 125 35 Q130 90 100 135Z" fill="#8FB77B"/>
+                        <path d="M110 135 Q160 100 180 88 Q165 125 110 135Z" fill="#A6C98B"/>
+                    </g>
+                </svg>
+
+                <!-- ========================================
+                    RUMPUN RUMPUT TAMBAHAN
+                ======================================== -->
+
+                <!-- Kiri atas -->
+                <svg class="grass-decoration grass-extra grass-left-top"
+                    viewBox="0 0 200 150">
+                    <use href="#grass-shape"/>
+                    <!-- Bentuk bunga kecil untuk dekorasi rumput -->
+                    <g id="flower-shape">
+                        <!-- Batang -->
+                        <path d="M0 5 Q-2 17 0 27"
+                            stroke="#729D68"
+                            stroke-width="2"
+                            fill="none"/>
+
+                        <!-- Kelopak -->
+                        <circle cx="0" cy="-5" r="4.5" fill="currentColor"/>
+                        <circle cx="-7" cy="0" r="4.5" fill="currentColor"/>
+                        <circle cx="7" cy="0" r="4.5" fill="currentColor"/>
+                        <circle cx="-4" cy="7" r="4.5" fill="currentColor"/>
+                        <circle cx="4" cy="7" r="4.5" fill="currentColor"/>
+
+                        <!-- Bagian tengah -->
+                        <circle cx="0" cy="2" r="3.5" fill="#F9D36B"/>
+                    </g>
+                    <!-- Bunga pink -->
+                    <use href="#flower-shape"
+                        class="grass-flower"
+                        x="45" y="72"
+                        style="--flower-color: #F5AFCB"/>
+
+                    <!-- Bunga lavender -->
+                    <use href="#flower-shape"
+                        class="grass-flower"
+                        x="110" y="65"
+                        style="--flower-color: #BCA4E8"/>
+                </svg>
+
+                <!-- Tengah kiri -->
+                <svg class="grass-decoration grass-extra grass-left-middle"
+                    viewBox="0 0 200 150">
+                    <use href="#grass-shape"/>
+                    <!-- Bentuk bunga kecil untuk dekorasi rumput -->
+                    <g id="flower-shape">
+                        <!-- Batang -->
+                        <path d="M0 5 Q-2 17 0 27"
+                            stroke="#729D68"
+                            stroke-width="2"
+                            fill="none"/>
+
+                        <!-- Kelopak -->
+                        <circle cx="0" cy="-5" r="4.5" fill="currentColor"/>
+                        <circle cx="-7" cy="0" r="4.5" fill="currentColor"/>
+                        <circle cx="7" cy="0" r="4.5" fill="currentColor"/>
+                        <circle cx="-4" cy="7" r="4.5" fill="currentColor"/>
+                        <circle cx="4" cy="7" r="4.5" fill="currentColor"/>
+
+                        <!-- Bagian tengah -->
+                        <circle cx="0" cy="2" r="3.5" fill="#F9D36B"/>
+                    </g>
+                    <!-- Bunga pink -->
+                    <use href="#flower-shape"
+                        class="grass-flower"
+                        x="45" y="72"
+                        style="--flower-color: #F5AFCB"/>
+
+                    <!-- Bunga lavender -->
+                    <use href="#flower-shape"
+                        class="grass-flower"
+                        x="110" y="65"
+                        style="--flower-color: #BCA4E8"/>
+                </svg>
+
+                <!-- Kanan tengah -->
+                <svg class="grass-decoration grass-extra grass-right-middle"
+                    viewBox="0 0 200 150">
+                    <use href="#grass-shape"/>
+                    <!-- Bentuk bunga kecil untuk dekorasi rumput -->
+                    <g id="flower-shape">
+                        <!-- Batang -->
+                        <path d="M0 5 Q-2 17 0 27"
+                            stroke="#729D68"
+                            stroke-width="2"
+                            fill="none"/>
+
+                        <!-- Kelopak -->
+                        <circle cx="0" cy="-5" r="4.5" fill="currentColor"/>
+                        <circle cx="-7" cy="0" r="4.5" fill="currentColor"/>
+                        <circle cx="7" cy="0" r="4.5" fill="currentColor"/>
+                        <circle cx="-4" cy="7" r="4.5" fill="currentColor"/>
+                        <circle cx="4" cy="7" r="4.5" fill="currentColor"/>
+
+                        <!-- Bagian tengah -->
+                        <circle cx="0" cy="2" r="3.5" fill="#F9D36B"/>
+                    </g>
+                    <!-- Bunga pink -->
+                    <use href="#flower-shape"
+                        class="grass-flower"
+                        x="45" y="72"
+                        style="--flower-color: #F5AFCB"/>
+
+                    <!-- Bunga lavender -->
+                    <use href="#flower-shape"
+                        class="grass-flower"
+                        x="110" y="65"
+                        style="--flower-color: #BCA4E8"/>
+                </svg>
+
+                <!-- Kiri bawah -->
+                <svg class="grass-decoration grass-extra grass-left-bottom"
+                    viewBox="0 0 200 150">
+                    <use href="#grass-shape"/>
+                    <!-- Bentuk bunga kecil untuk dekorasi rumput -->
+                    <g id="flower-shape">
+                        <!-- Batang -->
+                        <path d="M0 5 Q-2 17 0 27"
+                            stroke="#729D68"
+                            stroke-width="2"
+                            fill="none"/>
+
+                        <!-- Kelopak -->
+                        <circle cx="0" cy="-5" r="4.5" fill="currentColor"/>
+                        <circle cx="-7" cy="0" r="4.5" fill="currentColor"/>
+                        <circle cx="7" cy="0" r="4.5" fill="currentColor"/>
+                        <circle cx="-4" cy="7" r="4.5" fill="currentColor"/>
+                        <circle cx="4" cy="7" r="4.5" fill="currentColor"/>
+
+                        <!-- Bagian tengah -->
+                        <circle cx="0" cy="2" r="3.5" fill="#F9D36B"/>
+                    </g>
+                    <!-- Bunga pink -->
+                    <use href="#flower-shape"
+                        class="grass-flower"
+                        x="45" y="72"
+                        style="--flower-color: #F5AFCB"/>
+
+                    <!-- Bunga lavender -->
+                    <use href="#flower-shape"
+                        class="grass-flower"
+                        x="110" y="65"
+                        style="--flower-color: #BCA4E8"/>
+                </svg>
+
+                <!-- Kanan bawah -->
+                <svg class="grass-decoration grass-extra grass-right-bottom"
+                    viewBox="0 0 200 150">
+                    <use href="#grass-shape"/>
+                    <!-- Bentuk bunga kecil untuk dekorasi rumput -->
+                    <g id="flower-shape">
+                        <!-- Batang -->
+                        <path d="M0 5 Q-2 17 0 27"
+                            stroke="#729D68"
+                            stroke-width="2"
+                            fill="none"/>
+
+                        <!-- Kelopak -->
+                        <circle cx="0" cy="-5" r="4.5" fill="currentColor"/>
+                        <circle cx="-7" cy="0" r="4.5" fill="currentColor"/>
+                        <circle cx="7" cy="0" r="4.5" fill="currentColor"/>
+                        <circle cx="-4" cy="7" r="4.5" fill="currentColor"/>
+                        <circle cx="4" cy="7" r="4.5" fill="currentColor"/>
+
+                        <!-- Bagian tengah -->
+                        <circle cx="0" cy="2" r="3.5" fill="#F9D36B"/>
+                    </g>
+                    <!-- Bunga pink -->
+                    <use href="#flower-shape"
+                        class="grass-flower"
+                        x="45" y="72"
+                        style="--flower-color: #F5AFCB"/>
+
+                    <!-- Bunga lavender -->
+                    <use href="#flower-shape"
+                        class="grass-flower"
+                        x="110" y="65"
+                        style="--flower-color: #BCA4E8"/>
+                </svg>
+
+                <!-- Rumput kiri atas -->
+                <svg class="grass-decoration grass-extra grass-left-top"
+                    viewBox="0 0 200 150">
+                    <use href="#grass-shape"/>
+                    <use href="#flower-shape" x="45" y="72"
+                        style="color:#F5AFCB"/>
+                    <use href="#flower-shape" x="110" y="65"
+                        style="color:#BCA4E8"/>
+                </svg>
+
+                <!-- Rumput kiri tengah -->
+                <svg class="grass-decoration grass-extra grass-left-middle"
+                    viewBox="0 0 200 150">
+                    <use href="#grass-shape"/>
+                    <use href="#flower-shape" x="65" y="72"
+                        style="color:#F5D477"/>
+                </svg>
+
+                <!-- Rumput kanan tengah -->
+                <svg class="grass-decoration grass-extra grass-right-middle"
+                    viewBox="0 0 200 150">
+                    <use href="#grass-shape"/>
+                    <use href="#flower-shape" x="65" y="72"
+                        style="color:#BCA4E8"/>
+                    <use href="#flower-shape" x="125" y="88"
+                        style="color:#F5AFCB"/>
+                </svg>
+
+                <!-- Rumput kanan bawah -->
+                <svg class="grass-decoration grass-extra grass-right-bottom"
+                    viewBox="0 0 200 150">
+                    <use href="#grass-shape"/>
+                    <use href="#flower-shape" x="45" y="72"
+                        style="color:#F5AFCB"/>
+                    <use href="#flower-shape" x="110" y="65"
+                        style="color:#F5D477"/>
+                </svg>
+
+                <!-- ========================================
+                    DEKORASI TAMAN
+                    Rumpun bunga, rumput, semak, dan jamur
+                ======================================== -->
+
+                <!-- Area rumput dan semak -->
+                <div class="garden-patch patch-1"></div>
+                <div class="garden-patch patch-2"></div>
+                <div class="garden-patch patch-3"></div>
+                <div class="garden-patch patch-4"></div>
+
+                <!-- Kupu-kupu dekoratif -->
+                <div class="butterfly butterfly-1">🦋</div>
+                <div class="butterfly butterfly-2">🦋</div>
+
+                <!-- Kunang-kunang -->
+                <div class="firefly firefly-1">✦</div>
+                <div class="firefly firefly-2">✧</div>
+                <div class="firefly firefly-3">✦</div>
+                <div class="firefly firefly-4">✧</div>
+
+
+                <!-- Jalur tanaman yang menghubungkan setiap level -->
+                <svg class="garden-path" viewBox="0 0 800 650" preserveAspectRatio="none">
+                    <path
+                        class="path-shadow"
+                        d="M 140 100 C 300 100, 500 100, 650 190
+                           C 780 270, 650 340, 480 350
+                           C 300 360, 120 350, 140 470
+                           C 160 590, 400 570, 650 560"
+                    />
+
+                    <path
+                        class="path-line"
+                        d="M 140 100 C 300 100, 500 100, 650 190
+                           C 780 270, 650 340, 480 350
+                           C 300 360, 120 350, 140 470
+                           C 160 590, 400 570, 650 560"
+                    />
+                </svg>
+
+
+                <!-- ========================================
+                     6. LEVEL PORTOFOLIO
+                     Setiap tombol mewakili satu bagian
+                     Status level akan diatur melalui JavaScript
+                ========================================= -->
+                <div class="level-container">
+
+                    <button class="level unlocked current"
+                        data-level="0" aria-label="About">
+                        <span class="level-flower">🌸</span>
+                        <span class="level-name">About</span>
+                        <span class="lock-mark">🔒</span>
+                    </button>
+
+                    <button class="level locked"
+                        data-level="1" aria-label="Education History">
+                        <span class="level-flower">🌷</span>
+                        <span class="level-name">Education History</span>
+                        <span class="lock-mark">🔒</span>
+                    </button>
+
+                    <button class="level locked"
+                        data-level="2" aria-label="Skills">
+                        <span class="level-flower">🌼</span>
+                        <span class="level-name">Skills</span>
+                        <span class="lock-mark">🔒</span>
+                    </button>
+
+                    <button class="level locked"
+                        data-level="3" aria-label="Projects">
+                        <span class="level-flower">🌺</span>
+                        <span class="level-name">Projects</span>
+                        <span class="lock-mark">🔒</span>
+                    </button>
+
+                    <button class="level locked"
+                        data-level="4" aria-label="Certificates">
+                        <span class="level-flower">🌻</span>
+                        <span class="level-name">Certificates</span>
+                        <span class="lock-mark">🔒</span>
+                    </button>
+
+                    <button class="level locked"
+                        data-level="5" aria-label="Contact">
+                        <span class="level-flower">💐</span>
+                        <span class="level-name">Contact</span>
+                        <span class="lock-mark">🔒</span>
+                    </button>
+
+                </div>
+
+
+                    <!-- ========================================
+                        7. KARAKTER PEMAIN
+                        Lebah akan berpindah mengikuti level
+                    ========================================= -->
+                    <div id="bee-player" class="bee-player">
+                        🐝
+                    </div>
+
+                </div>
+            </section>
+        
+        
+
+        <!-- ==============================
+            ABOUT MODAL
+        ============================== -->
+
+        <div id="about-modal" class="section-modal">
+
+            <div class="modal-content about-modal-content">
+
+                <!-- Tombol tutup -->
+                <button class="modal-close"
+                        type="button"
+                        aria-label="Tutup About">
+                    &times;
+                </button>
+
+                <!-- Dekorasi bunga -->
+                <div class="about-flower flower-top">✿</div>
+                <div class="about-flower flower-bottom">✿</div>
+
+                <div class="about-container">
+
+                    <!-- FOTO PROFIL -->
+                    <div class="about-photo about-reveal">
+
+                        <div class="photo-frame">
+                            <img src="assets/images/profile.jpeg"
+                                alt="Foto profil Avella"
+                                class="profile-image">
+                        </div>
+
+                        <span class="photo-decoration">♡</span>
+
+                        <div class="photo-caption">
+                            <span>✧</span> A little piece of me
+                        </div>
+
+                    </div>
+
+                    <!-- INFORMASI DIRI -->
+                    <div class="about-content">
+
+                        <span class="about-subtitle about-reveal">
+                            ✿ KENALI SAYA LEBIH DEKAT ✿
+                        </span>
+
+                        <h2 class="about-reveal">
+                            Halo, senang bertemu denganmu!
+                        </h2>
+
+                        <p class="about-intro about-reveal">
+                            Selamat datang di halaman kecil tentang saya.
+                            Yuk, kenali saya lebih dekat!
+                        </p>
+
+                        <!-- IDENTITAS -->
+                        <div class="profile-details">
+
+                            <div class="detail-item about-reveal">
+                                <div class="detail-icon">♡</div>
+                                <div>
+                                    <span>Nama Lengkap</span>
+                                    <strong>[Nama Lengkap]</strong>
+                                </div>
+                            </div>
+
+                            <div class="detail-item about-reveal">
+                                <div class="detail-icon">✿</div>
+                                <div>
+                                    <span>Nama Panggilan</span>
+                                    <strong>Avella</strong>
+                                </div>
+                            </div>
+
+                            <div class="detail-item about-reveal">
+                                <div class="detail-icon">🎓</div>
+                                <div>
+                                    <span>Pendidikan</span>
+                                    <strong>Mahasiswi Universitas Mulawarman</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- DESKRIPSI -->
+                        <div class="about-description about-reveal">
+
+                            <p>
+                                Saya merupakan mahasiswi Informatika yang senang
+                                mempelajari teknologi dan mengeksplorasi berbagai
+                                hal baru di dunia digital.
+                            </p>
+
+                            <p>
+                                Saya memiliki ketertarikan pada pengembangan web,
+                                pengembangan aplikasi, serta keamanan siber.
+                                Saya senang mempelajari bagaimana teknologi bekerja
+                                dan bagaimana teknologi dapat dikembangkan dengan
+                                lebih aman.
+                            </p>
+
+                        </div>
+
+                        <!-- MINAT -->
+                        <div class="interest-area about-reveal">
+
+                            <span class="interest-title">
+                                <span>♡</span> Hal yang saya minati
+                            </span>
+
+                            <div class="interest-list">
+
+                                <span class="interest-tag">
+                                    <span>⌘</span> Cybersecurity
+                                </span>
+
+                                <span class="interest-tag">
+                                    <span>✧</span> Web Development
+                                </span>
+
+                                <span class="interest-tag">
+                                    <span>♡</span> App Development
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- TOMBOL KEMBALI -->
+                <div class="about-footer about-reveal">
+
+                    <span>Terima kasih sudah berkunjung!</span>
+
+                    <button class="modal-cancel" type="button">
+                        <span>←</span> Kembali ke Home
+                    </button>
+
+                </div>
+
             </div>
 
         </div>
 
-    </div>
+        <!-- =====================================
+            EDUCATION MODAL
+        ===================================== -->
 
-    <!-- NAVBAR -->
-    <header class="navbar">
-        <nav class="nav-container">
-            <a href="#home" class="logo">avella<span>.</span></a>
+        <div id="education-modal" class="section-modal">
 
-            <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">
-                ☰
-            </button>
+            <div class="modal-content education-modal-content">
 
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home" data-i18n="navHome">Home</a></li>
-                <li><a href="#about" data-i18n="navAbout">About</a></li>
-                <li><a href="#education" data-i18n="navEducation">Education</a></li>
-                <li><a href="#skills" data-i18n="navSkills">Skills</a></li>
-                <li><a href="#projects" data-i18n="navProjects">Projects</a></li>
-                <li><a href="#contact" data-i18n="navContact">Contact</a></li>
-                <li class="language-item">
-                    <div class="language-switch">
-                        <button type="button" class="language-btn active"
-                                data-lang="en" aria-pressed="true">
-                            EN
-                        </button>
+                <!-- Dekorasi sudut modal -->
+                <div class="education-decor decor-flower">✿</div>
+                <div class="education-decor decor-star star-one">✧</div>
+                <div class="education-decor decor-star star-two">✦</div>
+                <div class="education-decor decor-heart">♡</div>
+                <div class="education-decor decor-sparkle">✧</div>
 
-                        <span>|</span>
+                <!-- Tombol tutup -->
+                <button class="modal-close"
+                    type="button"
+                    aria-label="Tutup Education">
+                    &times;
+                </button>
 
-                        <button type="button" class="language-btn"
-                                data-lang="id" aria-pressed="false">
-                            ID
-                        </button>
-                    </div>
-                </li>
-            </ul>
-        </nav>
-    </header>
+                <!-- Header -->
+                <div class="education-header">
 
-
-    <main>
-
-        <!-- HOME SECTION -->
-        <section class="hero" id="home">
-
-            <!-- Background decorations -->
-            <div class="hero-background">
-                <div class="hero-glow hero-glow-one"></div>
-                <div class="hero-glow hero-glow-two"></div>
-                <div class="hero-grid"></div>
-            </div>
-
-            <!-- Kelopak bunga akan dibuat melalui JavaScript -->
-            <div class="petal-container" id="petal-container" aria-hidden="true"></div>
-
-            <div class="hero-container">
-
-                <!-- Kolom kiri: perkenalan -->
-                <div class="hero-content">
-
-                    <div class="hero-label">
-                        <span class="label-flower">✿</span>
-                        <span data-i18n="heroSubtitle">A LITTLE GARDEN OF IDEAS</span>
+                    <div class="education-top-label">
+                        <span>✿</span>
+                        MY LITTLE SCRAPBOOK
+                        <span>✿</span>
                     </div>
 
-                    <p class="hero-eyebrow">WELCOME TO MY LITTLE WORLD</p>
+                    <h2>Riwayat Pendidikan</h2>
 
-                    <h1 class="hero-title" data-i18n-html="heroTitle">
-                        Hello, I'm <span>Avella.</span>
-                    </h1>
-
-                    <!-- Typing animation -->
-                    <div class="hero-role">
-                        <span class="role-prefix">A little bit of</span>
-                        <span class="typing-text" id="typing-text">creativity</span>
-                        <span class="typing-cursor" aria-hidden="true"></span>
-                    </div>
-
-                    <p class="hero-description" data-i18n-html="heroDescription">
-                        I'm <strong>Avella Salsabella Hermawan</strong>,
-                        an Informatics student at
-                        <strong>Universitas Mulawarman</strong>.
-                        I enjoy exploring technology, learning new things,
-                        and creating meaningful projects. Welcome to my
-                        little corner of the internet! ♡
+                    <p>
+                        Setiap perjalanan dimulai dari langkah kecil.
+                        Berikut adalah bagian dari perjalanan belajarku.
                     </p>
 
-                    <!-- Tombol navigasi -->
-                    <div class="hero-buttons">
-
-                        <a href="#projects" class="btn btn-primary hero-button">
-                            <span data-i18n="heroButton1">Explore My Works</span>
-                            <span class="button-arrow">↗</span>
-                        </a>
-
-                        <a href="#about" class="btn btn-secondary hero-button">
-                            <span data-i18n="heroButton2">Get to Know Me</span>
-                            <span class="button-arrow">♡</span>
-                        </a>
-
-                    </div>
-
-                    <!-- Mini highlight, bukan tautan sosial -->
-                    <div class="hero-highlights">
-                        <div class="highlight-item">
-                            <span class="highlight-icon">✿</span>
-                            <span>Curious Mind</span>
-                        </div>
-
-                        <span class="highlight-divider"></span>
-
-                        <div class="highlight-item">
-                            <span class="highlight-icon">♡</span>
-                            <span>Always Learning</span>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Kolom kanan: foto profil -->
-                <div class="hero-visual">
-
-                    <div class="visual-orbit orbit-one"></div>
-                    <div class="visual-orbit orbit-two"></div>
-
-                    <span class="visual-flower flower-top">✿</span>
-                    <span class="visual-flower flower-side">❀</span>
-                    <span class="visual-flower flower-bottom">✽</span>
-
-                    <!-- Kartu foto interaktif -->
-                    <div class="profile-card" id="profile-card">
-                        <div class="profile-card-top">
-                            <span class="profile-card-dot"></span>
-                            <span class="profile-card-dot"></span>
-                            <span class="profile-card-dot"></span>
-                            <span class="profile-card-label">A LITTLE PIECE OF ME</span>
-                        </div>
-
-                        <div class="profile-frame">
-                            <img src="assets/images/profile.jpeg"
-                                alt="Avella's profile photo">
-                        </div>
-
-                        <div class="profile-card-bottom">
-                            <div>
-                                <span class="profile-name">Avella ♡</span>
-                                <span class="profile-caption">Informatics Student</span>
-                            </div>
-                            <span class="profile-sparkle">✧</span>
-                        </div>
-                    </div>
-
-                    <!-- Kartu mengambang -->
-                    <div class="floating-card floating-card-one">
-                        <span class="floating-card-icon">🌷</span>
-                        <span>Creative Mind</span>
-                    </div>
-
-                    <div class="floating-card floating-card-two">
-                        <span class="floating-card-icon">💻</span>
-                        <span>Tech Explorer</span>
-                    </div>
-
-                    <div class="floating-card floating-card-three">
-                        <span class="floating-card-icon">✨</span>
-                        <span>Dream & Create</span>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- Scroll indicator -->
-            <a href="#about" class="scroll-indicator">
-                <span class="scroll-line"></span>
-                <span data-i18n="heroScroll">SCROLL TO EXPLORE</span>
-                <span class="scroll-arrow">↓</span>
-            </a>
-
-        </section>
-    
-        <!-- ABOUT SECTION -->
-        <section class="about section" id="about">
-
-            <!-- Dekorasi latar belakang -->
-            <div class="about-background" aria-hidden="true">
-                <span class="about-bg-flower flower-left">✿</span>
-                <span class="about-bg-flower flower-right">❀</span>
-            </div>
-
-            <!-- Judul -->
-            <div class="section-heading about-heading">
-                <span class="section-subtitle">BEYOND THE INTRODUCTION</span>
-                <h2>More About My Journey</h2>
-                <p>A little deeper into what inspires me.</p>
-            </div>
-
-            <div class="about-container">
-
-                <!-- Foto -->
-                <div class="about-visual">
-
-                    <div class="about-photo-wrapper">
-
-                        <div class="about-photo-backdrop"></div>
-
-                        <div class="about-image-frame">
-                            <img
-                                src="assets/images/bg-1.jpeg"
-                                alt="A glimpse of my world"
-                                loading="lazy"
-                            >
-                        </div>
-
-                        <span class="about-image-decoration decoration-one">✿</span>
-                        <span class="about-image-decoration decoration-two">❀</span>
-                        <span class="about-image-decoration decoration-three">✽</span>
-
-                        <div class="about-image-caption">
-                            <span class="caption-heart">♡</span>
-                            <div>
-                                <strong>little by little</strong>
-                                <small>one step at a time</small>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div class="about-side-note">
+                    <div class="education-header-decoration">
                         <span>✧</span>
-                        <p>Every discovery begins with curiosity.</p>
+                        <span class="education-line"></span>
+                        <span>♡</span>
+                        <span class="education-line"></span>
+                        <span>✧</span>
                     </div>
 
                 </div>
 
-                <!-- Konten About -->
-                <div class="about-content">
+                <!-- Label perjalanan -->
+                <div class="education-intro-card">
+                    <div class="intro-icon">📚</div>
 
-                    <!-- Cerita singkat -->
-                    <div class="about-intro">
-
-                        <span class="about-greeting">
-                            A little about my journey <span>♡</span>
-                        </span>
-
-                        <h3>
-                            Always curious,
-                            <span>always growing.</span>
-                        </h3>
-
-                        <p class="about-intro-text">
-                            I love discovering how things work behind the scenes.
-                            For me, technology is not just about writing code,
-                            but also about exploring ideas, solving problems,
-                            and creating something meaningful.
+                    <div>
+                        <span class="intro-small">A COLLECTION OF MEMORIES</span>
+                        <h3>Perjalanan Belajarku</h3>
+                        <p>
+                            Dari masa kecil hingga sekarang,
+                            setiap tempat menyimpan cerita dan pengalaman.
                         </p>
-
                     </div>
 
-                    <!-- Bidang yang diminati -->
-                    <div class="about-story">
+                    <div class="intro-decoration">✿</div>
+                </div>
 
-                        <div class="about-section-label">
-                            <span>✿</span>
-                            <h4>Fields That Inspire Me</h4>
+                <!-- Timeline pendidikan -->
+                <div class="education-timeline">
+
+                    <!-- Universitas -->
+                    <div class="education-item current-education">
+
+                        <div class="education-number">
+                            <span>01</span>
+                            <small>✦</small>
                         </div>
 
-                        <div class="about-interest-grid">
+                        <div class="education-info">
 
-                            <a href="#skills" class="about-interest-card">
-                                <span class="interest-icon">✿</span>
-                                <strong>Machine Learning</strong>
-                                <small>Discovering patterns through data.</small>
-                                <span class="interest-arrow">↗</span>
-                            </a>
+                            <div class="education-card-top">
+                                <span class="education-status current">
+                                    ● SEDANG MENEMPUH PENDIDIKAN
+                                </span>
 
-                            <a href="#skills" class="about-interest-card">
-                                <span class="interest-icon">✧</span>
-                                <strong>Artificial Intelligence</strong>
-                                <small>Exploring intelligent technology.</small>
-                                <span class="interest-arrow">↗</span>
-                            </a>
-
-                            <a href="#skills" class="about-interest-card">
-                                <span class="interest-icon">⌑</span>
-                                <strong>Cyber Security</strong>
-                                <small>Learning to protect digital spaces.</small>
-                                <span class="interest-arrow">↗</span>
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                    <!-- Cara belajar dan berkembang -->
-                    <div class="about-approach">
-
-                        <div class="about-section-label">
-                            <span>♡</span>
-                            <h4>How I Grow</h4>
-                        </div>
-
-                        <div class="about-approach-list">
-
-                            <div class="approach-item">
-                                <span>01</span>
-                                <div>
-                                    <strong>Explore</strong>
-                                    <p>Stay curious and discover new possibilities.</p>
-                                </div>
+                                <span class="education-year">
+                                    2024 – Sekarang
+                                </span>
                             </div>
 
-                            <div class="approach-item">
-                                <span>02</span>
-                                <div>
-                                    <strong>Experiment</strong>
-                                    <p>Learn by trying, building, and making mistakes.</p>
-                                </div>
-                            </div>
+                            <h3>Universitas Mulawarman</h3>
+                            <p>Program Studi Informatika</p>
 
-                            <div class="approach-item">
-                                <span>03</span>
-                                <div>
-                                    <strong>Improve</strong>
-                                    <p>Keep growing through every experience.</p>
-                                </div>
+                            <div class="education-card-bottom">
+                                <span>✧ Perguruan Tinggi</span>
+                                <span class="education-mini-decoration">♡</span>
                             </div>
 
                         </div>
-
                     </div>
 
-                    <!-- Penutup -->
-                    <div class="about-signature">
-                        <span>with curiosity,</span>
-                        <strong>Avella ♡</strong>
-                        <span class="signature-flower">✿</span>
+                    <!-- SMA -->
+                    <div class="education-item">
+
+                        <div class="education-number">
+                            <span>02</span>
+                            <small>✧</small>
+                        </div>
+
+                        <div class="education-info">
+
+                            <div class="education-card-top">
+                                <span class="education-status">✓ SELESAI</span>
+                                <span class="education-year">2022 – 2024</span>
+                            </div>
+
+                            <h3>SMAN 5 Samarinda</h3>
+                            <p>Sekolah Menengah Atas</p>
+
+                            <div class="education-card-bottom">
+                                <span>✧ SMA</span>
+                                <span class="education-mini-decoration">✿</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- MAN -->
+                    <div class="education-item">
+
+                        <div class="education-number">
+                            <span>03</span>
+                            <small>✧</small>
+                        </div>
+
+                        <div class="education-info">
+
+                            <div class="education-card-top">
+                                <span class="education-status">✓ SELESAI</span>
+                                <span class="education-year">2021 – 2021</span>
+                            </div>
+
+                            <h3>MAN 3 Malang</h3>
+                            <p>Sekolah Menengah Atas</p>
+
+                            <div class="education-card-bottom">
+                                <span>✧ SMA</span>
+                                <span class="education-mini-decoration">♡</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- SMP -->
+                    <div class="education-item">
+
+                        <div class="education-number">
+                            <span>04</span>
+                            <small>✧</small>
+                        </div>
+
+                        <div class="education-info">
+
+                            <div class="education-card-top">
+                                <span class="education-status">✓ SELESAI</span>
+                                <span class="education-year">2018 – 2021</span>
+                            </div>
+
+                            <h3>MTsN 5 Malang</h3>
+                            <p>Madrasah Tsanawiyah</p>
+
+                            <div class="education-card-bottom">
+                                <span>✧ SMP</span>
+                                <span class="education-mini-decoration">✿</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- SD -->
+                    <div class="education-item">
+
+                        <div class="education-number">
+                            <span>05</span>
+                            <small>✧</small>
+                        </div>
+
+                        <div class="education-info">
+
+                            <div class="education-card-top">
+                                <span class="education-status">✓ SELESAI</span>
+                                <span class="education-year">2012 – 2018</span>
+                            </div>
+
+                            <h3>MIN 1 Malang</h3>
+                            <p>Madrasah Ibtidaiyah</p>
+
+                            <div class="education-card-bottom">
+                                <span>✧ SD</span>
+                                <span class="education-mini-decoration">♡</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- TK -->
+                    <div class="education-item">
+
+                        <div class="education-number">
+                            <span>06</span>
+                            <small>✧</small>
+                        </div>
+
+                        <div class="education-info">
+
+                            <div class="education-card-top">
+                                <span class="education-status">✓ SELESAI</span>
+                                <span class="education-year">2010 – 2012</span>
+                            </div>
+
+                            <h3>RA Perwanida 1</h3>
+                            <p>Taman Kanak-kanak</p>
+
+                            <div class="education-card-bottom">
+                                <span>✧ Taman Kanak-kanak</span>
+                                <span class="education-mini-decoration">✿</span>
+                            </div>
+
+                        </div>
                     </div>
 
                 </div>
 
-            </div>
+                <!-- Catatan kecil -->
+                <div class="education-note">
+                    <span class="note-icon">📝</span>
 
-        </section>
-        
-        <!-- EDUCATION SECTION -->
-        <section class="education section" id="education">
+                    <p>
+                        <strong>Little reminder:</strong>
+                        Belajar bukan hanya tentang seberapa jauh kita melangkah,
+                        tetapi juga tentang setiap hal yang kita temukan sepanjang perjalanan.
+                    </p>
 
-            <!-- Dekorasi latar belakang -->
-            <div class="education-background" aria-hidden="true">
-                <span class="education-bg-flower flower-one">✿</span>
-                <span class="education-bg-flower flower-two">❀</span>
-                <span class="education-bg-flower flower-three">✽</span>
-            </div>
+                    <span class="note-flower">✿</span>
+                </div>
 
-            <!-- Judul section -->
-            <div class="section-heading education-heading">
-                <span class="section-subtitle" data-i18n="educationSubtitle">
-                    MY JOURNEY
-                </span>
+                <!-- Footer -->
+                <div class="education-footer">
 
-                <h2 data-i18n="educationTitle">Education History</h2>
+                    <span>Growing through every chapter ♡</span>
 
-                <p data-i18n="educationDescription">
-                    A little look at my educational journey.
-                </p>
-            </div>
+                    <button class="modal-cancel" type="button">
+                        ← Kembali ke Home
+                    </button>
 
-            <!-- Pengantar timeline -->
-            <div class="education-intro">
-                <span class="education-intro-flower">✿</span>
-                <p data-i18n="educationIntro">
-                    Every step has been part of my growth.
-                </p>
-                <span class="education-intro-flower">✿</span>
-            </div>
-
-            <!-- Timeline pendidikan -->
-            <div class="education-timeline">
-
-                <!-- 01 - University -->
-                <article class="education-item education-current">
-                    <div class="education-card">
-
-                        <div class="education-card-top">
-                            <span class="education-number">01</span>
-                            <span class="education-status" data-i18n="educationCurrent">
-                                CURRENTLY STUDYING
-                            </span>
-                        </div>
-
-                        <div class="education-card-icon">🎓</div>
-
-                        <span class="education-year">2024 – Present</span>
-
-                        <h3>Universitas Mulawarman</h3>
-
-                        <p data-i18n="university">
-                            University - Informatics
-                        </p>
-
-                        <div class="education-card-bottom">
-                            <span data-i18n="educationLevel1">Higher Education</span>
-                            <span class="education-card-flower">✿</span>
-                        </div>
-
-                    </div>
-
-                    <span class="education-timeline-dot">✿</span>
-                </article>
-
-                <!-- 02 - Senior High School -->
-                <article class="education-item">
-                    <div class="education-card">
-
-                        <div class="education-card-top">
-                            <span class="education-number">02</span>
-                            <span class="education-status education-completed"
-                                data-i18n="educationCompleted">
-                                COMPLETED
-                            </span>
-                        </div>
-
-                        <div class="education-card-icon">📚</div>
-
-                        <span class="education-year">2022 – 2024</span>
-
-                        <h3>SMAN 5 Samarinda</h3>
-
-                        <p data-i18n="seniorHigh">
-                            Senior High School
-                        </p>
-
-                        <div class="education-card-bottom">
-                            <span data-i18n="educationLevel2">Upper Secondary</span>
-                            <span class="education-card-flower">❀</span>
-                        </div>
-
-                    </div>
-
-                    <span class="education-timeline-dot">✿</span>
-                </article>
-
-                <!-- 03 - Senior High School -->
-                <article class="education-item">
-                    <div class="education-card">
-
-                        <div class="education-card-top">
-                            <span class="education-number">03</span>
-                            <span class="education-status education-completed"
-                                data-i18n="educationCompleted">
-                                COMPLETED
-                            </span>
-                        </div>
-
-                        <div class="education-card-icon">🏫</div>
-
-                        <span class="education-year">2021 – 2021</span>
-
-                        <h3>MAN 3 Malang</h3>
-
-                        <p data-i18n="seniorHigh">
-                            Senior High School
-                        </p>
-
-                        <div class="education-card-bottom">
-                            <span data-i18n="educationLevel2">Upper Secondary</span>
-                            <span class="education-card-flower">✽</span>
-                        </div>
-
-                    </div>
-
-                    <span class="education-timeline-dot">✿</span>
-                </article>
-
-                <!-- 04 - Junior High School -->
-                <article class="education-item">
-                    <div class="education-card">
-
-                        <div class="education-card-top">
-                            <span class="education-number">04</span>
-                            <span class="education-status education-completed"
-                                data-i18n="educationCompleted">
-                                COMPLETED
-                            </span>
-                        </div>
-
-                        <div class="education-card-icon">📖</div>
-
-                        <span class="education-year">2018 – 2021</span>
-
-                        <h3>MTsN 5 Malang</h3>
-
-                        <p data-i18n="juniorHigh">
-                            Junior High School
-                        </p>
-
-                        <div class="education-card-bottom">
-                            <span data-i18n="educationLevel3">Lower Secondary</span>
-                            <span class="education-card-flower">❀</span>
-                        </div>
-
-                    </div>
-
-                    <span class="education-timeline-dot">✿</span>
-                </article>
-
-                <!-- 05 - Elementary School -->
-                <article class="education-item">
-                    <div class="education-card">
-
-                        <div class="education-card-top">
-                            <span class="education-number">05</span>
-                            <span class="education-status education-completed"
-                                data-i18n="educationCompleted">
-                                COMPLETED
-                            </span>
-                        </div>
-
-                        <div class="education-card-icon">✏️</div>
-
-                        <span class="education-year">2012 – 2018</span>
-
-                        <h3>MIN 1 Malang</h3>
-
-                        <p data-i18n="elementary">
-                            Elementary School
-                        </p>
-
-                        <div class="education-card-bottom">
-                            <span data-i18n="educationLevel4">Primary Education</span>
-                            <span class="education-card-flower">✽</span>
-                        </div>
-
-                    </div>
-
-                    <span class="education-timeline-dot">✿</span>
-                </article>
-
-                <!-- 06 - Kindergarten -->
-                <article class="education-item">
-                    <div class="education-card">
-
-                        <div class="education-card-top">
-                            <span class="education-number">06</span>
-                            <span class="education-status education-completed"
-                                data-i18n="educationCompleted">
-                                COMPLETED
-                            </span>
-                        </div>
-
-                        <div class="education-card-icon">🌱</div>
-
-                        <span class="education-year">2010 – 2012</span>
-
-                        <h3>RA Perwanida 1</h3>
-
-                        <p data-i18n="kindergarten">
-                            Kindergarten
-                        </p>
-
-                        <div class="education-card-bottom">
-                            <span data-i18n="educationLevel5">Early Childhood</span>
-                            <span class="education-card-flower">❀</span>
-                        </div>
-
-                    </div>
-
-                    <span class="education-timeline-dot">✿</span>
-                </article>
+                </div>
 
             </div>
+        </div>
 
-            <!-- Penutup -->
-            <div class="education-footer">
-                <span>✧</span>
-                <p data-i18n="educationFooter">
-                    Still learning, still growing, still blooming.
-                </p>
-                <span>♡</span>
-            </div>
+        <!-- =====================================
+            SKILLS MODAL
+        ===================================== -->
 
-        </section>
+        <div id="skills-modal" class="section-modal">
 
+            <div class="modal-content skills-modal-content">
 
-        <!-- ================================
-            SKILLS SECTION - THE GARDEN OF SKILLS
-        ================================ -->
-        <section class="skills section" id="skills">
+                <!-- Dekorasi bunga mengambang -->
+                <div class="skills-decoration" aria-hidden="true">
 
-            <!-- Dekorasi background -->
-            <div class="skills-decoration skills-flower-one">✿</div>
-            <div class="skills-decoration skills-flower-two">❀</div>
-            <div class="skills-decoration skills-flower-three">✽</div>
+                    <svg class="floating-flower flower-a" viewBox="0 0 100 100">
+                        <g fill="#e8a9c5">
+                            <ellipse cx="50" cy="22" rx="10" ry="19"/>
+                            <ellipse cx="50" cy="78" rx="10" ry="19"/>
+                            <ellipse cx="22" cy="50" rx="19" ry="10"/>
+                            <ellipse cx="78" cy="50" rx="19" ry="10"/>
+                            <ellipse cx="30" cy="30" rx="10" ry="19" transform="rotate(-45 30 30)"/>
+                            <ellipse cx="70" cy="30" rx="10" ry="19" transform="rotate(45 70 30)"/>
+                            <ellipse cx="30" cy="70" rx="10" ry="19" transform="rotate(45 30 70)"/>
+                            <ellipse cx="70" cy="70" rx="10" ry="19" transform="rotate(-45 70 70)"/>
+                        </g>
+                        <circle cx="50" cy="50" r="11" fill="#f7d98d"/>
+                    </svg>
 
-            <!-- Section Heading -->
-            <div class="section-heading skills-heading">
-                <span class="section-subtitle" data-i18n="skillsSubtitle">
-                    MY LITTLE COLLECTION
-                </span>
+                    <svg class="floating-flower flower-b" viewBox="0 0 100 100">
+                        <g fill="#bda6dc">
+                            <ellipse cx="50" cy="22" rx="11" ry="19"/>
+                            <ellipse cx="50" cy="78" rx="11" ry="19"/>
+                            <ellipse cx="22" cy="50" rx="19" ry="11"/>
+                            <ellipse cx="78" cy="50" rx="19" ry="11"/>
+                            <ellipse cx="30" cy="30" rx="11" ry="19" transform="rotate(-45 30 30)"/>
+                            <ellipse cx="70" cy="30" rx="11" ry="19" transform="rotate(45 70 30)"/>
+                            <ellipse cx="30" cy="70" rx="11" ry="19" transform="rotate(45 30 70)"/>
+                            <ellipse cx="70" cy="70" rx="11" ry="19" transform="rotate(-45 70 70)"/>
+                        </g>
+                        <circle cx="50" cy="50" r="11" fill="#f7d98d"/>
+                    </svg>
 
-                <h2 data-i18n="skillsTitle">
-                    The Garden of Skills
-                </h2>
+                    <span class="floating-sparkle sparkle-a">✧</span>
+                    <span class="floating-sparkle sparkle-b">✦</span>
+                    <span class="floating-sparkle sparkle-c">✧</span>
+                    <span class="floating-sparkle sparkle-d">✦</span>
 
-                <p data-i18n="skillsDescription">
-                    A collection of tools, technologies, and languages
-                    that I have explored throughout my learning journey.
-                </p>
+                </div>
 
-                <div class="skills-heading-flower">✿</div>
-            </div>
+                <!-- Tombol tutup -->
+                <button class="modal-close"
+                    type="button"
+                    aria-label="Tutup Skills">
+                    &times;
+                </button>
 
-            <div class="skills-container">
+                <!-- Header -->
+                <div class="skills-header">
+                    <span class="skills-subtitle">
+                        ✿ THINGS I HAVE LEARNED ✿
+                    </span>
 
-                <!-- ================================
-                    TECHNICAL SKILLS
-                ================================ -->
-                <div class="skills-main">
+                    <h2>Keahlian Saya</h2>
 
-                    <div class="skills-group-heading">
+                    <p>
+                        Berbagai hal yang saya pelajari dan gunakan
+                        dalam perjalanan di dunia teknologi.
+                    </p>
+                </div>
+
+                <!-- =================================
+                    01. BAHASA PEMROGRAMAN
+                ================================== -->
+
+                <section class="skill-category">
+
+                    <div class="skill-category-heading">
+                        <span class="skill-section-number">01</span>
+
                         <div>
-                            <span class="skills-number">01 / TECHNICAL</span>
-                            <h3 data-i18n="technicalSkillsTitle">
-                                My Technical Garden
-                            </h3>
-                        </div>
-
-                        <span class="skills-heading-icon">🌷</span>
-                    </div>
-
-                    <!-- PROGRAMMING LANGUAGES -->
-                    <div class="skills-category">
-
-                        <div class="skills-category-heading">
-                            <div class="skills-category-icon">⌘</div>
-
-                            <div>
-                                <h4 data-i18n="programmingTitle">
-                                    Programming Languages
-                                </h4>
-
-                                <p data-i18n="programmingDescription">
-                                    Languages I use to build and create.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="skills-card-grid">
-
-                            <div class="skill-card">
-                                <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon python-icon">
-                                    <img src="https://cdn.simpleicons.org/python" alt="Python Logo">
-                                </div>
-                                <h5>Python</h5>
-                                <span class="skill-type">Programming</span>
-                            </div>
-
-                            <div class="skill-card">
-                                <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon cpp-icon">
-                                    <img src="https://cdn.simpleicons.org/cplusplus" alt="Cpp Logo">
-                                </div>
-                                <h5>C++</h5>
-                                <span class="skill-type">Programming</span>
-                            </div>
-
-                            <div class="skill-card">
-                                <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon java-icon"> 
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java Logo">
-                                </div>
-                                <h5>Java</h5>
-                                <span class="skill-type">Programming</span>
-                            </div>
-
-                            <div class="skill-card">
-                                <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon html-icon">                                     
-                                    <img src="https://cdn.simpleicons.org/html5" atl="Html Logo">
-                                </div>
-                                <h5>HTML</h5>
-                                <span class="skill-type">Markup</span>
-                            </div>
-
-                            <div class="skill-card">
-                                <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon css-icon">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS Logo">                                
-                                </div>
-                                <h5>CSS</h5>
-                                <span class="skill-type">Styling</span>
-                            </div>
-
-                            <div class="skill-card">
-                                <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon js-icon">
-                                    <img src="https://cdn.simpleicons.org/javascript" atl="Js Logo">
-                                </div>
-                                <h5>JavaScript</h5>
-                                <span class="skill-type">Programming</span>
-                            </div>
-
+                            <h3>Bahasa Pemrograman</h3>
+                            <p>Bahasa yang saya gunakan untuk membuat dan mengembangkan program.</p>
                         </div>
                     </div>
 
-                    <!-- DEVELOPMENT TOOLS -->
-                    <div class="skills-category">
+                    <div class="skill-grid">
 
-                        <div class="skills-category-heading">
-                            <div class="skills-category-icon" aria-hidden="true">✧</div>
-
-                            <div>
-                                <h4 data-i18n="toolsTitle">
-                                    Development Tools
-                                </h4>
-
-                                <p data-i18n="toolsDescription">
-                                    My everyday creative workspace.
-                                </p>
-                            </div>
+                        <div class="skill-card">
+                            <img src="https://cdn.simpleicons.org/python"
+                                alt="Logo Python">
+                            <h4>Python</h4>
+                            <span>Pemrograman</span>
                         </div>
 
-                        <div class="skills-card-grid">
+                        <div class="skill-card">
+                            <img src="https://cdn.simpleicons.org/cplusplus"
+                                alt="Logo C++">
+                            <h4>C++</h4>
+                            <span>Pemrograman</span>
+                        </div>
 
-                            <div class="skill-card">
-                                <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon vscode-icon">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code Logo">
-                                </div>
-                                <h5>VS Code</h5>
-                                <span class="skill-type">Code Editor</span>
-                            </div>
+                        <div class="skill-card">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
+                                alt="Logo Java">
+                            <h4>Java</h4>
+                            <span>Pemrograman</span>
+                        </div>
 
-                            <div class="skill-card">
-                                <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon git-icon">
-                                    <img src="https://cdn.simpleicons.org/git" atl="Git Logo">
-                                </div>
-                                <h5>Git</h5>
-                                <span class="skill-type">Version Control</span>
-                            </div>
+                        <div class="skill-card">
+                            <img src="https://cdn.simpleicons.org/html5"
+                                alt="Logo HTML5">
+                            <h4>HTML</h4>
+                            <span>Bahasa Markah</span>
+                        </div>
 
-                            <div class="skill-card">
-                                <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon github-icon">
-                                    <img src="https://cdn.simpleicons.org/github" atl="Github Logo">
-                                </div>
-                                <h5>GitHub</h5>
-                                <span class="skill-type">Repository</span>
-                            </div>
+                        <div class="skill-card">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+                                alt="Logo CSS3">
+                            <h4>CSS</h4>
+                            <span>Penataan Tampilan</span>
+                        </div>
 
-                            <div class="skill-card">
-                                <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon mysql-icon">
-                                    <img src="https://cdn.simpleicons.org/mysql" atl="Mysql Logo">
-                                </div>
-                                <h5>MySQL</h5>
-                                <span class="skill-type">Database</span>
-                            </div>
+                        <div class="skill-card">
+                            <img src="https://cdn.simpleicons.org/javascript"
+                                alt="Logo JavaScript">
+                            <h4>JavaScript</h4>
+                            <span>Pemrograman</span>
+                        </div>
 
-                            <div class="skill-card">
-                                <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon flutter-icon">
-                                    <img src="https://cdn.simpleicons.org/flutter" atl="Flutter Logo">
-                                </div>
-                                <h5>Flutter</h5>
-                                <span class="skill-type">Framework</span>
-                            </div>
+                    </div>
+                </section>
 
-                            <div class="skill-card">
-                                <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon colab-icon">
-                                    <img src="https://cdn.simpleicons.org/googlecolab" atl="GoogleColab Logo">
-                                </div>
-                                <h5>Google Colab</h5>
-                                <span class="skill-type">Notebook</span>
-                            </div>
 
-                            <div class="skill-card">
-                                <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon processing-icon">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/processing/processing-original.svg" alt="Processing Logo">
-                                </div>
-                                <h5>Processing</h5>
-                                <span class="skill-type">Creative Coding</span>
-                            </div>
+                <!-- =================================
+                    02. ALAT PENGEMBANGAN
+                ================================== -->
 
+                <section class="skill-category">
+
+                    <div class="skill-category-heading">
+                        <span class="skill-section-number">02</span>
+
+                        <div>
+                            <h3>Alat Pengembangan</h3>
+                            <p>Perangkat dan platform yang saya gunakan untuk mengembangkan proyek.</p>
                         </div>
                     </div>
 
-                    <!-- MACHINE LEARNING & DATA SCIENCE -->
-                    <div class="skills-category">
+                    <div class="skill-grid">
 
-                        <div class="skills-category-heading">
-                            <div class="skills-category-icon" aria-hidden="true">ೀ</div>
-
-                            <div>
-                                <h4 data-i18n="machineLearningTitle">
-                                    Machine Learning & Data Science
-                                </h4>
-
-                                <p data-i18n="machineLearningDescription">
-                                    Exploring data, models, and intelligent systems.
-                                </p>
-                            </div>
+                        <div class="skill-card">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
+                                alt="Logo Visual Studio Code">
+                            <h4>VS Code</h4>
+                            <span>Editor Kode</span>
                         </div>
 
-                        <div class="skills-card-grid">
+                        <div class="skill-card">
+                            <img src="https://cdn.simpleicons.org/git"
+                                alt="Logo Git">
+                            <h4>Git</h4>
+                            <span>Kontrol Versi</span>
+                        </div>
 
-                            <div class="skill-card">
-                                <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon numpy-icon">
-                                    <img src="https://cdn.simpleicons.org/numpy" atl="Numpy Logo">
-                                </div>
-                                <h5>NumPy</h5>
-                                <span class="skill-type">Python Library</span>
-                            </div>
+                        <div class="skill-card">
+                            <img src="https://cdn.simpleicons.org/github"
+                                alt="Logo GitHub">
+                            <h4>GitHub</h4>
+                            <span>Repositori</span>
+                        </div>
 
-                            <div class="skill-card">
-                                <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon pandas-icon">
-                                    <img src="https://cdn.simpleicons.org/pandas" atl="Pandas Logo">
-                                </div>
-                                <h5>Pandas</h5>
-                                <span class="skill-type">Python Library</span>
-                            </div>
+                        <div class="skill-card">
+                            <img src="https://cdn.simpleicons.org/mysql"
+                                alt="Logo MySQL">
+                            <h4>MySQL</h4>
+                            <span>Basis Data</span>
+                        </div>
 
-                            <div class="skill-card">
-                                <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon tensorflow-icon">
-                                    <img src="https://cdn.simpleicons.org/tensorflow" atl="TensorFlow Logo">
-                                </div>
-                                <h5>TensorFlow</h5>
-                                <span class="skill-type">ML Framework</span>
-                            </div>
+                        <div class="skill-card">
+                            <img src="https://cdn.simpleicons.org/flutter"
+                                alt="Logo Flutter">
+                            <h4>Flutter</h4>
+                            <span>Framework</span>
+                        </div>
 
-                            <div class="skill-card">
-                                <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon keras-icon">
-                                    <img src="https://cdn.simpleicons.org/keras" atl="Keras Logo">
-                                </div>
-                                <h5>Keras</h5>
-                                <span class="skill-type">Deep Learning</span>
-                            </div>
+                        <div class="skill-card">
+                            <img src="https://cdn.simpleicons.org/googlecolab"
+                                alt="Logo Google Colab">
+                            <h4>Google Colab</h4>
+                            <span>Notebook</span>
+                        </div>
 
+                        <div class="skill-card">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/processing/processing-original.svg"
+                                alt="Logo Processing">
+                            <h4>Processing</h4>
+                            <span>Pemrograman Kreatif</span>
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <!-- =================================
+                    03. MACHINE LEARNING & DATA SCIENCE
+                ================================== -->
+
+                <section class="skill-category">
+
+                    <div class="skill-category-heading">
+                        <span class="skill-section-number">03</span>
+
+                        <div>
+                            <h3>Pembelajaran Mesin & Sains Data</h3>
+                            <p>Teknologi dan pustaka yang saya pelajari untuk mengolah data dan membangun model.</p>
                         </div>
                     </div>
 
-                </div>
+                    <div class="skill-grid">
 
-                <!-- ================================
-                    LANGUAGE SKILLS
-                ================================ -->
-                <div class="language-garden">
+                        <div class="skill-card">
+                            <img src="https://cdn.simpleicons.org/numpy"
+                                alt="Logo NumPy">
+                            <h4>NumPy</h4>
+                            <span>Pustaka Python</span>
+                        </div>
 
-                    <div class="language-garden-decoration">❀</div>
+                        <div class="skill-card">
+                            <img src="https://cdn.simpleicons.org/pandas"
+                                alt="Logo Pandas">
+                            <h4>Pandas</h4>
+                            <span>Pustaka Python</span>
+                        </div>
 
-                    <div class="language-garden-heading">
-                        <span class="skills-number">02 / LANGUAGES</span>
+                        <div class="skill-card">
+                            <img src="https://cdn.simpleicons.org/tensorflow"
+                                alt="Logo TensorFlow">
+                            <h4>TensorFlow</h4>
+                            <span>Framework ML</span>
+                        </div>
 
-                        <h3 data-i18n="languageSkillsTitle">
-                            My Little World
-                        </h3>
+                        <div class="skill-card">
+                            <img src="https://cdn.simpleicons.org/keras"
+                                alt="Logo Keras">
+                            <h4>Keras</h4>
+                            <span>Deep Learning</span>
+                        </div>
 
-                        <p data-i18n="languageSkillsDescription">
-                            Languages that connect me with the world.
-                        </p>
+                    </div>
+                </section>
+
+
+                <!-- =================================
+                    04. KEMAMPUAN BAHASA
+                ================================== -->
+
+                <section class="language-category">
+
+                    <div class="skill-category-heading">
+                        <span class="skill-section-number">04</span>
+
+                        <div>
+                            <h3>Kemampuan Bahasa</h3>
+                            <p>Bahasa yang saya gunakan untuk berkomunikasi dan belajar.</p>
+                        </div>
                     </div>
 
-                    <div class="language-card-grid">
+                    <div class="language-grid">
 
-                        <!-- INDONESIAN -->
+                        <!-- Bahasa Indonesia -->
                         <div class="language-card">
-                            <div class="language-flag">
-                                <img src="https://flagcdn.com/w80/id.png" alt="Bendera Indonesia">
-                            </div> 
+
+                            <img src="https://flagcdn.com/w80/id.png"
+                                alt="Bendera Indonesia">
 
                             <div class="language-info">
                                 <h4>Bahasa Indonesia</h4>
-                                <span data-i18n="languageIndonesian">
-                                    Native
-                                </span>
+                                <span>Bahasa Ibu</span>
                             </div>
 
-                            <div class="language-flower">✿</div>
+                            <span class="language-symbol">✿</span>
+
                         </div>
 
-                        <!-- ENGLISH -->
+                        <!-- Bahasa Inggris -->
                         <div class="language-card">
-                            <div class="language-flag">
-                                <img src="https://flagcdn.com/w80/gb.png" alt="Bendera Inggris">
-                            </div>
+
+                            <img src="https://flagcdn.com/w80/gb.png"
+                                alt="Bendera Britania Raya">
+
                             <div class="language-info">
-                                <h4>English</h4>
-                                <span data-i18n="languageEnglish">
-                                    To be updated
-                                </span>
+                                <h4>Bahasa Inggris</h4>
+                                <span>Dalam Pengembangan</span>
                             </div>
 
-                            <div class="language-flower">❀</div>
+                            <span class="language-symbol">✿</span>
+
                         </div>
 
                     </div>
+                </section>
 
-                    <div class="language-note">
-                        <span>♡</span>
-                        <p data-i18n="languageNote">
-                            Every new language is another way to grow.
-                        </p>
-                    </div>
+
+                <!-- Footer -->
+                <div class="skills-footer">
+
+                    <span>Terus belajar, terus berkembang ♡</span>
+
+                    <button class="modal-cancel" type="button">
+                        ← Kembali ke Home
+                    </button>
 
                 </div>
 
             </div>
+        </div>
 
-            <!-- SECTION FOOTER -->
-            <div class="skills-footer">
-                <span>✿</span>
+        <!-- POPUP PROYEK -->
+        <section id="projects-modal" class="section-modal">
 
-                <p data-i18n="skillsFooter">
-                    Always learning, always growing.
-                </p>
+            <div class="modal-content projects-modal-content">
 
-                <span>✿</span>
-            </div>
+                <!-- Tombol tutup -->
+                <button class="modal-close" id="projects-close">&times;</button>
 
-        </section>
-   
-        <!-- ========================================
-            PROJECTS SECTION - MY CREATIVE GARDEN
-        ======================================== -->
-        <section class="projects section" id="projects">
+                <!-- TAMPILAN DAFTAR PROYEK -->
+                <div id="projects-list-view">
 
-            <!-- Dekorasi -->
-            <div class="projects-decoration projects-flower-one">✿</div>
-            <div class="projects-decoration projects-flower-two">❀</div>
-            <div class="projects-decoration projects-flower-three">✽</div>
+                    <div class="projects-heading">
+                        <span class="section-subtitle">KARYA DAN PERJALANAN SAYA</span>
+                        <h2>Proyek Saya <span>✿</span></h2>
+                        <p>
+                            Kumpulan proyek yang pernah saya kerjakan
+                            selama belajar dan mengembangkan kemampuan.
+                        </p>
+                    </div>
 
-            <!-- Section Heading -->
-            <div class="section-heading projects-heading">
+                    <!-- Filter kategori -->
+                    <div class="project-filters">
 
-                <span class="section-subtitle" data-i18n="projectsSubtitle">
-                    MY CREATIVE JOURNEY
-                </span>
+                        <button class="project-filter active" data-filter="all">
+                            Semua Proyek
+                        </button>
 
-                <h2 data-i18n="projectsTitle">
-                    A Garden of Creations
-                </h2>
+                        <button class="project-filter" data-filter="machine-learning">
+                            Pembelajaran Mesin
+                        </button>
 
-                <p data-i18n="projectsDescription">
-                    Every project tells a story of curiosity, creativity,
-                    and everything I've learned along the way.
-                </p>
+                        <button class="project-filter" data-filter="web-development">
+                            Pengembangan Web
+                        </button>
 
-                <span class="projects-heading-flower">✿</span>
+                        <button class="project-filter" data-filter="app-development">
+                            Pengembangan Aplikasi
+                        </button>
 
-            </div>
-
-            <!-- Project Filter -->
-            <div class="projects-filter">
-
-                <button class="project-filter-btn active"
-                        data-filter="all"
-                        data-i18n="filterAll">
-                    All Projects
-                </button>
-
-                <button class="project-filter-btn"
-                        data-filter="machine-learning"
-                        data-i18n="filterML">
-                    Machine Learning
-                </button>
-
-                <button class="project-filter-btn"
-                        data-filter="web"
-                        data-i18n="filterWeb">
-                    Web Development
-                </button>
-
-                <button class="project-filter-btn"
-                        data-filter="app"
-                        data-i18n="filterApp">
-                    App Development
-                </button>
-
-                <button class="project-filter-btn"
-                        data-filter="ecommerce"
-                        data-i18n="filterEcommerce">
-                    E-Commerce
-                </button>
-
-            </div>
-
-            <!-- Project Collection -->
-            <div class="projects-container">
-
-                <!-- PROJECT 1: CITRA CNN -->
-                <article class="project-card"
-                        data-category="machine-learning">
-
-                    <button class="project-open-btn"
-                            type="button"
-                            data-project="cnn"
-                            aria-label="View Citra CNN project details">
-
-                        <div class="project-image">
-
-                            <img src="assets/images/projects/cnn.png"
-                                alt="Citra CNN image classification project">
-
-                            <span class="project-image-label">
-                                <span>01</span>
-                                <span>✿</span>
-                            </span>
-
-                            <div class="project-image-overlay">
-                                <span data-i18n="exploreProject">
-                                    Explore Project
-                                </span>
-                                <span>↗</span>
-                            </div>
-
-                        </div>
-
-                        <div class="project-content">
-
-                            <div class="project-meta">
-                                <span class="project-category"
-                                    data-i18n="categoryML">
-                                    Machine Learning
-                                </span>
-
-                                <span class="project-year">2026</span>
-                            </div>
-
-                            <h3>Citra CNN</h3>
-
-                            <p data-i18n="projectCNN">
-                                A web-based image classification project
-                                that uses Convolutional Neural Network
-                                (CNN) technology.
-                            </p>
-
-                            <div class="project-card-footer">
-                                <span data-i18n="projectDetails">
-                                    View Project Details
-                                </span>
-                                <span class="project-arrow">↗</span>
-                            </div>
-
-                        </div>
-
-                    </button>
-
-                </article>
-
-                <!-- PROJECT 3: I-STAGE -->
-                <article class="project-card"
-                        data-category="app">
-
-                    <button class="project-open-btn"
-                            type="button"
-                            data-project="istage"
-                            aria-label="View I-Stage project details">
-
-                        <div class="project-image">
-
-                            <img src="assets/images/projects/app.png"
-                                alt="I-Stage mobile application project">
-
-                            <span class="project-image-label">
-                                <span>02</span>
-                                <span>✿</span>
-                            </span>
-
-                            <div class="project-image-overlay">
-                                <span data-i18n="exploreProject">
-                                    Explore Project
-                                </span>
-                                <span>↗</span>
-                            </div>
-
-                        </div>
-
-                        <div class="project-content">
-
-                            <div class="project-meta">
-                                <span class="project-category"
-                                    data-i18n="categoryApp">
-                                    App Development
-                                </span>
-
-                                <span class="project-year">2026</span>
-                            </div>
-
-                            <h3>I-Stage</h3>
-
-                            <p data-i18n="projectIStage">
-                                A mobile application project developed
-                                as part of my learning journey in
-                                application development.
-                            </p>
-
-                            <div class="project-card-footer">
-                                <span data-i18n="projectDetails">
-                                    View Project Details
-                                </span>
-                                <span class="project-arrow">↗</span>
-                            </div>
-
-                        </div>
-
-                    </button>
-
-                </article>
-
-
-                <!-- PROJECT 4: ILLIT ALBUM STORE -->
-                <article class="project-card"
-                        data-category="ecommerce">
-
-                    <button class="project-open-btn"
-                            type="button"
-                            data-project="illit"
-                            aria-label="View ILLIT Album Store project details">
-
-                        <div class="project-image">
-
-                            <img src="assets/images/projects/illit-store.png"
-                                alt="ILLIT Album Store e-commerce project">
-
-                            <span class="project-image-label">
-                                <span>03</span>
-                                <span>✿</span>
-                            </span>
-
-                            <div class="project-image-overlay">
-                                <span data-i18n="exploreProject">
-                                    Explore Project
-                                </span>
-                                <span>↗</span>
-                            </div>
-
-                        </div>
-
-                        <div class="project-content">
-
-                            <div class="project-meta">
-                                <span class="project-category"
-                                    data-i18n="categoryEcommerce">
-                                    E-Commerce
-                                </span>
-
-                                <span class="project-year">2026</span>
-                            </div>
-
-                            <h3>ILLIT Album Store</h3>
-
-                            <p data-i18n="projectILLIT">
-                                An album store project inspired by ILLIT,
-                                featuring album collections and a shopping
-                                experience for fans.
-                            </p>
-
-                            <div class="project-card-footer">
-                                <span data-i18n="projectDetails">
-                                    View Project Details
-                                </span>
-                                <span class="project-arrow">↗</span>
-                            </div>
-
-                        </div>
-
-                    </button>
-
-                </article>
-
-                <!-- PROJECT 2: I-LAND 2 WEBSITE -->
-                <article class="project-card"
-                        data-category="web">
-
-                    <button class="project-open-btn"
-                            type="button"
-                            data-project="iland"
-                            aria-label="View I-LAND 2 website project details">
-
-                        <div class="project-image">
-
-                            <img src="assets/images/projects/iland.png"
-                                alt="I-LAND 2 fan website project">
-
-                            <span class="project-image-label">
-                                <span>04</span>
-                                <span>✿</span>
-                            </span>
-
-                            <div class="project-image-overlay">
-                                <span data-i18n="exploreProject">
-                                    Explore Project
-                                </span>
-                                <span>↗</span>
-                            </div>
-
-                        </div>
-
-                        <div class="project-content">
-
-                            <div class="project-meta">
-                                <span class="project-category"
-                                    data-i18n="categoryWeb">
-                                    Web Development
-                                </span>
-
-                                <span class="project-year">2025</span>
-                            </div>
-
-                            <h3>I-LAND 2 Website</h3>
-
-                            <p data-i18n="projectILAND">
-                                A fan-made informational website dedicated to the survival show I-LAND 2: N/a, featuring contestant profiles, performance summaries, songs, and information about the debut group IZNA.
-                            </p>
-
-                            <div class="project-card-footer">
-                                <span data-i18n="projectDetails">
-                                    View Project Details
-                                </span>
-                                <span class="project-arrow">↗</span>
-                            </div>
-
-                        </div>
-
-                    </button>
-
-                </article>
-
-            </div>
-        </section>
-
-        <!-- PROJECT MODAL -->
-            <div class="project-modal"
-                id="project-modal"
-                aria-hidden="true">
-
-                <div class="project-modal-overlay"
-                    data-close-modal></div>
-
-                <div class="project-modal-content"
-                    role="dialog"
-                    aria-modal="true"
-                    aria-labelledby="modal-project-title">
-
-                    <!-- Modal Header -->
-                    <div class="project-modal-header">
-
-                        <span class="project-modal-label"
-                            data-i18n="projectCaseStudy">
-                            PROJECT CASE STUDY
-                        </span>
-
-                        <button class="project-modal-close"
-                                type="button"
-                                data-close-modal
-                                aria-label="Close project details">
-                            &times;
+                        <button class="project-filter" data-filter="e-commerce">
+                            E-Commerce
                         </button>
 
                     </div>
 
+                    <!-- Daftar kartu proyek -->
+                    <div class="projects-grid">
 
-                    <!-- Modal Body -->
-                    <div class="project-modal-body">
+                        <!-- Proyek 1 -->
+                        <article class="project-card"
+                            data-project="cnn"
+                            data-category="machine-learning">
 
-                        <!-- Project Gallery -->
-                        <div class="project-gallery">
-
-                            <div class="project-gallery-main">
-
-                                <button class="gallery-arrow gallery-prev"
-                                        type="button"
-                                        aria-label="Previous image">
-                                    &#10094;
-                                </button>
-
-                                <img id="modal-project-image"
-                                    src=""
-                                    alt="Project gallery image">
-
-                                <button class="gallery-arrow gallery-next"
-                                        type="button"
-                                        aria-label="Next image">
-                                    &#10095;
-                                </button>
-
-                                <div class="gallery-counter">
-                                    <span id="gallery-current">1</span>
-                                    <span>/</span>
-                                    <span id="gallery-total">1</span>
-                                </div>
-
+                            <div class="project-image">
+                                <img
+                                    src="assets/images/projects/cnn.png"
+                                    alt="Proyek Citra CNN"
+                                >
+                                <span class="project-number">01 ✿</span>
                             </div>
 
-                            <!-- Gallery Thumbnails -->
-                            <div class="project-gallery-thumbnails"
-                                id="project-gallery-thumbnails">
+                            <div class="project-info">
+
+                                <span class="project-category">
+                                    Pembelajaran Mesin · 2026
+                                </span>
+
+                                <h3>Citra CNN</h3>
+
+                                <p>
+                                    Proyek klasifikasi gambar berbasis web
+                                    menggunakan teknologi Convolutional
+                                    Neural Network (CNN).
+                                </p>
+
+                                <button class="project-detail-btn">
+                                    Lihat Detail Proyek
+                                    <span>↗</span>
+                                </button>
+
+                            </div>
+                        </article>
+
+                        <!-- Proyek 2 -->
+                        <article class="project-card"
+                            data-project="istage"
+                            data-category="app-development">
+
+                            <div class="project-image">
+                                <img
+                                    src="assets/images/projects/app.png"
+                                    alt="Proyek aplikasi I-Stage"
+                                >
+                                <span class="project-number">02 ✿</span>
                             </div>
 
+                            <div class="project-info">
+
+                                <span class="project-category">
+                                    Pengembangan Aplikasi · 2026
+                                </span>
+
+                                <h3>I-Stage</h3>
+
+                                <p>
+                                    Proyek aplikasi seluler yang dikembangkan
+                                    sebagai bagian dari proses pembelajaran
+                                    pengembangan aplikasi.
+                                </p>
+
+                                <button class="project-detail-btn">
+                                    Lihat Detail Proyek
+                                    <span>↗</span>
+                                </button>
+
+                            </div>
+                        </article>
+
+                        <!-- Proyek 3 -->
+                        <article class="project-card"
+                            data-project="illit"
+                            data-category="e-commerce">
+
+                            <div class="project-image">
+                                <img
+                                    src="assets/images/projects/illit-store.png"
+                                    alt="Proyek ILLIT Album Store"
+                                >
+                                <span class="project-number">03 ✿</span>
+                            </div>
+
+                            <div class="project-info">
+
+                                <span class="project-category">
+                                    E-Commerce · 2026
+                                </span>
+
+                                <h3>ILLIT Album Store</h3>
+
+                                <p>
+                                    Proyek toko album yang terinspirasi dari
+                                    ILLIT, dengan koleksi album dan pengalaman
+                                    belanja untuk penggemar.
+                                </p>
+
+                                <button class="project-detail-btn">
+                                    Lihat Detail Proyek
+                                    <span>↗</span>
+                                </button>
+
+                            </div>
+                        </article>
+
+                        <!-- Proyek 4 -->
+                        <article class="project-card"
+                            data-project="iland"
+                            data-category="web-development">
+
+                            <div class="project-image">
+                                <img
+                                    src="assets/images/projects/iland.png"
+                                    alt="Proyek I-LAND 2 Website"
+                                >
+                                <span class="project-number">04 ✿</span>
+                            </div>
+
+                            <div class="project-info">
+
+                                <span class="project-category">
+                                    Pengembangan Web · 2025
+                                </span>
+
+                                <h3>I-LAND 2 Website</h3>
+
+                                <p>
+                                    Situs penggemar yang memuat profil peserta,
+                                    penampilan, lagu, dan informasi acara
+                                    survival show.
+                                </p>
+
+                                <button class="project-detail-btn">
+                                    Lihat Detail Proyek
+                                    <span>↗</span>
+                                </button>
+
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <!-- TAMPILAN DETAIL PROYEK -->
+                <div id="project-detail-view" class="project-detail-view">
+
+                    <button class="project-back-btn" id="project-back">
+                        ← Kembali ke Proyek
+                    </button>
+
+                    <div class="project-detail-heading">
+                        <span id="detail-category" class="project-category"></span>
+                        <h2 id="detail-title"></h2>
+                        <p id="detail-description"></p>
+                    </div>
+
+                    <!-- Galeri foto yang bisa digeser -->
+                    <div class="project-gallery-wrapper">
+
+                        <div class="project-gallery" id="project-gallery">
+                            <!-- Foto akan dimasukkan melalui JavaScript -->
                         </div>
 
+                        <div class="gallery-controls">
+                            <button id="gallery-prev" aria-label="Foto sebelumnya">
+                                ←
+                            </button>
 
-                        <!-- Project Information -->
-                        <div class="project-detail-info">
+                            <span id="gallery-counter">1 / 1</span>
 
-                            <div class="project-meta">
-                                <span class="project-category"
-                                    id="modal-project-category">
-                                </span>
-
-                                <span class="project-year"
-                                    id="modal-project-year">
-                                </span>
-                            </div>
-
-                            <h3 id="modal-project-title">
-                                Project Title
-                            </h3>
-
-                            <p id="modal-project-description">
-                            </p>
-
-
-                            <!-- Project Overview -->
-                            <div class="project-detail-section">
-
-                                <h4 data-i18n="projectOverview">
-                                    About This Project
-                                </h4>
-
-                                <p id="modal-project-overview">
-                                </p>
-
-                            </div>
-
-
-                            <!-- Project Role -->
-                            <div class="project-detail-section">
-
-                                <h4 data-i18n="projectRole">
-                                    My Contribution
-                                </h4>
-
-                                <p id="modal-project-role">
-                                </p>
-
-                            </div>
-
-
-                            <!-- Technologies -->
-                            <div class="project-detail-section">
-
-                                <h4 data-i18n="projectTechnologies">
-                                    Technologies Used
-                                </h4>
-
-                                <div class="project-tech-list"
-                                    id="modal-project-technologies">
-                                </div>
-
-                            </div>
-
-
-                            <!-- Project Links -->
-                            <div class="project-detail-links">
-
-                                <a id="modal-project-demo"
-                                href="#"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="project-detail-link"
-                                hidden>
-                                    <span data-i18n="liveDemo">
-                                        Live Demo
-                                    </span>
-                                    <span>↗</span>
-                                </a>
-
-                                <a id="modal-project-source"
-                                href="#"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="project-detail-link secondary"
-                                hidden>
-                                    <span data-i18n="sourceCode">
-                                        Source Code
-                                    </span>
-                                    <span>↗</span>
-                                </a>
-
-                            </div>
-
+                            <button id="gallery-next" aria-label="Foto berikutnya">
+                                →
+                            </button>
                         </div>
 
                     </div>
 
-                    <!-- Modal Footer -->
-                    <div class="project-modal-footer">
-                        <span>✿</span>
+                    <!-- Informasi proyek -->
+                    <div class="project-detail-information">
 
-                        <p data-i18n="projectModalFooter">
-                            Every project is a little part of my journey.
-                        </p>
+                        <div class="project-detail-section">
+                            <h3>Tentang Proyek</h3>
+                            <p id="detail-about"></p>
+                        </div>
 
-                        <span>✿</span>
+                        <div class="project-detail-section">
+                            <h3>Kontribusi Saya</h3>
+                            <ul id="detail-contribution"></ul>
+                        </div>
+
+                        <div class="project-detail-section">
+                            <h3>Teknologi yang Digunakan</h3>
+                            <div id="detail-tech" class="project-tech-list"></div>
+                        </div>
+
+                        <div class="project-detail-section">
+                            <h3>Informasi Proyek</h3>
+                            <p id="detail-extra"></p>
+                        </div>
+
+                        <div class="project-detail-links" id="detail-links"></div>
+
                     </div>
 
                 </div>
 
-            </div>
-
-        <!-- CONTACT SECTION -->
-        <section class="contact section" id="contact">
-            <div class="contact-container">
-
-                <span class="section-subtitle" data-i18n="contactSubtitle">
-                    LET'S CONNECT
-                </span>
-
-                <h2 data-i18n="contactTitle">
-                    Let's Stay in Touch!
-                </h2>
-
-                <p data-i18n="contactDescription">
-                    Have something to share or just want to say hello?
-                    Feel free to reach out. I'd love to hear from you!
-                </p>
-
-                <div class="contact-email">
-                    <span data-i18n="contactEmail">Email Me</span>
-
-                    <a href="mailto:avellash.tik@gmail.com"
-                    class="btn btn-primary"
-                    data-i18n="contactButton">
-                        Say Hello ♡
-                    </a>
-
-                <div class="social-links">
-                    <a href="https://github.com/avellash" target="_blank" rel="noopener noreferrer">
-                        GitHub
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/avella-sh-69a925457/" target="_blank" rel="noopener noreferrer">
-                        LinkedIn
-                    </a>
-
-                    <a href="https://www.instagram.com/laednesy?hvrq=MXVzbDRzZjM2eHJ4Yg==" target="_blank" rel="noopener noreferrer">
-                        Instagram
-                    </a>
-                </div>
+                <button class="modal-cancel" id="projects-cancel">
+                    Kembali ke Beranda
+                </button>
 
             </div>
         </section>
 
+        <!-- POPUP SERTIFIKAT -->
+        <section id="certificates-modal" class="section-modal">
+
+            <div class="modal-content certificates-modal-content">
+
+                <!-- Tombol tutup -->
+                <button class="modal-close" id="certificates-close">&times;</button>
+
+                <div class="certificates-heading">
+                    <span class="section-subtitle">PENCAPAIAN DAN PERJALANAN</span>
+                    <h2>Sertifikat Saya <span>✿</span></h2>
+                    <p>
+                        Kumpulan sertifikat sebagai dokumentasi perjalanan
+                        belajar dan pengembangan kemampuan saya.
+                    </p>
+                </div>
+
+                <!-- Tampilan ketika belum ada sertifikat -->
+                <div class="certificates-empty">
+
+                    <div class="empty-illustration">
+                        <div class="empty-flower">✿</div>
+                        <div class="empty-certificate">
+                            <div class="certificate-line"></div>
+                            <div class="certificate-line short"></div>
+                            <div class="certificate-seal">✦</div>
+                        </div>
+                        <div class="empty-sparkle sparkle-one">✧</div>
+                        <div class="empty-sparkle sparkle-two">✦</div>
+                    </div>
+
+                    <h3>Sertifikat menyusul yaa (✿◠‿◠)</h3>
+
+                    <p>
+                        Setiap perjalanan dimulai dari langkah kecil.
+                        Saat ini saya masih terus belajar dan mengembangkan
+                        kemampuan untuk meraih pencapaian baru.
+                    </p>
+
+                    <span class="empty-note">Semoga segera ada yang bisa dibagikan! ♡</span>
+
+                </div>
+
+                <button class="modal-cancel" id="certificates-cancel">
+                    Kembali ke Beranda
+                </button>
+
+            </div>
+        </section>
+
+        <!-- POPUP CONTACT -->
+        <section id="contact-modal" class="section-modal">
+
+            <div class="modal-content contact-modal-content">
+
+                <button class="modal-close" id="contact-close">&times;</button>
+
+                <div class="contact-layout">
+
+                    <!-- Bagian kiri: Sapaan dan ilustrasi -->
+                    <div class="contact-intro">
+
+                        <span class="section-subtitle">A LITTLE HELLO FROM MY GARDEN</span>
+
+                        <h2>
+                            Let's Grow<br>
+                            <span>Something Together!</span>
+                        </h2>
+
+                        <p>
+                            Senang bisa terhubung denganmu!
+                            Jika ingin berdiskusi, berkolaborasi, atau sekadar
+                            menyapa, pintu komunikasi saya selalu terbuka.
+                        </p>
+
+                        <!-- Ilustrasi taman sederhana -->
+                        <div class="contact-garden">  
+
+                            <!-- Rumput taman dengan bentuk daun melengkung -->
+                            <svg class="contact-grass-art"
+                                viewBox="0 0 600 150"
+                                preserveAspectRatio="none"
+                                xmlns="http://www.w3.org/2000/svg">
+
+                                <!-- Rumput kiri -->
+                                <g class="grass-left">
+                                    <path d="M20 150 Q15 105 35 75 Q34 112 20 150Z"/>
+                                    <path d="M35 150 Q28 95 65 65 Q48 112 35 150Z"/>
+                                    <path d="M45 150 Q48 105 85 95 Q65 125 45 150Z"/>
+                                    <path d="M15 150 Q0 120 5 100 Q20 125 15 150Z"/>
+                                </g>
+
+                                <!-- Rumput tengah -->
+                                <g class="grass-middle">
+                                    <path d="M270 150 Q245 105 265 65 Q275 110 270 150Z"/>
+                                    <path d="M285 150 Q275 90 310 55 Q300 110 285 150Z"/>
+                                    <path d="M300 150 Q315 100 350 85 Q330 120 300 150Z"/>
+                                    <path d="M280 150 Q255 120 250 95 Q275 120 280 150Z"/>
+                                </g>
+
+                                <!-- Rumput kanan -->
+                                <g class="grass-right">
+                                    <path d="M525 150 Q500 105 520 65 Q530 110 525 150Z"/>
+                                    <path d="M540 150 Q535 90 570 60 Q555 115 540 150Z"/>
+                                    <path d="M550 150 Q570 110 595 100 Q580 130 550 150Z"/>
+                                    <path d="M530 150 Q510 125 505 100 Q530 120 530 150Z"/>
+                                </g>
+
+                                <!-- Rumput kecil di sela-sela -->
+                                <g class="grass-small">
+                                    <path d="M130 150 Q120 125 135 105 Q140 130 130 150Z"/>
+                                    <path d="M145 150 Q150 125 170 115 Q160 140 145 150Z"/>
+                                    <path d="M400 150 Q390 125 405 105 Q415 130 400 150Z"/>
+                                    <path d="M420 150 Q425 125 445 115 Q435 140 420 150Z"/>
+                                </g>
+
+                            </svg>
+
+
+                            <div class="garden-flower flower-one">
+                                <span>✿</span>
+                            </div>
+
+                            <div class="garden-flower flower-two">
+                                <span>✿</span>
+                            </div>
+
+                            <div class="garden-flower flower-three">
+                                <span>✿</span>
+                            </div>
+
+                            <div class="garden-grass"></div>
+
+                            <div class="garden-bee">🐝</div>
+
+                        </div>
+
+                        <span class="contact-note">
+                            A small message can grow into something wonderful ♡
+                        </span>
+
+                    </div>
+
+                    <!-- Bagian kanan: Informasi kontak -->
+                    <div class="contact-information">
+
+                        <div class="contact-section-heading">
+                            <span>01 / EMAIL</span>
+                            <h3>Drop me a message</h3>
+                            <p>Ingin menghubungi saya secara langsung?</p>
+                        </div>
+
+                        <!-- Kartu email -->
+                        <div class="contact-email-card">
+
+                            <div class="contact-icon">✉</div>
+
+                            <div class="email-detail">
+                                <span>Alamat Email</span>
+                                <strong>avellash.tik@gmail.com</strong>
+                            </div>
+
+                            <button
+                                type="button"
+                                id="copy-email"
+                                class="copy-email-btn"
+                                aria-label="Salin alamat email"
+                                title="Salin email">
+                                ⧉
+                            </button>
+
+                            <a href="mailto:avellash.tik@gmail.com"
+                            class="contact-send-btn">
+                                Kirim Email ↗
+                            </a>
+
+                        </div>
+
+                        <!-- Media sosial -->
+                        <div class="contact-section-heading social-heading">
+                            <span>02 / FIND ME ELSEWHERE</span>
+                            <h3>Let's Connect!</h3>
+                        </div>
+
+                        <div class="contact-social-grid">
+
+                            <a href="https://github.com/avellash"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="contact-social-card">
+
+                                <span class="social-icon">⌘</span>
+                                <span class="social-name">GitHub</span>
+                                <span class="social-description">My projects</span>
+                                <span class="social-arrow">↗</span>
+
+                            </a>
+
+                            <a href="https://www.linkedin.com/in/avella-sh-69a925457/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="contact-social-card">
+
+                                <span class="social-icon">in</span>
+                                <span class="social-name">LinkedIn</span>
+                                <span class="social-description">Professional profile</span>
+                                <span class="social-arrow">↗</span>
+
+                            </a>
+
+                            <a href="https://www.instagram.com/laednesy?hvrq=MXVzbDRzZjM2eHJ4Yg=="
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="contact-social-card">
+
+                                <span class="social-icon">◎</span>
+                                <span class="social-name">Instagram</span>
+                                <span class="social-description">A little glimpse of me</span>
+                                <span class="social-arrow">↗</span>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button class="modal-cancel" id="contact-cancel">
+                    ← Kembali ke Beranda
+                </button>
+
+            </div>
+        </section>
     </main>
 
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <p data-i18n-html="footerMade">
-            Made with <span>♡</span> by Avella
-        </p>
-
-        <p data-i18n="footerCopyright">
-            © 2026 All Rights Reserved.
-        </p>
-    </footer>
+    <!-- ========================================
+         8. NOTIFIKASI
+         Muncul saat pengguna memilih level terkunci
+    ========================================= -->
+    <div id="toast-message" class="toast-message">
+        <span>🌷</span>
+        <p></p>
+    </div>
 
 
-    <!-- JAVASCRIPT -->
+    <!-- File JavaScript utama -->
     <script src="js/script.js"></script>
 
 </body>

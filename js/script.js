@@ -1,1293 +1,1453 @@
-/* ========================================
-   1. MOBILE NAVIGATION
-======================================== */
 
-const menuToggle = document.getElementById('menu-toggle');
-const navMenu = document.getElementById('nav-menu');
-const navLinks = document.querySelectorAll('.nav-menu a');
+// ==========================================
+// 1. DATA LEVEL PORTOFOLIO
+// Daftar bagian yang ada di dalam taman
+// ==========================================
 
-// Buka atau tutup menu saat tombol ditekan
-if (menuToggle && navMenu) {
-    menuToggle.addEventListener('click', () => {
-        const isOpen = navMenu.classList.toggle('active');
+const sections = [
+    "About",
+    "Education History",
+    "Skills",
+    "Projects",
+    "Certificates",
+    "Contact"
+];
 
-        menuToggle.textContent = isOpen ? '✕' : '☰';
-        menuToggle.setAttribute('aria-expanded', String(isOpen));
+// Jumlah level yang sudah terbuka
+// Level pertama (About) terbuka sejak awal
+let highestUnlocked = 0;
 
-        menuToggle.setAttribute(
-            'aria-label',
-            isOpen ? 'Close navigation' : 'Open navigation'
-        );
-    });
-
-    // Tutup menu setelah salah satu tautan dipilih
-    navLinks.forEach((link) => {
-        link.addEventListener('click', () => {
-            navMenu.classList.remove('active');
-            menuToggle.textContent = '☰';
-            menuToggle.setAttribute('aria-expanded', 'false');
-            menuToggle.setAttribute('aria-label', 'Open navigation');
-        });
-    });
-}
+// Level yang sedang dikunjungi
+let currentLevel = 0;
 
 
-/* ========================================
-   2. SCROLL REVEAL ANIMATION
-======================================== */
+// ==========================================
+// 2. MENGAMBIL ELEMEN HTML
+// Menghubungkan JavaScript dengan elemen halaman
+// ==========================================
 
-const revealElements = document.querySelectorAll(
-    '.section-heading, .about-container, .education-history, .skill-card, .project-card, .contact-container'
-);
+const levels = document.querySelectorAll(".level");
 
-// Tambahkan class reveal ke elemen yang akan dianimasikan
-revealElements.forEach((element) => {
-    element.classList.add('reveal');
-});
+const beePlayer = document.getElementById("bee-player");
 
-// Tampilkan elemen ketika masuk ke area layar
-if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver(
-        (entries, observer) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('show');
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        {
-            threshold: 0.12
-        }
-    );
+const currentSection = document.getElementById("current-section");
+const progressCount = document.getElementById("progress-count");
+const progressFill = document.getElementById("progress-fill");
 
-    revealElements.forEach((element) => {
-        revealObserver.observe(element);
-    });
+const toastMessage = document.getElementById("toast-message");
+const toastText = toastMessage.querySelector("p");
 
-} else {
-    // Tampilkan semua elemen jika browser tidak mendukung IntersectionObserver
-    revealElements.forEach((element) => {
-        element.classList.add('show');
-    });
-}
+const loadingScreen = document.getElementById("loading-screen");
 
 
-/* ========================================
-   3. ACTIVE NAVIGATION LINK
-======================================== */
+// ==========================================
+// 3. LOADING SCREEN
+// Menyembunyikan loading setelah halaman dibuka
+// ==========================================
 
-const pageSections = document.querySelectorAll('main section[id]');
+window.addEventListener("load", () => {
 
-if ('IntersectionObserver' in window && pageSections.length > 0) {
-    const sectionObserver = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    const currentId = entry.target.getAttribute('id');
+    setTimeout(() => {
+        loadingScreen.classList.add("hide");
+    }, 2100);
 
-                    navLinks.forEach((link) => {
-                        const isCurrent =
-                            link.getAttribute('href') === `#${currentId}`;
-
-                        link.classList.toggle('active', isCurrent);
-                    });
-                }
-            });
-        },
-        {
-            rootMargin: '-35% 0px -55% 0px'
-        }
-    );
-
-    pageSections.forEach((section) => {
-        sectionObserver.observe(section);
-    });
-}
-
-/* ========================================
-   4. LANGUAGE SWITCH
-   Mengatur pergantian bahasa Inggris dan Indonesia
-======================================== */
-
-// Daftar terjemahan
-const translations = {
-    en: {
-        // Navbar
-        navHome: 'Home',
-        navAbout: 'About',
-        navEducation: 'Education',
-        navSkills: 'Skills',
-        navProjects: 'Projects',
-        navContact: 'Contact',
-
-        // Home
-        heroSubtitle: '✿ WELCOME TO MY PORTFOLIO ✿',
-        heroTitle: 'Hello, I\'m <span>Avella.</span>',
-        heroRole: 'Informatics Student',
-        heroDescription: 'I am <strong>Avella Salsabella Hermawan</strong>, but you can call me <strong>Avella</strong>. I am currently an Informatics student at <strong>Universitas Mulawarman</strong>. I enjoy learning new things, exploring technology, and creating interesting projects. Welcome to my little corner of the internet! ♡',
-        heroButton1: 'Explore My Works',
-        heroButton2: 'About Me',
-        heroCaption: 'a little piece of me',
-        heroDecoration: 'growing through creativity & technology ✿',
-
-        // About
-        aboutSubtitle: 'GET TO KNOW ME',
-        aboutTitle: 'A Little About Me',
-        aboutDescription: 'Some things about the person behind this portfolio.',
-        aboutHello: 'Hello there! <span>♡</span>',
-        aboutName: 'Name',
-        aboutNickname: 'Nickname',
-        aboutBirth: 'Place of Birth',
-        aboutLiving: 'Currently Living',
-        aboutInterests: 'Interests',
-        aboutParagraph1: 'I am an Informatics student who enjoys exploring technology and understanding how things work behind the scenes. I like learning new concepts, experimenting with different tools, and challenging myself to understand how technology can be used to solve problems and create meaningful solutions.',
-        aboutParagraph2: 'I have a special interest in <strong>Machine Learning, Artificial Intelligence (AI), and Cyber Security</strong>. I am curious about how machines learn from data, how AI can make technology smarter, and how digital systems can be protected from security threats. This interest encourages me to keep exploring and deepening my knowledge in these fields.',
-        aboutParagraph3: 'This portfolio is a collection of my learning journey, projects, and experiences as I grow in the world of technology. I am always open to learning new things, exploring possibilities, and continuously improving myself. ♡',
-
-        // Education
-        educationSubtitle: 'MY JOURNEY',
-        educationTitle: 'Education History',
-        educationDescription: 'A little look at my educational journey.',
-        kindergarten: 'Kindergarten',
-        elementary: 'Elementary School',
-        juniorHigh: 'Junior High School',
-        seniorHigh: 'Senior High School',
-        university: 'University - Informatics',
-
-        // Skills
-        skillsSubtitle: 'WHAT I CAN DO',
-        skillsTitle: 'My Skills',
-        skillsDescription: 'Technologies and tools I\'ve been learning.',
-        skillHTML: 'Building the structure of websites.',
-        skillCSS: 'Styling and designing web pages.',
-        skillJS: 'Adding interactions to websites.',
-        skillTensorFlow: 'Building and training custom CNN models.',
-        skillPython: 'Exploring programming and data.',
-        skillFlutter: 'Creating mobile application interfaces.',
-
-        // Projects
-        projectsSubtitle: 'MY CREATIVE JOURNEY',
-        projectsTitle: 'Featured Projects',
-        projectsDescription: 'A collection of projects I\'ve worked on.',
-        categoryML: 'Machine Learning',
-        categoryWeb: 'Web Development',
-        categoryApp: 'App Development',
-        categoryEcommerce: 'E-Commerce',
-        projectCNN: 'A web-based image classification project that uses Convolutional Neural Network (CNN) technology.',
-        projectILAND: 'A fan-made website featuring participant profiles, performances, songs, and information about the survival show.',
-        projectIStage: 'A mobile application project developed as part of my learning journey in application development.',
-        projectILLIT: 'An album store project inspired by ILLIT, featuring album collections and a shopping experience for fans.',
-        viewProject: 'View Project →',
-        viewSource: 'View Source Code →',
-
-        // Contact
-        contactSubtitle: 'LET\'S CONNECT',
-        contactTitle: 'Let\'s Stay in Touch!',
-        contactDescription: 'Have something to share or just want to say hello? Feel free to reach out. I\'d love to hear from you!',
-        contactEmail: 'Email Me',
-        contactButton: 'Say Hello ♡',
-
-        // Footer
-        footerMade: 'Made with <span>♡</span> by Avella',
-        footerCopyright: '© 2026 All Rights Reserved.'
-    },
-
-    id: {
-        // Navbar
-        navHome: 'Beranda',
-        navAbout: 'Tentang',
-        navEducation: 'Pendidikan',
-        navSkills: 'Keahlian',
-        navProjects: 'Proyek',
-        navContact: 'Kontak',
-
-        // Home
-        heroSubtitle: '✿ SELAMAT DATANG DI PORTOFOLIO SAYA ✿',
-        heroTitle: 'Halo, saya <span>Avella.</span>',
-        heroRole: 'Mahasiswa Informatika',
-        heroDescription: 'Saya <strong>Avella Salsabella Hermawan</strong>, tetapi kamu bisa memanggil saya <strong>Avella</strong>. Saat ini saya merupakan mahasiswa di <strong>Universitas Mulawarman</strong>, jurusan Informatika. Saya senang mempelajari hal baru, mengeksplorasi teknologi, dan membuat berbagai proyek menarik. Selamat datang di sudut kecil internet saya! ♡',
-        heroButton1: 'Jelajahi Karya Saya',
-        heroButton2: 'Tentang Saya',
-        heroCaption: 'sedikit tentang diriku',
-        heroDecoration: 'bertumbuh melalui kreativitas & teknologi ✿',
-
-        // About
-        aboutSubtitle: 'KENALI SAYA',
-        aboutTitle: 'Sedikit Tentang Saya',
-        aboutDescription: 'Beberapa hal tentang sosok di balik portofolio ini.',
-        aboutHello: 'Halo! ♡',
-        aboutName: 'Nama',
-        aboutNickname: 'Nama Panggilan',
-        aboutBirth: 'Tempat Lahir',
-        aboutLiving: 'Saat Ini Tinggal',
-        aboutInterests: 'Minat',
-        aboutParagraph1: 'Saya adalah mahasiswa Informatika yang senang mengeksplorasi teknologi dan memahami cara kerja berbagai hal di balik layar. Saya suka mempelajari konsep baru, bereksperimen dengan berbagai tools, dan menantang diri sendiri untuk memahami bagaimana teknologi dapat digunakan untuk memecahkan masalah serta menciptakan solusi yang bermakna.',
-        aboutParagraph2: 'Saya memiliki ketertarikan khusus pada <strong>Machine Learning, Artificial Intelligence (AI), dan Cyber Security</strong>. Saya penasaran bagaimana mesin dapat belajar dari data, bagaimana AI dapat membuat teknologi menjadi lebih cerdas, dan bagaimana sistem digital dapat dilindungi dari ancaman keamanan. Ketertarikan ini mendorong saya untuk terus mengeksplorasi dan memperdalam pengetahuan di bidang tersebut.',
-        aboutParagraph3: 'Portofolio ini merupakan kumpulan perjalanan belajar, proyek, dan pengalaman saya seiring berkembang di dunia teknologi. Saya selalu terbuka untuk mempelajari hal baru, mengeksplorasi berbagai kemungkinan, dan terus mengembangkan diri. ♡',
-
-        // Education
-        educationSubtitle: 'PERJALANAN SAYA',
-        educationTitle: 'Riwayat Pendidikan',
-        educationDescription: 'Sekilas tentang perjalanan pendidikan saya.',
-        kindergarten: 'Taman Kanak-Kanak',
-        elementary: 'Sekolah Dasar',
-        juniorHigh: 'Sekolah Menengah Pertama',
-        seniorHigh: 'Sekolah Menengah Atas',
-        university: 'Universitas - Informatika',
-
-        // Skills
-        skillsSubtitle: 'KEMAMPUAN SAYA',
-        skillsTitle: 'Keahlian Saya',
-        skillsDescription: 'Teknologi dan tools yang sedang saya pelajari.',
-        skillHTML: 'Membangun struktur situs web.',
-        skillCSS: 'Mengatur tampilan dan desain halaman web.',
-        skillJS: 'Menambahkan interaksi pada situs web.',
-        skillTensorFlow: 'Membangun dan melatih model CNN khusus.',
-        skillPython: 'Mengeksplorasi pemrograman dan data.',
-        skillFlutter: 'Membuat antarmuka aplikasi mobile.',
-
-        // Projects
-        projectsSubtitle: 'PERJALANAN KREATIF SAYA',
-        projectsTitle: 'Proyek Unggulan',
-        projectsDescription: 'Kumpulan proyek yang pernah saya kerjakan.',
-        categoryML: 'Machine Learning',
-        categoryWeb: 'Pengembangan Web',
-        categoryApp: 'Pengembangan Aplikasi',
-        categoryEcommerce: 'E-Commerce',
-        projectCNN: 'Proyek klasifikasi gambar berbasis web yang menggunakan teknologi Convolutional Neural Network (CNN).',
-        projectILAND: 'Situs web buatan penggemar yang menampilkan profil peserta, penampilan, lagu, dan informasi tentang survival show.',
-        projectIStage: 'Proyek aplikasi mobile yang dikembangkan sebagai bagian dari perjalanan belajar saya dalam pengembangan aplikasi.',
-        projectILLIT: 'Proyek toko album yang terinspirasi dari ILLIT, menampilkan koleksi album dan pengalaman berbelanja bagi para penggemar.',
-        viewProject: 'Lihat Proyek →',
-        viewSource: 'Lihat Kode Sumber →',
-
-        // Contact
-        contactSubtitle: 'MARI TERHUBUNG',
-        contactTitle: 'Mari Tetap Terhubung!',
-        contactDescription: 'Punya sesuatu untuk dibagikan atau sekadar ingin menyapa? Jangan ragu untuk menghubungi saya. Saya senang mendengar kabar dari Anda!',
-        contactEmail: 'Hubungi Saya melalui Email',
-        contactButton: 'Sapa Saya ♡',
-
-        // Footer
-        footerMade: 'Dibuat dengan <span>♡</span> oleh Avella',
-        footerCopyright: '© 2026 Hak Cipta Dilindungi.'
-    }
-};
-
-
-/* ========================================
-   5. LANGUAGE SWITCH FUNCTION
-======================================== */
-
-// Mengambil tombol bahasa
-const languageButtons = document.querySelectorAll('.language-btn');
-
-// Mengambil elemen yang memiliki atribut terjemahan
-const translatableElements = document.querySelectorAll(
-    '[data-i18n], [data-i18n-html]'
-);
-
-
-// Fungsi untuk mengganti bahasa
-function setLanguage(language) {
-    const dictionary = translations[language];
-
-    // Hentikan proses jika bahasa tidak tersedia
-    if (!dictionary) return;
-
-    // Mengubah atribut bahasa pada HTML
-    document.documentElement.lang = language;
-
-    // Mengganti teks setiap elemen
-    translatableElements.forEach((element) => {
-        const textKey = element.dataset.i18n;
-        const htmlKey = element.dataset.i18nHtml;
-
-        if (textKey && dictionary[textKey] !== undefined) {
-            element.textContent = dictionary[textKey];
-        }
-
-        if (htmlKey && dictionary[htmlKey] !== undefined) {
-            element.innerHTML = dictionary[htmlKey];
-        }
-    });
-
-    // Mengubah tampilan tombol bahasa yang aktif
-    languageButtons.forEach((button) => {
-        const isActive = button.dataset.lang === language;
-
-        button.classList.toggle('active', isActive);
-        button.setAttribute('aria-pressed', String(isActive));
-    });
-
-    // Memperbarui bagian lain yang memiliki konten dinamis
-    document.dispatchEvent(
-        new CustomEvent('portfolioLanguageChanged', {
-            detail: { language }
-        })
-    );
-
-    // Menyimpan pilihan bahasa pengguna
-    try {
-        localStorage.setItem('portfolioLanguage', language);
-    } catch (error) {
-        // Tetap menjalankan pergantian bahasa jika penyimpanan tidak tersedia
-    }
-}
-
-
-// Menambahkan event click pada tombol bahasa
-languageButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-        setLanguage(button.dataset.lang);
-
-        // Menutup menu navigasi setelah bahasa dipilih
-        if (navMenu && menuToggle) {
-            navMenu.classList.remove('active');
-            menuToggle.textContent = '☰';
-            menuToggle.setAttribute('aria-expanded', 'false');
-            menuToggle.setAttribute('aria-label', 'Open navigation');
-        }
-    });
 });
 
 
-// Mengambil bahasa yang pernah dipilih pengguna
-let savedLanguage = 'en';
+// ==========================================
+// 4. MENAMPILKAN STATUS LEVEL
+// Mengatur bunga terkunci dan terbuka
+// ==========================================
 
-try {
-    savedLanguage = localStorage.getItem('portfolioLanguage') || 'en';
-} catch (error) {
-    // Gunakan bahasa Inggris jika localStorage tidak tersedia
-}
+function renderLevels() {
 
-// Memastikan bahasa yang tersimpan valid
-if (!translations[savedLanguage]) {
-    savedLanguage = 'en';
-}
+    levels.forEach((level, index) => {
 
-// Menerapkan bahasa saat halaman pertama kali dibuka
-setLanguage(savedLanguage);
+        // Hapus status sebelumnya
+        level.classList.remove("locked", "unlocked", "current");
 
-/* ========================================
-   6. HOME - INTERACTIVE EFFECTS
-======================================== */
+        // Level yang sudah terbuka
+        if (index <= highestUnlocked) {
 
-(() => {
-    // Periksa preferensi animasi pengunjung
-    const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
+            level.classList.add("unlocked");
 
-    if (reduceMotion) return;
+            // Level yang sedang dikunjungi
+            if (index === currentLevel) {
+                level.classList.add("current");
+            }
 
-    /* ------------------------------------
-       1. TYPING ANIMATION
-    ------------------------------------ */
-
-    const typingElement = document.getElementById("typing-text");
-
-    const roles = {
-        en: [
-            "creativity",
-            "technology",
-            "web development",
-            "machine learning",
-            "new possibilities"
-        ],
-        id: [
-            "kreativitas",
-            "teknologi",
-            "pengembangan web",
-            "machine learning",
-            "hal baru"
-        ]
-    };
-
-    let currentRoleIndex = 0;
-    let currentCharacter = 0;
-    let deleting = false;
-    let typingTimer;
-
-    function typeRole() {
-        if (!typingElement) return;
-
-        const language = document.documentElement.lang === "id"
-            ? "id"
-            : "en";
-
-        const currentRoles = roles[language];
-        const currentWord = currentRoles[currentRoleIndex];
-
-        if (deleting) {
-            currentCharacter--;
         } else {
-            currentCharacter++;
+
+            // Level yang belum terbuka
+            level.classList.add("locked");
+
         }
 
-        typingElement.textContent = currentWord.substring(
-            0,
-            currentCharacter
+    });
+
+}
+
+
+// ==========================================
+// 5. UPDATE PROGRESS NAVBAR
+// Mengubah nama bagian dan persentase progres
+// ==========================================
+
+function updateProgress() {
+
+    // Menampilkan nama bagian yang sedang dikunjungi
+    currentSection.textContent = sections[currentLevel];
+
+    // Menampilkan nomor progres
+    progressCount.textContent =
+        String(currentLevel + 1).padStart(2, "0") +
+        " / " +
+        String(sections.length).padStart(2, "0");
+
+    // Menghitung persentase progres
+    const percentage =
+        ((highestUnlocked + 1) / sections.length) * 100;
+
+    progressFill.style.width = percentage + "%";
+
+}
+
+
+// ==========================================
+// 6. MEMINDAHKAN KARAKTER LEBAH
+// Lebah mengikuti bunga yang dipilih
+// ==========================================
+
+function moveBee(levelIndex) {
+
+    const selectedLevel = levels[levelIndex];
+
+    // Mengambil posisi bunga
+    const mapRect = document
+        .getElementById("garden-map")
+        .getBoundingClientRect();
+
+    const flowerRect = selectedLevel.getBoundingClientRect();
+
+    // Menghitung posisi bunga di dalam taman
+    const x =
+        flowerRect.left -
+        mapRect.left +
+        flowerRect.width / 2;
+
+    const y =
+        flowerRect.top -
+        mapRect.top +
+        flowerRect.height / 2;
+
+    // Memindahkan lebah ke posisi bunga
+    beePlayer.style.left = x + "px";
+    beePlayer.style.top = y + "px";
+
+}
+
+
+// ==========================================
+// 7. NOTIFIKASI LEVEL TERKUNCI
+// Pesan kecil saat pengunjung memilih bunga terkunci
+// ==========================================
+
+let toastTimer;
+
+function showToast(message) {
+
+    // Mengisi teks notifikasi
+    toastText.textContent = message;
+
+    // Menampilkan notifikasi
+    toastMessage.classList.add("show");
+
+    // Menghapus timer sebelumnya
+    clearTimeout(toastTimer);
+
+    // Menyembunyikan notifikasi setelah beberapa detik
+    toastTimer = setTimeout(() => {
+
+        toastMessage.classList.remove("show");
+
+    }, 2500);
+
+}
+
+
+// ==========================================
+// 8. MEMBUKA LEVEL
+// Mengatur perpindahan dan pembukaan level berikutnya
+// ==========================================
+
+function openLevel(levelIndex) {
+
+    // Memeriksa apakah level masih terkunci
+    if (levelIndex > highestUnlocked) {
+
+        const previousSection = sections[levelIndex - 1];
+
+        showToast(
+            `Buka bagian ${previousSection} terlebih dahulu, ya! 🌷`
         );
 
-        let delay = deleting ? 45 : 90;
+        return;
 
-        if (!deleting && currentCharacter === currentWord.length) {
-            deleting = true;
-            delay = 1500;
-        } else if (deleting && currentCharacter === 0) {
-            deleting = false;
+    }
 
-            currentRoleIndex =
-                (currentRoleIndex + 1) % currentRoles.length;
+    // Menyimpan level yang sedang dikunjungi
+    currentLevel = levelIndex;
 
-            delay = 350;
+    // Jika pengunjung membuka level terbaru,
+    // buka juga level berikutnya
+    if (
+        levelIndex === highestUnlocked &&
+        highestUnlocked < sections.length - 1
+    ) {
+
+        highestUnlocked++;
+
+    }
+
+    // Memperbarui tampilan level
+    renderLevels();
+
+    // Memperbarui progres navbar
+    updateProgress();
+
+    // Memindahkan lebah
+    moveBee(levelIndex);
+
+}
+
+// ==========================================
+// 9. EVENT KLIK BUNGA
+// ==========================================
+levels.forEach((level) => {
+
+    level.addEventListener("click", () => {
+
+        const levelIndex = Number(level.dataset.level);
+
+        // Periksa apakah level terkunci
+        if (levelIndex > highestUnlocked) {
+            openLevel(levelIndex);
+            return;
         }
 
-        typingTimer = setTimeout(typeRole, delay);
-    }
+        // Level About
+        if (levelIndex === 0) {
+            openLevel(0);
+            openAbout();
+            return;
+        }
 
-    if (typingElement) {
-        typeRole();
+        // Level Education
+        if (levelIndex === 1) {
+            openLevel(1);
+            openEducation();
+            return;
+        }
 
-        // Menyesuaikan teks ketika bahasa website diganti
-        const languageObserver = new MutationObserver(() => {
-            clearTimeout(typingTimer);
+        // Level 2: Skills
+        if (levelIndex === 2) {
 
-            currentRoleIndex = 0;
-            currentCharacter = 0;
-            deleting = false;
+            openLevel(2);
+            openSkills();
 
-            typingElement.textContent = "";
+            return;
+        }
 
-            typeRole();
-        });
+        if (levelIndex === 3) {
+            openLevel(3);
+            openProjects();
+            return;
+        }
 
-        languageObserver.observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ["lang"]
-        });
-    }
+        if (levelIndex === 4) {
+            openLevel(4);
+            openCertificates();
+            return;
+        }
 
+        if (levelIndex === 5) {
+            openLevel(5);
+            openContact();
+            return;
+        }
+    });
 
-    /* ------------------------------------
-       2. FALLING FLOWER PETALS
-    ------------------------------------ */
+});
+
+// ==========================================
+// 10. EFEK KELopak BUNGA
+// Membuat kelopak bunga jatuh dari atas layar
+// ==========================================
+
+function createPetal() {
 
     const petalContainer = document.getElementById("petal-container");
 
-    if (petalContainer) {
-        const petalSymbols = ["✿", "❀", "✽", "·"];
+    // Membuat elemen kelopak baru
+    const petal = document.createElement("span");
 
-        for (let i = 0; i < 18; i++) {
-            const petal = document.createElement("span");
+    petal.classList.add("petal");
 
-            petal.className = "petal";
+    // Memilih karakter kelopak secara acak
+    const petalCharacters = ["✿", "❀", "❁", "✾"];
 
-            petal.textContent =
-                petalSymbols[i % petalSymbols.length];
+    petal.textContent =
+        petalCharacters[
+            Math.floor(Math.random() * petalCharacters.length)
+        ];
 
-            petal.style.setProperty(
-                "--petal-left",
-                `${(i * 37 + 11) % 100}%`
-            );
+    // Mengatur posisi dan ukuran secara acak
+    petal.style.left = Math.random() * 100 + "vw";
 
-            petal.style.setProperty(
-                "--petal-size",
-                `${12 + (i % 4) * 5}px`
-            );
+    petal.style.fontSize =
+        (Math.random() * 10 + 10) + "px";
 
-            petal.style.setProperty(
-                "--petal-duration",
-                `${9 + (i % 6) * 2}s`
-            );
+    petal.style.animationDuration =
+        (Math.random() * 5 + 5) + "s";
 
-            petal.style.setProperty(
-                "--petal-delay",
-                `${-(i % 10) * 1.5}s`
-            );
+    // Menambahkan kelopak ke halaman
+    petalContainer.appendChild(petal);
 
-            petalContainer.appendChild(petal);
-        }
-    }
+    // Menghapus kelopak setelah animasi selesai
+    setTimeout(() => {
 
+        petal.remove();
 
-    /* ------------------------------------
-       3. PROFILE CARD 3D TILT
-    ------------------------------------ */
+    }, 11000);
 
-    const profileCard = document.getElementById("profile-card");
-
-    if (profileCard && window.matchMedia("(hover: hover)").matches) {
-        profileCard.addEventListener("mousemove", (event) => {
-            const rect = profileCard.getBoundingClientRect();
-
-            const x = event.clientX - rect.left;
-            const y = event.clientY - rect.top;
-
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-
-            const rotateX = ((y - centerY) / centerY) * -6;
-            const rotateY = ((x - centerX) / centerX) * 6;
-
-            profileCard.style.transform =
-                `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        });
-
-        profileCard.addEventListener("mouseleave", () => {
-            profileCard.style.transform =
-                "rotateX(0deg) rotateY(0deg)";
-        });
-    }
+}
 
 
-    /* ------------------------------------
-       4. BACKGROUND LIGHT FOLLOWS CURSOR
-    ------------------------------------ */
+// Membuat kelopak secara berkala
+setInterval(createPetal, 900);
 
-    const hero = document.querySelector(".hero");
 
-    if (hero && window.matchMedia("(hover: hover)").matches) {
-        hero.addEventListener("pointermove", (event) => {
-            const rect = hero.getBoundingClientRect();
+// ==========================================
+// 11. EFEK SPARKLE
+// Membuat cahaya kecil di sekitar taman
+// ==========================================
 
-            const x = ((event.clientX - rect.left) / rect.width) * 100;
-            const y = ((event.clientY - rect.top) / rect.height) * 100;
+function createSparkles() {
 
-            hero.style.setProperty("--mouse-x", `${x}%`);
-            hero.style.setProperty("--mouse-y", `${y}%`);
-        });
-    }
+    const sparkleContainer =
+        document.getElementById("sparkle-container");
 
-})();
+    const gardenMap = document.getElementById("garden-map");
+
+    const sparkle = document.createElement("span");
+
+    sparkle.classList.add("sparkle");
+
+    sparkle.textContent = "✧";
+
+    // Posisi sparkle di sekitar area taman
+    sparkle.style.left = Math.random() * 95 + "%";
+    sparkle.style.top = Math.random() * 95 + "%";
+
+    // Menambahkan sparkle ke taman
+    gardenMap.appendChild(sparkle);
+
+    // Menghapus sparkle setelah beberapa saat
+    setTimeout(() => {
+
+        sparkle.remove();
+
+    }, 2500);
+
+}
+
+
+// Membuat sparkle secara berkala
+setInterval(createSparkles, 700);
+
+
+// ==========================================
+// 12. INISIALISASI HALAMAN
+// Menjalankan fungsi awal ketika halaman dibuka
+// ==========================================
+
+function initializeGarden() {
+
+    // Menampilkan status awal level
+    renderLevels();
+
+    // Menampilkan progres awal
+    updateProgress();
+
+    // Menempatkan lebah di bunga pertama
+    moveBee(currentLevel);
+
+}
+
+
+// Menjalankan inisialisasi
+initializeGarden();
+
+
+// ==========================================
+// 13. RESPONSIVE POSITION
+// Menyesuaikan posisi lebah ketika ukuran layar berubah
+// ==========================================
+
+window.addEventListener("resize", () => {
+
+    moveBee(currentLevel);
+
+});
+
+// Tes apakah GSAP berhasil dimuat
+console.log("Versi GSAP:", gsap.version);
+
+// Tes animasi sederhana
+gsap.to("body", {
+    duration: 2,
+    backgroundColor: "#e8dff5",
+    ease: "power1.inOut"
+});
 
 
 /* ========================================
-   7. FLOWER CURSOR & PETAL TRAIL
+   14. ANIMASI RUMPUT TERTIUP ANGIN
 ======================================== */
+// Animasi rumput bergerak pelan tertiup angin
+document.querySelectorAll(".grass-decoration").forEach((grass, index) => {
+    gsap.to(grass, {
+        rotation: index % 2 === 0 ? 3 : -3,
+        transformOrigin: "50% 100%",
+        duration: 2 + index * 0.2,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+        delay: index * 0.15
+    });
+});
 
-(() => {
-    // Periksa apakah perangkat menggunakan mouse
-    const hasMouse = window.matchMedia(
-        "(hover: hover) and (pointer: fine)"
-    ).matches;
 
-    // Hormati pengaturan pengurangan animasi
-    const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
+// ==========================
+// ANIMASI ABOUT SECTION
+// ==========================
 
-    if (!hasMouse || reduceMotion) return;
+// Pastikan elemen About tersedia
+const aboutSection = document.querySelector(".about-section");
 
-    // Pilihan bentuk bunga dan kelopak
-    const flowerSymbols = ["✿", "❀", "✽"];
-    const petalSymbols = ["✿", "❀", "·", "✧"];
+if (aboutSection && typeof gsap !== "undefined") {
 
-    // Membuat elemen kursor bunga
-    const cursor = document.createElement("div");
-
-    cursor.className = "flower-cursor";
-    cursor.textContent = "✿";
-
-    document.body.appendChild(cursor);
-
-    let lastX = 0;
-    let lastY = 0;
-
-    // Membuat kelopak yang jatuh
-    function createPetal(x, y) {
-        const petal = document.createElement("span");
-
-        petal.className = "cursor-petal";
-
-        petal.textContent =
-            petalSymbols[Math.floor(Math.random() * petalSymbols.length)];
-
-        // Posisi awal kelopak
-        petal.style.left = `${x}px`;
-        petal.style.top = `${y}px`;
-
-        // Variasi ukuran dan gerakan
-        petal.style.setProperty(
-            "--petal-size",
-            `${10 + Math.random() * 12}px`
-        );
-
-        petal.style.setProperty(
-            "--petal-x",
-            `${-35 + Math.random() * 70}px`
-        );
-
-        petal.style.setProperty(
-            "--petal-y",
-            `${35 + Math.random() * 65}px`
-        );
-
-        petal.style.setProperty(
-            "--petal-rotation",
-            `${Math.random() * 360}deg`
-        );
-
-        petal.style.setProperty(
-            "--petal-duration",
-            `${1.2 + Math.random() * 1.2}s`
-        );
-
-        document.body.appendChild(petal);
-
-        // Hapus elemen setelah animasi selesai
-        petal.addEventListener("animationend", () => {
-            petal.remove();
-        });
-    }
-
-    // Mengikuti pergerakan mouse
-    document.addEventListener("pointermove", (event) => {
-        const x = event.clientX;
-        const y = event.clientY;
-
-        cursor.style.left = `${x}px`;
-        cursor.style.top = `${y}px`;
-
-        // Buat kelopak jika mouse bergerak cukup jauh
-        const distance = Math.hypot(
-            x - lastX,
-            y - lastY
-        );
-
-        if (distance > 18) {
-            createPetal(x, y);
-
-            lastX = x;
-            lastY = y;
+    // Animasi foto profil
+    gsap.from(".about-photo", {
+        opacity: 0,
+        scale: 0.7,
+        rotation: -12,
+        duration: 1.2,
+        ease: "back.out(1.7)",
+        scrollTrigger: {
+            trigger: aboutSection,
+            start: "top 75%"
         }
     });
 
-    // Efek saat kursor berada di atas elemen interaktif
-    document.querySelectorAll(
-        "a, button, input, textarea, select"
-    ).forEach((element) => {
-        element.addEventListener("mouseenter", () => {
-            cursor.classList.add("hovering");
-            cursor.textContent = "❀";
-        });
-
-        element.addEventListener("mouseleave", () => {
-            cursor.classList.remove("hovering");
-            cursor.textContent = "✿";
-        });
+    // Animasi teks dan informasi
+    gsap.from(".about-reveal", {
+        opacity: 0,
+        y: 35,
+        duration: 0.8,
+        stagger: 0.18,
+        ease: "power2.out",
+        scrollTrigger: {
+            trigger: aboutSection,
+            start: "top 75%"
+        }
     });
 
-})();
+    // Animasi hati pada foto
+    gsap.to(".photo-decoration", {
+        y: -8,
+        rotation: 12,
+        duration: 1.5,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+    });
+}
+
+
+
+/* =====================================
+   ABOUT MODAL INTERACTION
+===================================== */
+
+// Mengambil elemen About Modal
+const aboutModal = document.getElementById("about-modal");
+
+// Fungsi membuka modal About
+function openAbout() {
+
+    if (!aboutModal) return;
+
+    aboutModal.classList.add("active");
+    document.body.classList.add("modal-open");
+
+    // Animasi konten About menggunakan GSAP
+    if (typeof gsap !== "undefined") {
+
+        gsap.killTweensOf(".about-reveal");
+
+        gsap.fromTo(
+            ".about-modal-content .about-reveal",
+            {
+                opacity: 0,
+                y: 25
+            },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.7,
+                stagger: 0.12,
+                ease: "power2.out",
+                delay: 0.2
+            }
+        );
+
+        // Animasi foto profil
+        gsap.fromTo(
+            ".about-modal-content .about-photo",
+            {
+                opacity: 0,
+                scale: 0.8,
+                rotation: -8
+            },
+            {
+                opacity: 1,
+                scale: 1,
+                rotation: 0,
+                duration: 0.9,
+                ease: "back.out(1.5)"
+            }
+        );
+
+        // Animasi dekorasi hati
+        gsap.to(".about-modal-content .photo-decoration", {
+            y: -7,
+            rotation: 12,
+            duration: 1.5,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut"
+        });
+    }
+}
+
+// Fungsi menutup modal About
+function closeAboutModal() {
+
+    if (!aboutModal) return;
+
+    aboutModal.classList.remove("active");
+    document.body.classList.remove("modal-open");
+
+    if (typeof gsap !== "undefined") {
+        gsap.killTweensOf(".about-modal-content .photo-decoration");
+    }
+}
+
+// Event tombol dan modal
+if (aboutModal) {
+
+    const aboutCloseButton = aboutModal.querySelector(".modal-close");
+    const aboutCancelButton = aboutModal.querySelector(".modal-cancel");
+
+    if (aboutCloseButton) {
+        aboutCloseButton.addEventListener("click", closeAboutModal);
+    }
+
+    if (aboutCancelButton) {
+        aboutCancelButton.addEventListener("click", closeAboutModal);
+    }
+
+    // Menutup modal saat area luar diklik
+    aboutModal.addEventListener("click", function(event) {
+        if (event.target === aboutModal) {
+            closeAboutModal();
+        }
+    });
+
+    // Menutup modal dengan tombol Escape
+    document.addEventListener("keydown", function(event) {
+        if (
+            event.key === "Escape" &&
+            aboutModal.classList.contains("active")
+        ) {
+            closeAboutModal();
+        }
+    });
+}
+
+
+
+// =====================================
+// EDUCATION MODAL INTERACTION
+// =====================================
+
+// Mengambil elemen Education Modal
+const educationModal = document.getElementById("education-modal");
+
+
+// =====================================
+// MEMBUKA EDUCATION MODAL
+// =====================================
+
+function openEducation() {
+
+    if (!educationModal) return;
+
+    // Menampilkan popup Education
+    educationModal.classList.add("active");
+
+    // Mengunci scroll halaman utama
+    document.body.classList.add("modal-open");
+
+    // Animasi menggunakan GSAP
+    if (typeof gsap !== "undefined") {
+
+        // Animasi utama popup
+        gsap.fromTo(
+            educationModal.querySelector(".education-modal-content"),
+            {
+                opacity: 0,
+                scale: 0.92,
+                y: 25
+            },
+            {
+                opacity: 1,
+                scale: 1,
+                y: 0,
+                duration: 0.5,
+                ease: "back.out(1.4)"
+            }
+        );
+
+        // Animasi header
+        gsap.fromTo(
+            educationModal.querySelector(".education-header"),
+            {
+                opacity: 0,
+                y: -15
+            },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.5,
+                delay: 0.15,
+                ease: "power2.out"
+            }
+        );
+
+        // Animasi kartu pengantar
+        gsap.fromTo(
+            educationModal.querySelector(".education-intro-card"),
+            {
+                opacity: 0,
+                y: 15
+            },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.45,
+                delay: 0.25,
+                ease: "power2.out"
+            }
+        );
+
+        // Animasi setiap kartu pendidikan
+        gsap.fromTo(
+            educationModal.querySelectorAll(".education-item"),
+            {
+                opacity: 0,
+                x: -25
+            },
+            {
+                opacity: 1,
+                x: 0,
+                duration: 0.45,
+                stagger: 0.1,
+                delay: 0.3,
+                ease: "power2.out"
+            }
+        );
+
+        // Animasi catatan kecil
+        gsap.fromTo(
+            educationModal.querySelector(".education-note"),
+            {
+                opacity: 0,
+                y: 15
+            },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.4,
+                delay: 0.8,
+                ease: "power2.out"
+            }
+        );
+
+    }
+}
+
+
+// =====================================
+// MENUTUP EDUCATION MODAL
+// =====================================
+
+function closeEducation() {
+
+    if (!educationModal) return;
+
+    // Menutup popup
+    educationModal.classList.remove("active");
+
+    // Mengembalikan scroll halaman utama
+    document.body.classList.remove("modal-open");
+
+}
+
+
+// =====================================
+// TOMBOL DAN INTERAKSI MODAL
+// =====================================
+
+if (educationModal) {
+
+    // Mengambil tombol
+    const closeButton =
+        educationModal.querySelector(".modal-close");
+
+    const cancelButton =
+        educationModal.querySelector(".modal-cancel");
+
+
+    // Tombol X
+    if (closeButton) {
+        closeButton.addEventListener("click", closeEducation);
+    }
+
+
+    // Tombol kembali ke Home
+    if (cancelButton) {
+        cancelButton.addEventListener("click", closeEducation);
+    }
+
+
+    // Klik bagian luar popup
+    educationModal.addEventListener("click", (event) => {
+
+        if (event.target === educationModal) {
+            closeEducation();
+        }
+
+    });
+
+
+    // Menutup popup dengan tombol Escape
+    document.addEventListener("keydown", (event) => {
+
+        if (
+            event.key === "Escape" &&
+            educationModal.classList.contains("active")
+        ) {
+            closeEducation();
+        }
+
+    });
+
+}
+
+/* =====================================
+   SKILLS MODAL INTERACTION
+===================================== */
+
+// Mengambil elemen Skills Modal
+const skillsModal = document.getElementById("skills-modal");
+
+// Membuka Skills Modal
+function openSkills() {
+
+    if (!skillsModal) return;
+
+    skillsModal.classList.add("active");
+    document.body.classList.add("modal-open");
+
+    // Animasi kartu keahlian
+    if (typeof gsap !== "undefined") {
+
+        gsap.fromTo(
+            ".skills-modal-content .skill-card",
+            {
+                opacity: 0,
+                y: 20
+            },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.5,
+                stagger: 0.04,
+                ease: "power2.out"
+            }
+        );
+
+        // Animasi kartu bahasa
+        gsap.fromTo(
+            ".skills-modal-content .language-card",
+            {
+                opacity: 0,
+                y: 15
+            },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.5,
+                stagger: 0.15,
+                delay: 0.3,
+                ease: "power2.out"
+            }
+        );
+    }
+}
+
+// Menutup Skills Modal
+function closeSkills() {
+
+    if (!skillsModal) return;
+
+    skillsModal.classList.remove("active");
+    document.body.classList.remove("modal-open");
+}
+
+// Tombol dan interaksi Skills
+if (skillsModal) {
+
+    const closeButton =
+        skillsModal.querySelector(".modal-close");
+
+    const cancelButton =
+        skillsModal.querySelector(".modal-cancel");
+
+    // Tombol X
+    if (closeButton) {
+        closeButton.addEventListener("click", closeSkills);
+    }
+
+    // Tombol kembali ke Beranda
+    if (cancelButton) {
+        cancelButton.addEventListener("click", closeSkills);
+    }
+
+    // Klik area luar modal
+    skillsModal.addEventListener("click", (event) => {
+
+        if (event.target === skillsModal) {
+            closeSkills();
+        }
+
+    });
+
+    // Tombol Escape
+    document.addEventListener("keydown", (event) => {
+
+        if (
+            event.key === "Escape" &&
+            skillsModal.classList.contains("active")
+        ) {
+            closeSkills();
+        }
+
+    });
+}
 
 /* ========================================
-   PROJECTS - FILTER, MODAL & GALLERY
+   PROJECTS - ELEMEN HTML
 ======================================== */
 
-/* ----------------------------------------
-   1. DATA PROJECT
----------------------------------------- */
+const projectsModal = document.getElementById("projects-modal");
 
-const projectsData = {
+const projectsListView = document.getElementById("projects-list-view");
+const projectDetailView = document.getElementById("project-detail-view");
+
+const projectCards = document.querySelectorAll(".project-card");
+const projectFilters = document.querySelectorAll(".project-filter");
+
+const projectGallery = document.getElementById("project-gallery");
+
+const galleryPrev = document.getElementById("gallery-prev");
+const galleryNext = document.getElementById("gallery-next");
+const galleryCounter = document.getElementById("gallery-counter");
+
+let currentProjectImages = [];
+
+
+/* ========================================
+   DATA DETAIL PROYEK
+ */
+
+const projectData = {
+
     cnn: {
         title: "Citra CNN",
-        categoryKey: "categoryML",
-        year: "",
+        category: "Pembelajaran Mesin · 2026",
 
-        description: {
-            en: "A web-based image classification project using Convolutional Neural Network (CNN) to classify images of cats and dogs.",
-            id: "Proyek klasifikasi citra berbasis web menggunakan metode Convolutional Neural Network (CNN) untuk mengklasifikasikan gambar kucing dan anjing."
-        },
+        description:
+            "Proyek klasifikasi citra berbasis web menggunakan metode Convolutional Neural Network (CNN) untuk mengklasifikasikan gambar kucing dan anjing.",
 
-        overview: {
-            en: "Citra CNN is a web-based application developed to classify cat and dog images using a trained Convolutional Neural Network (CNN) model. Users can upload an image, and the application will automatically predict whether the image contains a cat or a dog. \nThis project demonstrates the implementation of deep learning techniques in image processing and image classification.",
-            id: "Citra CNN merupakan aplikasi berbasis web yang dikembangkan untuk mengklasifikasikan gambar kucing dan anjing menggunakan model Convolutional Neural Network (CNN) yang telah dilatih. Pengguna dapat mengunggah gambar, kemudian sistem akan memproses gambar tersebut dan secara otomatis memberikan prediksi apakah gambar termasuk kategori kucing atau anjing. \nProyek ini merupakan implementasi teknik deep learning dalam pengolahan citra dan klasifikasi gambar."
-        },
+        about:
+            "Citra CNN merupakan aplikasi berbasis web yang dikembangkan untuk mengklasifikasikan gambar kucing dan anjing menggunakan model Convolutional Neural Network (CNN) yang telah dilatih. Pengguna dapat mengunggah gambar, kemudian sistem akan memproses gambar tersebut dan memberikan hasil prediksi secara otomatis. Proyek ini merupakan implementasi teknik deep learning dalam pengolahan citra dan klasifikasi gambar.",
 
-        role: {
-            en: "Developed a web-based image classification application. \nImplemented a CNN model for cat and dog image classification. \nIntegrated the trained model with Streamlit. \nCreated an interface for uploading images and displaying prediction results.",
-            id: "Mengembangkan aplikasi klasifikasi citra berbasis web. \nMengimplementasikan model CNN untuk klasifikasi gambar kucing dan anjing. \nMengintegrasikan model yang telah dilatih dengan Streamlit. \nMembuat antarmuka untuk mengunggah gambar dan menampilkan hasil prediksi."
-        },
-
-        technologies: [
-            "Python \nTensorFlow \nCNN (Convolutional Neural Network) \nStreamlit \nNumPy \nPillow"
+        contribution: [
+            "Mengembangkan aplikasi klasifikasi citra berbasis web.",
+            "Mengimplementasikan model CNN untuk klasifikasi gambar kucing dan anjing.",
+            "Mengintegrasikan model yang telah dilatih ke dalam aplikasi Streamlit.",
+            "Membuat antarmuka untuk mengunggah gambar dan menampilkan hasil prediksi."
         ],
+
+        tech: [
+            "Python",
+            "TensorFlow",
+            "CNN",
+            "Streamlit",
+            "NumPy",
+            "Pillow"
+        ],
+
+        extra: "Proyek Pembelajaran Mesin · 2026",
 
         images: [
             "assets/images/projects/cnn.png"
         ],
 
-        demo: "https://klasifikasi-kucing-anjing-ak6j5vfijsaatfj28yaktk.streamlit.app/",
-        source: ""
-    },
-
-    iland: {
-        title: "I-LAND 2 Website",
-        categoryKey: "categoryWeb",
-        year: "",
-
-        description: {
-            en: "A fan-made informational website dedicated to the survival show I-LAND 2: N/a, featuring contestant profiles, performance summaries, songs, and information about the debut group IZNA.",
-            id: "Website informasi buatan penggemar yang didedikasikan untuk acara survival I-LAND 2: N/a, menampilkan profil peserta, rangkuman penampilan, daftar lagu, serta informasi mengenai grup debut IZNA."
-        },
-
-        overview: {
-            en: "This project is a web-based fan information platform designed to help fans explore the journey of I-LAND 2 contestants, discover memorable performances, and learn more about the music and activities related to the show.",
-            id: "Proyek ini merupakan website informasi berbasis web yang dibuat untuk membantu penggemar menjelajahi perjalanan para peserta I-LAND 2, melihat berbagai penampilan di setiap episode, serta mengetahui informasi mengenai musik dan aktivitas yang berkaitan dengan acara tersebut."
-        },
-
-        role: {
-            en: "Designed and developed the website layout and user interface.\nCreated participant profile sections with rankings and debut/elimination status.\nOrganized performance summaries by episode.\nAdded information about songs featured in the show.\nCreated sections for contestant updates and IZNA information.\nImplemented responsive design for different screen sizes.",
-            id: "Merancang dan mengembangkan tata letak serta antarmuka website.\nMembuat bagian profil peserta dengan peringkat dan status debut atau eliminasi.\nMenyusun rangkuman penampilan berdasarkan episode.\nMenambahkan informasi lagu-lagu dalam acara.\nMembuat bagian informasi peserta dan grup IZNA.\nMenerapkan desain responsif untuk berbagai ukuran layar."
-        },
-
-        technologies: [
-            "HTML5 \nCSS3 \nJavaScript \nGitHub Pages"
-        ],
-
-        images: [
-            "assets/images/projects/iland.png"
-        ],
-
-        demo: "https://avellash.github.io/iland2_info/",
-        source: ""
+        links: [
+            {
+                label: "Kunjungi Website ↗",
+                url: "https://klasifikasi-kucing-anjing-ak6j5vfijsaatfj28yaktk.streamlit.app/"
+            }
+        ]
     },
 
     istage: {
         title: "I-Stage",
-        categoryKey: "categoryApp",
-        year: "",
+        category: "Pengembangan Aplikasi · 2026",
 
-        description: {
-            en: "I-Stage is a Flutter-based mobile application project that combines entertainment and trainee voting features. It was developed as part of a mobile application development project, focusing on user interface design, data management, and backend integration.",
-            id: "I-Stage merupakan proyek pengembangan aplikasi mobile berbasis Flutter yang mengangkat konsep platform hiburan dan voting trainee. Aplikasi ini dikembangkan sebagai bagian dari pembelajaran pengembangan aplikasi mobile dengan menggabungkan desain antarmuka, pengelolaan data, dan integrasi backend."
-        },
+        description:
+            "Proyek pengembangan aplikasi seluler berbasis Flutter yang mengangkat konsep platform hiburan dan voting trainee.",
 
-        overview: {
-            en: "I-Stage is designed as an i-LAND 2 trainee voting application that allows users to support their favorite trainees. The application provides various features, including user authentication, voting, trainee search, participant information, and profile management. Firebase is integrated to support data storage and updates.",
-            id: "I-Stage dirancang sebagai aplikasi voting trainee i-LAND 2 yang memberikan pengalaman bagi pengguna untuk mendukung trainee favorit mereka. Aplikasi menyediakan berbagai fitur, mulai dari autentikasi pengguna, voting, pencarian trainee, informasi peserta, hingga pengelolaan profil. Data aplikasi terintegrasi dengan Firebase untuk mendukung penyimpanan dan pembaruan informasi."
-        },
+        about:
+            "I-Stage dirancang sebagai aplikasi voting trainee i-LAND 2 yang memberikan kesempatan bagi pengguna untuk mendukung trainee favorit mereka. Aplikasi menyediakan fitur autentikasi pengguna, voting, pencarian trainee, informasi peserta, hingga pengelolaan profil. Data aplikasi terintegrasi dengan Firebase untuk mendukung penyimpanan dan pembaruan informasi secara langsung.",
 
-        role: {
-            en: "Developed the homepage interface and navigation between pages. \nCreated the voting page for selecting favorite trainees. \nImplemented trainee search and filtering features. \nDeveloped trainee detail pages with photos and participant information. \nIntegrated Firebase Authentication for user login. \nUsed Cloud Firestore for application data storage. \nImplemented Provider for state management and data updates. \nDeveloped responsive layouts for mobile and desktop devices.",
-            id: "- Mengembangkan tampilan Homepage dan navigasi antarhalaman. \nMembuat halaman voting untuk memilih trainee favorit. \nMengimplementasikan fitur pencarian dan filter trainee. \nMembuat halaman detail trainee dengan foto dan informasi peserta. \nMengintegrasikan Firebase Authentication untuk login pengguna. \nMenggunakan Cloud Firestore untuk penyimpanan data aplikasi. \nMenerapkan Provider untuk pengelolaan state dan pembaruan data. \nMengembangkan tampilan responsif untuk perangkat mobile dan desktop."
-        },
-
-        technologies: [
-            "Flutter \nDart \nFirebase Authentication \nCloud Firestore \nProvider"
+        contribution: [
+            "Mengembangkan tampilan halaman utama dan navigasi antarhalaman.",
+            "Membuat halaman voting untuk memilih trainee favorit.",
+            "Mengimplementasikan fitur pencarian dan penyaringan trainee.",
+            "Membuat halaman detail trainee yang menampilkan foto dan informasi peserta.",
+            "Mengintegrasikan Firebase Authentication untuk proses login pengguna.",
+            "Menggunakan Cloud Firestore untuk penyimpanan dan pengelolaan data aplikasi.",
+            "Menerapkan Provider untuk pengelolaan state dan pembaruan data.",
+            "Mengembangkan tampilan responsif untuk perangkat seluler dan desktop."
         ],
+
+        tech: [
+            "Flutter",
+            "Dart",
+            "Firebase Authentication",
+            "Cloud Firestore",
+            "Provider"
+        ],
+
+        extra: "Proyek Pengembangan Aplikasi · 2026",
 
         images: [
             "assets/images/projects/app.png"
         ],
 
-        demo: "",
-        source: "https://github.com/avellash/POSTTEST_MOBILE"
+        links: []
     },
 
     illit: {
         title: "ILLIT Album Store",
-        categoryKey: "categoryEcommerce",
-        year: "",
+        category: "E-Commerce · 2026",
 
-        description: {
-            en: "A Flutter-based mobile application designed as an album store inspired by the K-pop girl group ILLIT, providing album browsing and buyer queue management features.",
-            id: "Aplikasi mobile berbasis Flutter yang dikembangkan sebagai toko album bertema grup K-pop ILLIT, dengan fitur katalog album dan pengelolaan antrean pembeli."
-        },
+        description:
+            "Aplikasi seluler berbasis Flutter yang dikembangkan sebagai toko album bertema grup K-pop ILLIT, dengan fitur katalog album dan pengelolaan antrean pembeli.",
 
-        overview: {
-            en: "ILLIT ALBUM STORE is a mobile application developed for GLLIT (ILLIT fans) to explore featured albums and manage album purchase queues. The application provides an album catalog, automatic queue number generation, buyer information management, and queue status tracking. It also includes customizable light and dark themes to enhance the user experience.",
-            id: "ILLIT ALBUM STORE merupakan aplikasi mobile yang dibuat untuk penggemar ILLIT (GLLIT) agar dapat melihat berbagai koleksi album dan mengelola antrean pembelian. Aplikasi ini menyediakan katalog album, pembuatan nomor antrean secara otomatis, pengelolaan informasi pembeli, serta pemantauan status antrean. Selain itu, tersedia pilihan tema terang dan gelap untuk memberikan pengalaman penggunaan yang lebih nyaman."
-        },
+        about:
+            "ILLIT Album Store merupakan aplikasi seluler yang dibuat untuk penggemar ILLIT (GLLIT) agar dapat melihat berbagai koleksi album dan mengelola antrean pembelian. Aplikasi ini menyediakan fitur katalog album, pembuatan nomor antrean secara otomatis, pengelolaan informasi pembeli, serta pemantauan status antrean. Selain itu, tersedia pilihan tema terang dan gelap untuk memberikan pengalaman penggunaan yang lebih nyaman.",
 
-        role: {
-            en: "Developed the homepage interface with featured albums and queue information. \nCreated album catalog displays with images, names, and album types. \nImplemented automatic queue number generation. \nDeveloped buyer queue management with buyer names, album selections, and purchase quantities. \nImplemented queue status updates and completion tracking. \nCreated queue summaries to display the number of waiting buyers. \nImplemented light and dark themes using ThemeCubit. \nManaged application state using Flutter BLoC and Cubit.",
-            id: "Mengembangkan tampilan homepage yang menampilkan album unggulan dan informasi antrean. \nMembuat tampilan katalog album beserta gambar, nama, dan jenis album. \nMengimplementasikan pembuatan nomor antrean secara otomatis. \nMengembangkan pengelolaan antrean pembeli berdasarkan nama, album, dan jumlah pembelian. \nMengimplementasikan pembaruan status dan penyelesaian antrean. \nMembuat ringkasan jumlah pembeli yang masih menunggu. \nMengimplementasikan tema terang dan gelap menggunakan ThemeCubit. \nMengelola state aplikasi menggunakan Flutter BLoC dan Cubit."
-        },
-
-        technologies: [
-            "Flutter \nDart \nFlutter Bloc / Cubit \n Material 3"
+        contribution: [
+            "Mengembangkan tampilan halaman utama yang menampilkan album unggulan dan informasi antrean.",
+            "Membuat katalog album yang dilengkapi gambar, nama, dan jenis album.",
+            "Mengimplementasikan pembuatan nomor antrean secara otomatis.",
+            "Mengembangkan pengelolaan antrean pembeli berdasarkan nama, album, dan jumlah pembelian.",
+            "Mengimplementasikan pembaruan status dan penyelesaian antrean.",
+            "Membuat ringkasan jumlah pembeli yang masih menunggu.",
+            "Mengimplementasikan tema terang dan gelap menggunakan ThemeCubit.",
+            "Mengelola state aplikasi menggunakan Flutter BLoC dan Cubit."
         ],
+
+        tech: [
+            "Flutter",
+            "Dart",
+            "Flutter BLoC",
+            "Cubit",
+            "Material 3"
+        ],
+
+        extra: "Proyek E-Commerce · 2026",
 
         images: [
-            "assets/images/projects/illit-store.png"
+            "assets/images/projects/illit-store/cover.png",
+            "assets/images/projects/illit-store/homepage.png",
+            "assets/images/projects/illit-store/catalog.png",
+            "assets/images/projects/illit-store/queue.png",
+            "assets/images/projects/illit-store/dark-mode.png"
         ],
 
-        demo: "",
-        source: "https://github.com/apela-la/Illit_Album_Store"
-    }
+        links: []
+    },
+
+    iland: {
+        title: "I-LAND 2 Website",
+        category: "Pengembangan Web · 2025",
+
+        description:
+            "Website informasi buatan penggemar yang didedikasikan untuk acara survival I-LAND 2: N/a, menampilkan profil peserta, rangkuman penampilan, daftar lagu, serta informasi mengenai grup debut IZNA.",
+
+        about:
+            "Proyek ini merupakan website informasi yang dibuat untuk membantu penggemar menjelajahi perjalanan para peserta I-LAND 2, melihat berbagai penampilan di setiap episode, serta mengetahui informasi mengenai musik dan aktivitas yang berkaitan dengan acara tersebut.",
+
+        contribution: [
+            "Merancang dan mengembangkan tata letak serta antarmuka website.",
+            "Membuat bagian profil peserta yang dilengkapi peringkat dan status debut atau eliminasi.",
+            "Menyusun rangkuman penampilan berdasarkan episode.",
+            "Menambahkan informasi lagu-lagu yang ditampilkan dalam acara.",
+            "Membuat bagian informasi peserta dan grup IZNA.",
+            "Menerapkan desain responsif untuk berbagai ukuran layar."
+        ],
+
+        tech: [
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "GitHub Pages"
+        ],
+
+        extra: "Proyek Pengembangan Web · 2025",
+
+        images: [
+            "assets/images/projects/iland/cover.png",
+            "assets/images/projects/iland/homepage.png",
+            "assets/images/projects/iland/participant.png",
+            "assets/images/projects/iland/performance.png"
+        ],
+
+        links: [
+            {
+                label: "Kunjungi Website ↗",
+                url: "https://avellash.github.io/iland2_info/"
+            }
+        ]
+    },
+
 };
 
 
-/* ----------------------------------------
-   2. PROJECT FILTER
----------------------------------------- */
+/* ========================================
+   MEMBUKA POPUP PROYEK
+======================================== */
 
-const filterButtons = document.querySelectorAll(".project-filter-btn");
-const projectCards = document.querySelectorAll(".project-card");
+function openProjects() {
 
-filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        const selectedFilter = button.dataset.filter;
+    if (!projectsModal) return;
 
-        // Mengatur tombol filter yang aktif
-        filterButtons.forEach(btn => {
-            btn.classList.remove("active");
-        });
+    projectsModal.classList.add("active");
+    document.body.classList.add("modal-open");
 
-        button.classList.add("active");
+    // Pastikan yang terlihat adalah daftar proyek
+    projectsListView.classList.remove("hidden");
+    projectDetailView.classList.remove("active");
 
-        // Menampilkan proyek sesuai kategori
-        projectCards.forEach(card => {
-            const category = card.dataset.category;
-
-            if (
-                selectedFilter === "all" ||
-                category === selectedFilter
-            ) {
-                card.classList.remove("filter-hidden");
-            } else {
-                card.classList.add("filter-hidden");
-            }
-        });
-    });
-});
-
-/* ----------------------------------------
-   3. PROJECT MODAL ELEMENTS
----------------------------------------- */
-
-// Mengambil elemen modal
-const projectModal = document.getElementById("project-modal");
-
-const projectModalClose = document.querySelectorAll(
-    "[data-close-modal]"
-);
-
-const projectOpenButtons = document.querySelectorAll(
-    ".project-open-btn"
-);
-
-// Elemen informasi proyek
-const modalImage = document.getElementById("modal-project-image");
-const modalCategory = document.getElementById("modal-project-category");
-const modalYear = document.getElementById("modal-project-year");
-const modalTitle = document.getElementById("modal-project-title");
-const modalDescription = document.getElementById("modal-project-description");
-const modalOverview = document.getElementById("modal-project-overview");
-const modalRole = document.getElementById("modal-project-role");
-
-// Elemen galeri
-const galleryCurrent = document.getElementById("gallery-current");
-const galleryTotal = document.getElementById("gallery-total");
-
-const galleryThumbnails = document.getElementById(
-    "project-gallery-thumbnails"
-);
-
-const galleryPrev = document.querySelector(".gallery-prev");
-const galleryNext = document.querySelector(".gallery-next");
-
-// Link proyek
-const demoLink = document.getElementById("modal-project-demo");
-const sourceLink = document.getElementById("modal-project-source");
-
-const techContainer = document.getElementById(
-    "modal-project-technologies"
-);
-
-// Status modal dan galeri
-let currentProject = null;
-let currentImageIndex = 0;
-let lastFocusedElement = null;
-
-
-/* ----------------------------------------
-   4. OPEN PROJECT MODAL
----------------------------------------- */
-
-projectOpenButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        const projectId = button.dataset.project;
-        const project = projectsData[projectId];
-
-        if (!project || !projectModal) return;
-
-        lastFocusedElement = button;
-
-        openProjectModal(project);
-    });
-});
-
-
-/* ----------------------------------------
-   5. UPDATE PROJECT MODAL TEXT
----------------------------------------- */
-
-function updateProjectModalText(project) {
-    if (!project) return;
-
-    const language =
-        document.documentElement.lang === "id" ? "id" : "en";
-
-    const translationsForLanguage = translations[language];
-
-    // Mengatur judul dan kategori
-    if (modalTitle) {
-        modalTitle.textContent = project.title;
-    }
-
-    if (modalCategory) {
-        modalCategory.textContent =
-            translationsForLanguage[project.categoryKey] ||
-            project.categoryKey;
-    }
-
-    // Mengatur tahun
-    if (modalYear) {
-        modalYear.textContent = project.year
-            ? project.year
-            : language === "id"
-                ? "Tahun —"
-                : "Year —";
-    }
-
-    // Mengatur deskripsi proyek
-    if (modalDescription) {
-        modalDescription.textContent = project.description[language];
-    }
-
-    // Mengatur overview
-    if (modalOverview) {
-        modalOverview.textContent = project.overview[language];
-    }
-
-    // Mengatur peran dalam proyek
-    if (modalRole) {
-        modalRole.textContent = project.role[language];
-    }
-
-    // Mengatur placeholder teknologi
-    if (techContainer && project.technologies) {
-        techContainer.innerHTML = "";
-
-        if (project.technologies.length > 0) {
-            project.technologies.forEach(technology => {
-                const tag = document.createElement("span");
-
-                tag.className = "project-tech-tag";
-                tag.textContent = technology;
-
-                techContainer.appendChild(tag);
-            });
-        } else {
-            const placeholder = document.createElement("span");
-
-            placeholder.className = "project-tech-tag";
-            placeholder.textContent =
-                language === "id"
-                    ? "Akan diperbarui"
-                    : "To be updated";
-
-            techContainer.appendChild(placeholder);
-        }
-    }
-}
-
-
-/* ----------------------------------------
-   6. UPDATE LANGUAGE WHEN MODAL IS OPEN
----------------------------------------- */
-
-document.addEventListener("portfolioLanguageChanged", () => {
-    if (currentProject && projectModal?.classList.contains("active")) {
-        updateProjectModalText(currentProject);
-    }
-});
-
-
-/* ----------------------------------------
-   7. OPEN MODAL FUNCTION
----------------------------------------- */
-
-function openProjectModal(project) {
-    if (!projectModal) return;
-
-    currentProject = project;
-    currentImageIndex = 0;
-
-    // Memperbarui informasi proyek
-    updateProjectModalText(project);
-
-    // Mengatur link demo dan source code
-    setProjectLink(demoLink, project.demo);
-    setProjectLink(sourceLink, project.source);
-
-    // Menampilkan galeri
-    renderProjectGallery();
-
-    // Membuka modal
-    projectModal.classList.add("active");
-    projectModal.setAttribute("aria-hidden", "false");
-
-    document.body.style.overflow = "hidden";
-
-    const closeButton = projectModal.querySelector(
-        ".project-modal-close"
-    );
-
-    if (closeButton) {
-        closeButton.focus();
-    }
-}
-
-
-/* ----------------------------------------
-   8. SET PROJECT LINK
----------------------------------------- */
-
-function setProjectLink(element, url) {
-    if (!element) return;
-
-    if (url) {
-        element.href = url;
-        element.style.display = "inline-flex";
-        element.target = "_blank";
-        element.rel = "noopener noreferrer";
-    } else {
-        element.style.display = "none";
-        element.removeAttribute("href");
-    }
-}
-
-
-/* ----------------------------------------
-   9. CLOSE PROJECT MODAL
----------------------------------------- */
-
-function closeProjectModal() {
-    if (!projectModal) return;
-
-    projectModal.classList.remove("active");
-    projectModal.setAttribute("aria-hidden", "true");
-
-    document.body.style.overflow = "";
-
-    // Mengembalikan fokus ke tombol pembuka modal
-    if (lastFocusedElement) {
-        lastFocusedElement.focus();
-    }
-}
-
-
-// Tombol close dan overlay
-projectModalClose.forEach(element => {
-    element.addEventListener("click", closeProjectModal);
-});
-
-
-// Menutup modal menggunakan tombol Escape
-document.addEventListener("keydown", event => {
-    if (
-        event.key === "Escape" &&
-        projectModal?.classList.contains("active")
-    ) {
-        closeProjectModal();
-    }
-});
-
-
-/* ----------------------------------------
-   10. RENDER PROJECT GALLERY
----------------------------------------- */
-
-function renderProjectGallery() {
-    if (!currentProject) return;
-
-    const images = currentProject.images;
-
-    if (!images || images.length === 0) return;
-
-    // Menampilkan gambar utama
-    if (modalImage) {
-        modalImage.src = images[currentImageIndex];
-        modalImage.alt = currentProject.title;
-    }
-
-    // Memperbarui nomor gambar
-    if (galleryCurrent) {
-        galleryCurrent.textContent = currentImageIndex + 1;
-    }
-
-    if (galleryTotal) {
-        galleryTotal.textContent = images.length;
-    }
-
-    // Membuat thumbnail
-    if (galleryThumbnails) {
-        galleryThumbnails.innerHTML = "";
-
-        images.forEach((image, index) => {
-            const thumbnail = document.createElement("button");
-            const thumbnailImage = document.createElement("img");
-
-            thumbnail.type = "button";
-            thumbnail.className = "gallery-thumbnail";
-
-            if (index === currentImageIndex) {
-                thumbnail.classList.add("active");
-            }
-
-            thumbnailImage.src = image;
-            thumbnailImage.alt =
-                `${currentProject.title} image ${index + 1}`;
-
-            thumbnail.appendChild(thumbnailImage);
-
-            thumbnail.addEventListener("click", () => {
-                currentImageIndex = index;
-                renderProjectGallery();
-            });
-
-            galleryThumbnails.appendChild(thumbnail);
-        });
-    }
-
-    // Menyembunyikan navigasi jika hanya ada satu gambar
-    const hasMultipleImages = images.length > 1;
-
-    if (galleryPrev) {
-        galleryPrev.style.display =
-            hasMultipleImages ? "flex" : "none";
-    }
-
-    if (galleryNext) {
-        galleryNext.style.display =
-            hasMultipleImages ? "flex" : "none";
-    }
-
-    if (galleryThumbnails) {
-        galleryThumbnails.style.display =
-            hasMultipleImages ? "flex" : "none";
-    }
-}
-
-
-/* ----------------------------------------
-   11. NEXT & PREVIOUS IMAGE
----------------------------------------- */
-
-function changeProjectImage(direction) {
-    if (!currentProject) return;
-
-    const totalImages = currentProject.images.length;
-
-    if (totalImages <= 1) return;
-
-    currentImageIndex =
-        (currentImageIndex + direction + totalImages) % totalImages;
-
-    renderProjectGallery();
-}
-
-
-// Tombol foto sebelumnya
-if (galleryPrev) {
-    galleryPrev.addEventListener("click", () => {
-        changeProjectImage(-1);
-    });
-}
-
-
-// Tombol foto berikutnya
-if (galleryNext) {
-    galleryNext.addEventListener("click", () => {
-        changeProjectImage(1);
-    });
-}
-
-
-/* ----------------------------------------
-   12. KEYBOARD GALLERY NAVIGATION
----------------------------------------- */
-
-document.addEventListener("keydown", event => {
-    if (!projectModal?.classList.contains("active")) {
-        return;
-    }
-
-    if (event.key === "ArrowRight") {
-        changeProjectImage(1);
-    }
-
-    if (event.key === "ArrowLeft") {
-        changeProjectImage(-1);
-    }
-});
-
-
-/* ----------------------------------------
-   13. MOBILE GALLERY SWIPE
----------------------------------------- */
-
-const galleryMain = document.querySelector(
-    ".project-gallery-main"
-);
-
-let touchStartX = 0;
-let touchEndX = 0;
-
-if (galleryMain) {
-    galleryMain.addEventListener("touchstart", event => {
-        touchStartX = event.changedTouches[0].screenX;
-    }, { passive: true });
-
-    galleryMain.addEventListener("touchend", event => {
-        touchEndX = event.changedTouches[0].screenX;
-
-        const difference = touchStartX - touchEndX;
-
-        if (Math.abs(difference) > 50) {
-            if (difference > 0) {
-                changeProjectImage(1);
-            } else {
-                changeProjectImage(-1);
-            }
-        }
-    }, { passive: true });
 }
 
 
 /* ========================================
-   BLOOMING GARDEN LOADER
-   Muncul sekali dalam satu sesi tab
+   MENUTUP POPUP PROYEK
 ======================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+function closeProjects() {
 
-    const loader = document.getElementById("garden-loader");
+    projectsModal.classList.remove("active");
+    document.body.classList.remove("modal-open");
 
-    if (!loader) return;
+}
 
-    // Cek apakah loading sudah pernah muncul
-    if (sessionStorage.getItem("gardenLoaderShown")) {
-        loader.classList.add("loader-hidden");
-        return;
-    }
 
-    // Simpan status loading
-    sessionStorage.setItem("gardenLoaderShown", "true");
+/* ========================================
+   FILTER KATEGORI PROYEK
+======================================== */
 
-    // Tunggu halaman selesai dimuat
-    window.addEventListener("load", () => {
+projectFilters.forEach((filter) => {
 
-        // Durasi minimal agar animasi terlihat
-        setTimeout(() => {
-            loader.classList.add("loader-hidden");
-        }, 3200);
+    filter.addEventListener("click", () => {
+
+        // Menghapus status aktif dari filter lain
+        projectFilters.forEach((item) => {
+            item.classList.remove("active");
+        });
+
+        filter.classList.add("active");
+
+        const selectedCategory = filter.dataset.filter;
+
+        projectCards.forEach((card) => {
+
+            const cardCategory = card.dataset.category;
+
+            if (
+                selectedCategory === "all" ||
+                selectedCategory === cardCategory
+            ) {
+
+                card.classList.remove("hidden");
+
+            } else {
+
+                card.classList.add("hidden");
+
+            }
+
+        });
 
     });
+
+});
+
+
+/* ========================================
+   MEMBUKA DETAIL PROYEK
+======================================== */
+
+function openProjectDetail(projectId) {
+
+    const project = projectData[projectId];
+
+    if (!project) return;
+
+    // Mengganti tampilan daftar menjadi detail
+    projectsListView.classList.add("hidden");
+    projectDetailView.classList.add("active");
+
+    // Memasukkan informasi proyek
+    document.getElementById("detail-title").textContent = project.title;
+
+    document.getElementById("detail-category").textContent =
+        project.category;
+
+    document.getElementById("detail-description").textContent =
+        project.description;
+
+    document.getElementById("detail-about").textContent =
+        project.about;
+
+    document.getElementById("detail-extra").textContent =
+        project.extra;
+
+
+    // Memasukkan teknologi yang digunakan
+    const techContainer = document.getElementById("detail-tech");
+
+    techContainer.innerHTML = "";
+
+    project.tech.forEach((technology) => {
+
+        const techItem = document.createElement("span");
+
+        techItem.textContent = technology;
+
+        techContainer.appendChild(techItem);
+
+    });
+
+    const contributionContainer =
+        document.getElementById("detail-contribution");
+
+    contributionContainer.innerHTML = "";
+
+    project.contribution.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        contributionContainer.appendChild(li);
+    });
+
+    // Memasukkan tautan proyek
+    const linksContainer = document.getElementById("detail-links");
+
+    linksContainer.innerHTML = "";
+
+    project.links.forEach((link) => {
+
+        const linkButton = document.createElement("a");
+
+        linkButton.href = link.url;
+        linkButton.textContent = link.label;
+        linkButton.target = "_blank";
+        linkButton.rel = "noopener noreferrer";
+
+        linksContainer.appendChild(linkButton);
+
+    });
+
+
+    // Menampilkan galeri foto
+    currentProjectImages = project.images;
+
+    renderProjectGallery();
+
+}
+
+
+/* ========================================
+   MENAMPILKAN GALERI FOTO
+======================================== */
+
+function renderProjectGallery() {
+
+    projectGallery.innerHTML = "";
+
+    currentProjectImages.forEach((imagePath, index) => {
+
+        const image = document.createElement("img");
+
+        image.src = imagePath;
+        image.alt = `Foto proyek ${index + 1}`;
+
+        projectGallery.appendChild(image);
+
+    });
+
+    // Kembali ke foto pertama
+    projectGallery.scrollLeft = 0;
+
+    updateGalleryCounter();
+
+}
+
+
+/* ========================================
+   MENGHITUNG FOTO YANG SEDANG DITAMPILKAN
+======================================== */
+
+function updateGalleryCounter() {
+
+    const galleryWidth = projectGallery.clientWidth;
+
+    const currentIndex = galleryWidth > 0
+        ? Math.round(projectGallery.scrollLeft / galleryWidth)
+        : 0;
+
+    galleryCounter.textContent =
+        `${currentIndex + 1} / ${currentProjectImages.length}`;
+
+}
+
+
+/* ========================================
+   TOMBOL FOTO SEBELUMNYA
+======================================== */
+
+galleryPrev.addEventListener("click", () => {
+
+    projectGallery.scrollBy({
+        left: -projectGallery.clientWidth,
+        behavior: "smooth"
+    });
+
+});
+
+
+/* ========================================
+   TOMBOL FOTO BERIKUTNYA
+======================================== */
+
+galleryNext.addEventListener("click", () => {
+
+    projectGallery.scrollBy({
+        left: projectGallery.clientWidth,
+        behavior: "smooth"
+    });
+
+});
+
+
+/* ========================================
+   UPDATE NOMOR FOTO SAAT DIGESER
+======================================== */
+
+projectGallery.addEventListener("scroll", () => {
+
+    updateGalleryCounter();
+
+});
+
+
+/* ========================================
+   KEMBALI KE DAFTAR PROYEK
+======================================== */
+
+document.getElementById("project-back").addEventListener("click", () => {
+
+    projectDetailView.classList.remove("active");
+    projectsListView.classList.remove("hidden");
+
+});
+
+
+/* ========================================
+   KLIK KARTU UNTUK MELIHAT DETAIL
+======================================== */
+
+projectCards.forEach((card) => {
+
+    card.querySelector(".project-detail-btn").addEventListener("click", () => {
+
+        const projectId = card.dataset.project;
+
+        openProjectDetail(projectId);
+
+    });
+
+});
+
+
+/* ========================================
+   TOMBOL TUTUP DAN KEMBALI
+======================================== */
+
+document.getElementById("projects-close").addEventListener("click", closeProjects);
+
+document.getElementById("projects-cancel").addEventListener("click", closeProjects);
+
+
+/* ========================================
+   TUTUP POPUP SAAT KLIK AREA LUAR
+======================================== */
+
+projectsModal.addEventListener("click", (event) => {
+
+    if (event.target === projectsModal) {
+        closeProjects();
+    }
+
+});
+
+// ========================================
+// POPUP SERTIFIKAT
+// ========================================
+
+const certificatesModal = document.getElementById("certificates-modal");
+
+// Membuka popup sertifikat
+function openCertificates() {
+    if (!certificatesModal) return;
+
+    certificatesModal.classList.add("active");
+    document.body.classList.add("modal-open");
+}
+
+// Menutup popup sertifikat
+function closeCertificates() {
+    if (!certificatesModal) return;
+
+    certificatesModal.classList.remove("active");
+    document.body.classList.remove("modal-open");
+}
+
+// Tombol X
+document.getElementById("certificates-close")?.addEventListener("click", closeCertificates);
+
+// Tombol kembali
+document.getElementById("certificates-cancel")?.addEventListener("click", closeCertificates);
+
+// Klik area luar popup
+certificatesModal?.addEventListener("click", (event) => {
+    if (event.target === certificatesModal) {
+        closeCertificates();
+    }
+});
+
+
+/* ========================================
+   POPUP CONTACT
+======================================== */
+
+const contactModal = document.getElementById("contact-modal");
+
+// Membuka popup Contact
+function openContact() {
+    if (!contactModal) return;
+
+    contactModal.classList.add("active");
+    document.body.classList.add("modal-open");
+}
+
+// Menutup popup Contact
+function closeContact() {
+    if (!contactModal) return;
+
+    contactModal.classList.remove("active");
+    document.body.classList.remove("modal-open");
+}
+
+// Tombol X
+document.getElementById("contact-close")
+    ?.addEventListener("click", closeContact);
+
+// Tombol kembali
+document.getElementById("contact-cancel")
+    ?.addEventListener("click", closeContact);
+
+// Klik area luar popup
+contactModal?.addEventListener("click", (event) => {
+    if (event.target === contactModal) {
+        closeContact();
+    }
+});
+
+
+/* ========================================
+   SALIN EMAIL CONTACT
+======================================== */
+
+const copyEmailButton = document.getElementById("copy-email");
+
+copyEmailButton?.addEventListener("click", async () => {
+
+    const email = "avellash.tik@gmail.com";
+
+    try {
+        await navigator.clipboard.writeText(email);
+
+        copyEmailButton.textContent = "✓";
+        copyEmailButton.title = "Email berhasil disalin";
+
+        // Kembalikan ikon setelah beberapa saat
+        setTimeout(() => {
+            copyEmailButton.textContent = "⧉";
+            copyEmailButton.title = "Salin email";
+        }, 1800);
+
+    } catch (error) {
+        // Jika fitur salin tidak tersedia
+        window.prompt("Salin alamat email berikut:", email);
+    }
 
 });

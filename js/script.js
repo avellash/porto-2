@@ -697,21 +697,23 @@ const projectsData = {
         year: "",
 
         description: {
-            en: "Web-based image classification project using Convolutional Neural Network (CNN).",
-            id: "Proyek klasifikasi gambar berbasis web menggunakan metode Convolutional Neural Network (CNN)."
+            en: "A web-based image classification project using Convolutional Neural Network (CNN) to classify images of cats and dogs.",
+            id: "Proyek klasifikasi citra berbasis web menggunakan metode Convolutional Neural Network (CNN) untuk mengklasifikasikan gambar kucing dan anjing."
         },
 
         overview: {
-            en: "A web-based image classification project designed to classify cat and dog images using CNN.",
-            id: "Website klasifikasi gambar yang dirancang untuk mengenali gambar kucing dan anjing menggunakan metode CNN."
+            en: "Citra CNN is a web-based application developed to classify cat and dog images using a trained Convolutional Neural Network (CNN) model. Users can upload an image, and the application will automatically predict whether the image contains a cat or a dog. \nThis project demonstrates the implementation of deep learning techniques in image processing and image classification.",
+            id: "Citra CNN merupakan aplikasi berbasis web yang dikembangkan untuk mengklasifikasikan gambar kucing dan anjing menggunakan model Convolutional Neural Network (CNN) yang telah dilatih. Pengguna dapat mengunggah gambar, kemudian sistem akan memproses gambar tersebut dan secara otomatis memberikan prediksi apakah gambar termasuk kategori kucing atau anjing. \nProyek ini merupakan implementasi teknik deep learning dalam pengolahan citra dan klasifikasi gambar."
         },
 
         role: {
-            en: "Project details will be updated.",
-            id: "Detail proyek akan diperbarui."
+            en: "Developed a web-based image classification application. \nImplemented a CNN model for cat and dog image classification. \nIntegrated the trained model with Streamlit. \nCreated an interface for uploading images and displaying prediction results.",
+            id: "Mengembangkan aplikasi klasifikasi citra berbasis web. \nMengimplementasikan model CNN untuk klasifikasi gambar kucing dan anjing. \nMengintegrasikan model yang telah dilatih dengan Streamlit. \nMembuat antarmuka untuk mengunggah gambar dan menampilkan hasil prediksi."
         },
 
-        technologies: [],
+        technologies: [
+            "Python \nTensorFlow \nCNN (Convolutional Neural Network) \nStreamlit \nNumPy \nPillow"
+        ],
 
         images: [
             "assets/images/projects/cnn.png"
@@ -727,21 +729,23 @@ const projectsData = {
         year: "",
 
         description: {
-            en: "A fan-made website featuring participant profiles, performances, songs, and information about I-LAND 2.",
-            id: "Website penggemar yang menampilkan profil peserta, penampilan, lagu, dan informasi seputar I-LAND 2."
+            en: "A fan-made informational website dedicated to the survival show I-LAND 2: N/a, featuring contestant profiles, performance summaries, songs, and information about the debut group IZNA.",
+            id: "Website informasi buatan penggemar yang didedikasikan untuk acara survival I-LAND 2: N/a, menampilkan profil peserta, rangkuman penampilan, daftar lagu, serta informasi mengenai grup debut IZNA."
         },
 
         overview: {
-            en: "An informational website created for fans of the survival show I-LAND 2.",
-            id: "Website informasi yang dibuat untuk penggemar survival show I-LAND 2."
+            en: "This project is a web-based fan information platform designed to help fans explore the journey of I-LAND 2 contestants, discover memorable performances, and learn more about the music and activities related to the show.",
+            id: "Proyek ini merupakan website informasi berbasis web yang dibuat untuk membantu penggemar menjelajahi perjalanan para peserta I-LAND 2, melihat berbagai penampilan di setiap episode, serta mengetahui informasi mengenai musik dan aktivitas yang berkaitan dengan acara tersebut."
         },
 
         role: {
-            en: "Project details will be updated.",
-            id: "Detail proyek akan diperbarui."
+            en: "Designed and developed the website layout and user interface.\nCreated participant profile sections with rankings and debut/elimination status.\nOrganized performance summaries by episode.\nAdded information about songs featured in the show.\nCreated sections for contestant updates and IZNA information.\nImplemented responsive design for different screen sizes.",
+            id: "Merancang dan mengembangkan tata letak serta antarmuka website.\nMembuat bagian profil peserta dengan peringkat dan status debut atau eliminasi.\nMenyusun rangkuman penampilan berdasarkan episode.\nMenambahkan informasi lagu-lagu dalam acara.\nMembuat bagian informasi peserta dan grup IZNA.\nMenerapkan desain responsif untuk berbagai ukuran layar."
         },
 
-        technologies: [],
+        technologies: [
+            "HTML5 \nCSS3 \nJavaScript \nGitHub Pages"
+        ],
 
         images: [
             "assets/images/projects/iland.png"
@@ -757,21 +761,23 @@ const projectsData = {
         year: "",
 
         description: {
-            en: "A mobile application project developed as part of learning application development.",
-            id: "Proyek aplikasi mobile yang dikembangkan sebagai bagian dari proses pembelajaran pengembangan aplikasi."
+            en: "I-Stage is a Flutter-based mobile application project that combines entertainment and trainee voting features. It was developed as part of a mobile application development project, focusing on user interface design, data management, and backend integration.",
+            id: "I-Stage merupakan proyek pengembangan aplikasi mobile berbasis Flutter yang mengangkat konsep platform hiburan dan voting trainee. Aplikasi ini dikembangkan sebagai bagian dari pembelajaran pengembangan aplikasi mobile dengan menggabungkan desain antarmuka, pengelolaan data, dan integrasi backend."
         },
 
         overview: {
-            en: "A mobile application project focused on exploring mobile app development.",
-            id: "Proyek aplikasi mobile yang berfokus pada eksplorasi pengembangan aplikasi."
+            en: "I-Stage is designed as an i-LAND 2 trainee voting application that allows users to support their favorite trainees. The application provides various features, including user authentication, voting, trainee search, participant information, and profile management. Firebase is integrated to support data storage and updates.",
+            id: "I-Stage dirancang sebagai aplikasi voting trainee i-LAND 2 yang memberikan pengalaman bagi pengguna untuk mendukung trainee favorit mereka. Aplikasi menyediakan berbagai fitur, mulai dari autentikasi pengguna, voting, pencarian trainee, informasi peserta, hingga pengelolaan profil. Data aplikasi terintegrasi dengan Firebase untuk mendukung penyimpanan dan pembaruan informasi."
         },
 
         role: {
-            en: "Project details will be updated.",
-            id: "Detail proyek akan diperbarui."
+            en: "Developed the homepage interface and navigation between pages. \nCreated the voting page for selecting favorite trainees. \nImplemented trainee search and filtering features. \nDeveloped trainee detail pages with photos and participant information. \nIntegrated Firebase Authentication for user login. \nUsed Cloud Firestore for application data storage. \nImplemented Provider for state management and data updates. \nDeveloped responsive layouts for mobile and desktop devices.",
+            id: "- Mengembangkan tampilan Homepage dan navigasi antarhalaman. \nMembuat halaman voting untuk memilih trainee favorit. \nMengimplementasikan fitur pencarian dan filter trainee. \nMembuat halaman detail trainee dengan foto dan informasi peserta. \nMengintegrasikan Firebase Authentication untuk login pengguna. \nMenggunakan Cloud Firestore untuk penyimpanan data aplikasi. \nMenerapkan Provider untuk pengelolaan state dan pembaruan data. \nMengembangkan tampilan responsif untuk perangkat mobile dan desktop."
         },
 
-        technologies: [],
+        technologies: [
+            "Flutter \nDart \nFirebase Authentication \nCloud Firestore \nProvider"
+        ],
 
         images: [
             "assets/images/projects/app.png"
@@ -787,21 +793,23 @@ const projectsData = {
         year: "",
 
         description: {
-            en: "An album store inspired by ILLIT, featuring an album collection and shopping experience.",
-            id: "Website toko album yang terinspirasi dari ILLIT, dengan koleksi album dan pengalaman berbelanja."
+            en: "A Flutter-based mobile application designed as an album store inspired by the K-pop girl group ILLIT, providing album browsing and buyer queue management features.",
+            id: "Aplikasi mobile berbasis Flutter yang dikembangkan sebagai toko album bertema grup K-pop ILLIT, dengan fitur katalog album dan pengelolaan antrean pembeli."
         },
 
         overview: {
-            en: "An e-commerce website concept inspired by the K-pop group ILLIT.",
-            id: "Konsep website e-commerce yang terinspirasi dari grup K-pop ILLIT."
+            en: "ILLIT ALBUM STORE is a mobile application developed for GLLIT (ILLIT fans) to explore featured albums and manage album purchase queues. The application provides an album catalog, automatic queue number generation, buyer information management, and queue status tracking. It also includes customizable light and dark themes to enhance the user experience.",
+            id: "ILLIT ALBUM STORE merupakan aplikasi mobile yang dibuat untuk penggemar ILLIT (GLLIT) agar dapat melihat berbagai koleksi album dan mengelola antrean pembelian. Aplikasi ini menyediakan katalog album, pembuatan nomor antrean secara otomatis, pengelolaan informasi pembeli, serta pemantauan status antrean. Selain itu, tersedia pilihan tema terang dan gelap untuk memberikan pengalaman penggunaan yang lebih nyaman."
         },
 
         role: {
-            en: "Project details will be updated.",
-            id: "Detail proyek akan diperbarui."
+            en: "Developed the homepage interface with featured albums and queue information. \nCreated album catalog displays with images, names, and album types. \nImplemented automatic queue number generation. \nDeveloped buyer queue management with buyer names, album selections, and purchase quantities. \nImplemented queue status updates and completion tracking. \nCreated queue summaries to display the number of waiting buyers. \nImplemented light and dark themes using ThemeCubit. \nManaged application state using Flutter BLoC and Cubit.",
+            id: "Mengembangkan tampilan homepage yang menampilkan album unggulan dan informasi antrean. \nMembuat tampilan katalog album beserta gambar, nama, dan jenis album. \nMengimplementasikan pembuatan nomor antrean secara otomatis. \nMengembangkan pengelolaan antrean pembeli berdasarkan nama, album, dan jumlah pembelian. \nMengimplementasikan pembaruan status dan penyelesaian antrean. \nMembuat ringkasan jumlah pembeli yang masih menunggu. \nMengimplementasikan tema terang dan gelap menggunakan ThemeCubit. \nMengelola state aplikasi menggunakan Flutter BLoC dan Cubit."
         },
 
-        technologies: [],
+        technologies: [
+            "Flutter \nDart \nFlutter Bloc / Cubit \n Material 3"
+        ],
 
         images: [
             "assets/images/projects/illit-store.png"

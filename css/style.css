@@ -4037,6 +4037,9 @@ button {
     }
 }
 
+.project-role {
+    white-space: pre-line;
+}
 
 /* ==================================================
    14. RESPONSIVE: SMALL MOBILE

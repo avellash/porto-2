@@ -16,6 +16,52 @@
 </head>
 <body>
 
+    <!-- ========================================
+        BLOOMING GARDEN LOADING SCREEN
+    ======================================== -->
+
+    <div class="garden-loader" id="garden-loader">
+
+        <div class="loader-content">
+
+            <!-- Bunga mekar -->
+            <div class="bloom-flower">
+                <span class="bloom-petal petal-one"></span>
+                <span class="bloom-petal petal-two"></span>
+                <span class="bloom-petal petal-three"></span>
+                <span class="bloom-petal petal-four"></span>
+                <span class="bloom-petal petal-five"></span>
+                <span class="bloom-petal petal-six"></span>
+                <span class="bloom-center"></span>
+            </div>
+
+            <!-- Kelopak berguguran -->
+            <div class="falling-petals" aria-hidden="true">
+                <span class="fall-petal fall-one">✿</span>
+                <span class="fall-petal fall-two">❀</span>
+                <span class="fall-petal fall-three">✿</span>
+                <span class="fall-petal fall-four">❀</span>
+                <span class="fall-petal fall-five">✿</span>
+                <span class="fall-petal fall-six">❀</span>
+                <span class="fall-petal fall-seven">✿</span>
+                <span class="fall-petal fall-eight">❀</span>
+            </div>
+
+            <!-- Tulisan -->
+            <div class="loader-text">
+                <h2>Blooming...</h2>
+                <p>A little world is growing ♡</p>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="loader-progress">
+                <span></span>
+            </div>
+
+        </div>
+
+    </div>
+
     <!-- NAVBAR -->
     <header class="navbar">
         <nav class="nav-container">
@@ -193,7 +239,6 @@
 
         </section>
     
-
         <!-- ABOUT SECTION -->
         <section class="about section" id="about">
 
@@ -203,22 +248,16 @@
                 <span class="about-bg-flower flower-right">❀</span>
             </div>
 
-            <!-- Judul section -->
+            <!-- Judul -->
             <div class="section-heading about-heading">
-                <span class="section-subtitle" data-i18n="aboutSubtitle">
-                    GET TO KNOW ME
-                </span>
-
-                <h2 data-i18n="aboutTitle">A Little About Me</h2>
-
-                <p data-i18n="aboutDescription">
-                    Some things about the person behind this portfolio.
-                </p>
+                <span class="section-subtitle">BEYOND THE INTRODUCTION</span>
+                <h2>More About My Journey</h2>
+                <p>A little deeper into what inspires me.</p>
             </div>
 
             <div class="about-container">
 
-                <!-- Kolom kiri: foto personal -->
+                <!-- Foto -->
                 <div class="about-visual">
 
                     <div class="about-photo-wrapper">
@@ -228,150 +267,132 @@
                         <div class="about-image-frame">
                             <img
                                 src="assets/images/bg-1.jpeg"
-                                alt="A glimpse of Avella's little world"
+                                alt="A glimpse of my world"
                                 loading="lazy"
                             >
                         </div>
 
-                        <!-- Dekorasi bunga -->
                         <span class="about-image-decoration decoration-one">✿</span>
                         <span class="about-image-decoration decoration-two">❀</span>
                         <span class="about-image-decoration decoration-three">✽</span>
 
-                        <!-- Label foto -->
                         <div class="about-image-caption">
                             <span class="caption-heart">♡</span>
                             <div>
-                                <strong>little moments</strong>
-                                <small>always growing</small>
+                                <strong>little by little</strong>
+                                <small>one step at a time</small>
                             </div>
                         </div>
 
                     </div>
 
-                    <!-- Catatan kecil -->
                     <div class="about-side-note">
                         <span>✧</span>
-                        <p data-i18n="aboutSideNote">
-                            Growing at my own pace, blooming in my own way.
-                        </p>
+                        <p>Every discovery begins with curiosity.</p>
                     </div>
 
                 </div>
 
-                <!-- Kolom kanan: informasi dan cerita -->
+                <!-- Konten About -->
                 <div class="about-content">
 
+                    <!-- Cerita singkat -->
                     <div class="about-intro">
 
-                        <span class="about-greeting" data-i18n-html="aboutHello">
-                            Hello there! <span>♡</span>
+                        <span class="about-greeting">
+                            A little about my journey <span>♡</span>
                         </span>
 
-                        <h3 data-i18n-html="aboutHeadline">
-                            A curious mind with a love for
-                            <span>technology and creativity.</span>
+                        <h3>
+                            Always curious,
+                            <span>always growing.</span>
                         </h3>
 
-                        <p class="about-intro-text" data-i18n="aboutIntro">
-                            I'm someone who believes that learning is a journey
-                            filled with little discoveries.
+                        <p class="about-intro-text">
+                            I love discovering how things work behind the scenes.
+                            For me, technology is not just about writing code,
+                            but also about exploring ideas, solving problems,
+                            and creating something meaningful.
                         </p>
 
                     </div>
 
-                    <!-- Informasi pribadi -->
-                    <div class="about-info-section">
-
-                        <div class="about-section-label">
-                            <span>✿</span>
-                            <h4 data-i18n="aboutInfoTitle">A Few Things About Me</h4>
-                        </div>
-
-                        <div class="about-info">
-
-                            <div class="info-item">
-                                <span class="info-icon">♡</span>
-                                <div>
-                                    <span data-i18n="aboutName">Name</span>
-                                    <strong>Avella Salsabella Hermawan</strong>
-                                </div>
-                            </div>
-
-                            <div class="info-item">
-                                <span class="info-icon">✧</span>
-                                <div>
-                                    <span data-i18n="aboutNickname">Nickname</span>
-                                    <strong>Avella / Avel / Vella / Ella</strong>
-                                </div>
-                            </div>
-
-                            <div class="info-item">
-                                <span class="info-icon">⌖</span>
-                                <div>
-                                    <span data-i18n="aboutBirth">Place of Birth</span>
-                                    <strong>Malang, Jawa Timur</strong>
-                                </div>
-                            </div>
-
-                            <div class="info-item">
-                                <span class="info-icon">⌂</span>
-                                <div>
-                                    <span data-i18n="aboutLiving">Currently Living</span>
-                                    <strong>Samarinda</strong>
-                                </div>
-                            </div>
-
-                            <div class="info-item info-item-wide">
-                                <span class="info-icon">✿</span>
-                                <div>
-                                    <span data-i18n="aboutInterests">Interests</span>
-                                    <strong>Machine Learning & Cyber Security</strong>
-                                </div>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <!-- Cerita tentang diri -->
+                    <!-- Bidang yang diminati -->
                     <div class="about-story">
 
                         <div class="about-section-label">
-                            <span>♡</span>
-                            <h4 data-i18n="aboutStoryTitle">My Little Story</h4>
+                            <span>✿</span>
+                            <h4>Fields That Inspire Me</h4>
                         </div>
 
-                        <p data-i18n="aboutParagraph1">
-                            I'm an Informatics student who enjoys exploring technology
-                            and discovering how things work behind the scenes. I like
-                            learning new concepts, experimenting with different tools,
-                            and challenging myself to understand how technology can
-                            be used to solve problems and create meaningful solutions.
-                        </p>
+                        <div class="about-interest-grid">
 
-                        <p data-i18n-html="aboutParagraph2">
-                            I'm particularly interested in <strong>Machine Learning,
-                            Artificial Intelligence (AI), and Cyber Security</strong>.
-                            I'm curious about how machines can learn from data, how AI
-                            can make technology smarter, and how digital systems can be
-                            protected from security threats. These interests motivate
-                            me to explore and deepen my knowledge in these fields.
-                        </p>
+                            <a href="#skills" class="about-interest-card">
+                                <span class="interest-icon">✿</span>
+                                <strong>Machine Learning</strong>
+                                <small>Discovering patterns through data.</small>
+                                <span class="interest-arrow">↗</span>
+                            </a>
 
-                        <p data-i18n="aboutParagraph3">
-                            This portfolio is a collection of my learning journey,
-                            projects, and experiences as I continue to grow in the
-                            world of technology. I'm always open to learning new things,
-                            exploring new possibilities, and improving myself along
-                            the way. ♡
-                        </p>
+                            <a href="#skills" class="about-interest-card">
+                                <span class="interest-icon">✧</span>
+                                <strong>Artificial Intelligence</strong>
+                                <small>Exploring intelligent technology.</small>
+                                <span class="interest-arrow">↗</span>
+                            </a>
+
+                            <a href="#skills" class="about-interest-card">
+                                <span class="interest-icon">⌑</span>
+                                <strong>Cyber Security</strong>
+                                <small>Learning to protect digital spaces.</small>
+                                <span class="interest-arrow">↗</span>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Cara belajar dan berkembang -->
+                    <div class="about-approach">
+
+                        <div class="about-section-label">
+                            <span>♡</span>
+                            <h4>How I Grow</h4>
+                        </div>
+
+                        <div class="about-approach-list">
+
+                            <div class="approach-item">
+                                <span>01</span>
+                                <div>
+                                    <strong>Explore</strong>
+                                    <p>Stay curious and discover new possibilities.</p>
+                                </div>
+                            </div>
+
+                            <div class="approach-item">
+                                <span>02</span>
+                                <div>
+                                    <strong>Experiment</strong>
+                                    <p>Learn by trying, building, and making mistakes.</p>
+                                </div>
+                            </div>
+
+                            <div class="approach-item">
+                                <span>03</span>
+                                <div>
+                                    <strong>Improve</strong>
+                                    <p>Keep growing through every experience.</p>
+                                </div>
+                            </div>
+
+                        </div>
 
                     </div>
 
                     <!-- Penutup -->
                     <div class="about-signature">
-                        <span data-i18n="aboutSignature">with curiosity,</span>
+                        <span>with curiosity,</span>
                         <strong>Avella ♡</strong>
                         <span class="signature-flower">✿</span>
                     </div>
@@ -689,42 +710,54 @@
 
                             <div class="skill-card">
                                 <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon python-icon" aria-hidden="true">🌸</div>
+                                <div class="skill-icon python-icon">
+                                    <img src="https://cdn.simpleicons.org/python" alt="Python Logo">
+                                </div>
                                 <h5>Python</h5>
                                 <span class="skill-type">Programming</span>
                             </div>
 
                             <div class="skill-card">
                                 <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon cpp-icon" aria-hidden="true">🌷</div>
+                                <div class="skill-icon cpp-icon">
+                                    <img src="https://cdn.simpleicons.org/cplusplus" alt="Cpp Logo">
+                                </div>
                                 <h5>C++</h5>
                                 <span class="skill-type">Programming</span>
                             </div>
 
                             <div class="skill-card">
                                 <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon java-icon" aria-hidden="true">🌻</div>
+                                <div class="skill-icon java-icon"> 
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java Logo">
+                                </div>
                                 <h5>Java</h5>
                                 <span class="skill-type">Programming</span>
                             </div>
 
                             <div class="skill-card">
                                 <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon html-icon" aria-hidden="true">🌼</div>
+                                <div class="skill-icon html-icon">                                     
+                                    <img src="https://cdn.simpleicons.org/html5" atl="Html Logo">
+                                </div>
                                 <h5>HTML</h5>
                                 <span class="skill-type">Markup</span>
                             </div>
 
                             <div class="skill-card">
                                 <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon css-icon" aria-hidden="true">🌹</div>
+                                <div class="skill-icon css-icon">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS Logo">                                
+                                </div>
                                 <h5>CSS</h5>
                                 <span class="skill-type">Styling</span>
                             </div>
 
                             <div class="skill-card">
                                 <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon js-icon" aria-hidden="true">🪻</div>
+                                <div class="skill-icon js-icon">
+                                    <img src="https://cdn.simpleicons.org/javascript" atl="Js Logo">
+                                </div>
                                 <h5>JavaScript</h5>
                                 <span class="skill-type">Programming</span>
                             </div>
@@ -753,49 +786,63 @@
 
                             <div class="skill-card">
                                 <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon vscode-icon" aria-hidden="true">🌿</div>
+                                <div class="skill-icon vscode-icon">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code Logo">
+                                </div>
                                 <h5>VS Code</h5>
                                 <span class="skill-type">Code Editor</span>
                             </div>
 
                             <div class="skill-card">
                                 <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon git-icon" aria-hidden="true">🍃</div>
+                                <div class="skill-icon git-icon">
+                                    <img src="https://cdn.simpleicons.org/git" atl="Git Logo">
+                                </div>
                                 <h5>Git</h5>
                                 <span class="skill-type">Version Control</span>
                             </div>
 
                             <div class="skill-card">
                                 <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon github-icon" aria-hidden="true">🌱</div>
+                                <div class="skill-icon github-icon">
+                                    <img src="https://cdn.simpleicons.org/github" atl="Github Logo">
+                                </div>
                                 <h5>GitHub</h5>
                                 <span class="skill-type">Repository</span>
                             </div>
 
                             <div class="skill-card">
                                 <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon mysql-icon" aria-hidden="true">🪷</div>
+                                <div class="skill-icon mysql-icon">
+                                    <img src="https://cdn.simpleicons.org/mysql" atl="Mysql Logo">
+                                </div>
                                 <h5>MySQL</h5>
                                 <span class="skill-type">Database</span>
                             </div>
 
                             <div class="skill-card">
                                 <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon flutter-icon" aria-hidden="true">🌴</div>
+                                <div class="skill-icon flutter-icon">
+                                    <img src="https://cdn.simpleicons.org/flutter" atl="Flutter Logo">
+                                </div>
                                 <h5>Flutter</h5>
                                 <span class="skill-type">Framework</span>
                             </div>
 
                             <div class="skill-card">
                                 <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon colab-icon" aria-hidden="true">🪴</div>
+                                <div class="skill-icon colab-icon">
+                                    <img src="https://cdn.simpleicons.org/googlecolab" atl="GoogleColab Logo">
+                                </div>
                                 <h5>Google Colab</h5>
                                 <span class="skill-type">Notebook</span>
                             </div>
 
                             <div class="skill-card">
                                 <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon processing-icon" aria-hidden="true">🌺</div>
+                                <div class="skill-icon processing-icon">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/processing/processing-original.svg" alt="Processing Logo">
+                                </div>
                                 <h5>Processing</h5>
                                 <span class="skill-type">Creative Coding</span>
                             </div>
@@ -824,28 +871,36 @@
 
                             <div class="skill-card">
                                 <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon numpy-icon" aria-hidden="true">🌾</div>
+                                <div class="skill-icon numpy-icon">
+                                    <img src="https://cdn.simpleicons.org/numpy" atl="Numpy Logo">
+                                </div>
                                 <h5>NumPy</h5>
                                 <span class="skill-type">Python Library</span>
                             </div>
 
                             <div class="skill-card">
                                 <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon pandas-icon" aria-hidden="true">🥕</div>
+                                <div class="skill-icon pandas-icon">
+                                    <img src="https://cdn.simpleicons.org/pandas" atl="Pandas Logo">
+                                </div>
                                 <h5>Pandas</h5>
                                 <span class="skill-type">Python Library</span>
                             </div>
 
                             <div class="skill-card">
                                 <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon tensorflow-icon" aria-hidden="true">☘️</div>
+                                <div class="skill-icon tensorflow-icon">
+                                    <img src="https://cdn.simpleicons.org/tensorflow" atl="TensorFlow Logo">
+                                </div>
                                 <h5>TensorFlow</h5>
                                 <span class="skill-type">ML Framework</span>
                             </div>
 
                             <div class="skill-card">
                                 <span class="skill-card-flower">✿</span>
-                                <div class="skill-icon keras-icon" aria-hidden="true">🥀</div>
+                                <div class="skill-icon keras-icon">
+                                    <img src="https://cdn.simpleicons.org/keras" atl="Keras Logo">
+                                </div>
                                 <h5>Keras</h5>
                                 <span class="skill-type">Deep Learning</span>
                             </div>
@@ -878,7 +933,9 @@
 
                         <!-- INDONESIAN -->
                         <div class="language-card">
-                            <div class="language-flag" aria-hidden="true">🌸</div>
+                            <div class="language-flag">
+                                <img src="https://flagcdn.com/w80/id.png" alt="Bendera Indonesia">
+                            </div> 
 
                             <div class="language-info">
                                 <h4>Bahasa Indonesia</h4>
@@ -892,8 +949,9 @@
 
                         <!-- ENGLISH -->
                         <div class="language-card">
-                            <div class="language-flag" aria-hidden="true">🌸</div>
-
+                            <div class="language-flag">
+                                <img src="https://flagcdn.com/w80/gb.png" alt="Bendera Inggris">
+                            </div>
                             <div class="language-info">
                                 <h4>English</h4>
                                 <span data-i18n="languageEnglish">

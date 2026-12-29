@@ -1300,28 +1300,129 @@ button {
     overflow-wrap: anywhere;
 }
 
+
 /* ========================================
-   ABOUT STORY
+   ABOUT STORY & INTERESTS
 ======================================== */
 
 .about-story {
-    margin-top: 35px;
+    margin-top: 30px;
 }
 
-.about-story p {
-    margin: 0 0 16px;
-    color: #88747c;
+/* Judul bagian */
+.about-story .about-section-label {
+    margin-bottom: 18px;
+}
+
+/* Interest Cards */
+.about-interest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-top: 18px;
+}
+
+.about-interest-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 20px 15px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid #eed5df;
+    border-radius: 18px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.3s ease;
+}
+
+.about-interest-card:hover {
+    transform: translateY(-7px);
+    background: #fff0f5;
+    border-color: #e6a8bd;
+    box-shadow: 0 12px 25px rgba(190, 120, 150, 0.15);
+}
+
+.interest-icon {
+    font-size: 25px;
+    color: #d88da9;
+    transition: transform 0.3s ease;
+}
+
+.about-interest-card:hover .interest-icon {
+    transform: rotate(15deg) scale(1.2);
+}
+
+.about-interest-card strong {
     font-size: 14px;
-    line-height: 1.95;
-    text-align: justify;
-}
-
-.about-story strong {
     color: #bd7892;
-    font-weight: 600;
 }
 
-/* Signature */
+.about-interest-card small {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.interest-arrow {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    color: #d88da9;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.about-interest-card:hover .interest-arrow {
+    opacity: 1;
+}
+
+/* ========================================
+   ABOUT ACTION BUTTONS
+======================================== */
+
+.about-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 28px;
+}
+
+.about-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 21px;
+    background: #d994ae;
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.about-button:hover {
+    background: #c87999;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(190, 120, 150, 0.2);
+}
+
+.about-text-link {
+    color: var(--text);
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.about-text-link:hover {
+    color: #d88da9;
+}
+
+/* ========================================
+   SIGNATURE
+======================================== */
+
 .about-signature {
     display: flex;
     align-items: center;
@@ -1382,6 +1483,10 @@ button {
     .about-image-frame {
         height: 420px;
     }
+
+    .about-interest-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* ========================================
@@ -1418,9 +1523,74 @@ button {
         font-size: 30px;
     }
 
-    .about-story p {
-        text-align: left;
+    .about-interest-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
+
+    .about-actions {
+        gap: 15px;
+    }
+}
+
+
+/* ========================================
+   ABOUT APPROACH - HOW I GROW
+======================================== */
+
+.about-approach {
+    margin-top: 30px;
+}
+
+.about-approach .about-section-label {
+    margin-bottom: 18px;
+}
+
+.about-approach-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.approach-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 14px 17px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid #eed5df;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.approach-item:hover {
+    transform: translateX(6px);
+    background: #fff0f5;
+    border-color: #e6a8bd;
+}
+
+.approach-item > span {
+    display: grid;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    background: #f8e5ed;
+    color: #c27e99;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.approach-item strong {
+    color: #bd7892;
+    font-size: 14px;
+}
+
+.approach-item p {
+    margin: 5px 0 0;
+    color: #88747c;
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 /* ========================================
@@ -1458,8 +1628,13 @@ button {
         font-size: 27px;
     }
 
-    .about-story p {
-        font-size: 14px;
+    .about-interest-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-actions {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
 
@@ -1475,6 +1650,7 @@ button {
         transition: none !important;
     }
 }
+
 
 
 /* ========================================
@@ -2210,11 +2386,12 @@ button {
 }
 
 
+
 /* ========================================
-   BOTANICAL SKILL ILLUSTRATIONS
+   ORIGINAL TECHNOLOGY LOGOS
 ======================================== */
 
-/* Dasar ilustrasi bunga dan tanaman */
+/* Container logo */
 .skill-icon {
     position: relative;
     display: grid;
@@ -2222,16 +2399,21 @@ button {
     height: 65px;
     flex-shrink: 0;
     place-items: center;
-    border-radius: 50%;
     background: transparent;
-    font-size: 37px;
-    line-height: 1;
-    filter: drop-shadow(0 5px 5px rgba(125, 90, 100, 0.12));
+    filter: drop-shadow(0 4px 5px rgba(125, 90, 100, 0.10));
     animation: botanicalFloat 4s ease-in-out infinite;
     transition: transform 0.4s ease;
 }
 
-/* Setiap kartu memiliki waktu animasi berbeda */
+/* Gambar logo asli */
+.skill-icon img {
+    display: block;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+/* Animasi berbeda setiap kartu */
 .skill-card:nth-child(2) .skill-icon {
     animation-delay: 0.4s;
 }
@@ -2252,24 +2434,24 @@ button {
     animation-delay: 2s;
 }
 
-/* Efek ketika kartu disentuh */
+/* Efek hover */
 .skill-card:hover .skill-icon {
-    transform: translateY(-7px) rotate(12deg) scale(1.15);
+    transform: translateY(-7px) scale(1.12);
     animation-play-state: paused;
 }
 
 /* Animasi melayang */
 @keyframes botanicalFloat {
     0%, 100% {
-        transform: translateY(0) rotate(-4deg);
+        transform: translateY(0);
     }
 
     50% {
-        transform: translateY(-6px) rotate(5deg);
+        transform: translateY(-6px);
     }
 }
 
-/* Warna dekorasi bunga pada kartu */
+/* Dekorasi bunga kecil tetap dipertahankan */
 .skill-card-flower {
     position: absolute;
     top: 9px;
@@ -2292,29 +2474,14 @@ button {
     color: #b97687;
 }
 
-/* Background lembut sesuai karakter ilustrasi */
-.python-icon {
-    background: radial-gradient(circle, #f8e5ed, transparent 72%);
-}
-
-.cpp-icon {
-    background: radial-gradient(circle, #f9e5e9, transparent 72%);
-}
-
-.java-icon {
-    background: radial-gradient(circle, #f8efd9, transparent 72%);
-}
-
-.html-icon {
-    background: radial-gradient(circle, #fbe9df, transparent 72%);
-}
-
-.css-icon {
-    background: radial-gradient(circle, #f5e4ed, transparent 72%);
-}
-
+/* Background lembut setiap kategori */
+.python-icon,
+.cpp-icon,
+.java-icon,
+.html-icon,
+.css-icon,
 .js-icon {
-    background: radial-gradient(circle, #eee6f4, transparent 72%);
+    background: radial-gradient(circle, #f8e5ed, transparent 72%);
 }
 
 .vscode-icon,
@@ -2409,7 +2576,13 @@ button {
     place-items: center;
     border-radius: 50%;
     background: #f8e9ec;
-    font-size: 27px;
+}
+
+.language-flag img {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
 .language-info {
@@ -2599,6 +2772,11 @@ button {
     .skill-icon {
         width: 47px;
         height: 47px;
+    }
+
+    .skill-icon img {
+        width: 38px;
+        height: 38px;
     }
 
     .skill-card h5 {
@@ -3975,5 +4153,330 @@ button {
     .flower-cursor,
     .cursor-petal {
         display: none;
+    }
+}
+
+
+/* ========================================
+   BLOOMING GARDEN LOADING SCREEN
+======================================== */
+
+.garden-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at center,
+        #fffafd 0%,
+        #fff0f5 55%,
+        #f9dfe9 100%);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.garden-loader.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+/* ========================================
+   BLOOMING FLOWER
+======================================== */
+
+.bloom-flower {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    animation: flowerAppear 1s ease forwards;
+}
+
+.bloom-petal {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 43px;
+    height: 58px;
+    background: linear-gradient(
+        145deg,
+        #f8c9da,
+        #e99bb9
+    );
+    border-radius: 50% 50% 45% 45%;
+    transform-origin: center 100%;
+    opacity: 0;
+    box-shadow: 0 3px 12px rgba(195, 115, 150, 0.12);
+    animation: petalBloom 1.2s ease forwards;
+}
+
+.petal-one {
+    transform: translate(-50%, -100%) rotate(0deg);
+    animation-delay: 0.2s;
+}
+
+.petal-two {
+    transform: translate(-50%, -100%) rotate(60deg);
+    animation-delay: 0.35s;
+}
+
+.petal-three {
+    transform: translate(-50%, -100%) rotate(120deg);
+    animation-delay: 0.5s;
+}
+
+.petal-four {
+    transform: translate(-50%, -100%) rotate(180deg);
+    animation-delay: 0.65s;
+}
+
+.petal-five {
+    transform: translate(-50%, -100%) rotate(240deg);
+    animation-delay: 0.8s;
+}
+
+.petal-six {
+    transform: translate(-50%, -100%) rotate(300deg);
+    animation-delay: 0.95s;
+}
+
+.bloom-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 25px;
+    height: 25px;
+    background: radial-gradient(circle, #fff0a8, #e9b85e);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    animation: centerBloom 0.6s ease 1.2s forwards;
+    box-shadow: 0 0 18px rgba(232, 187, 105, 0.35);
+}
+
+/* ========================================
+   FALLING PETALS
+======================================== */
+
+.falling-petals {
+    position: absolute;
+    inset: -180px -220px;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.fall-petal {
+    position: absolute;
+    top: -50px;
+    color: #df9db6;
+    font-size: 23px;
+    opacity: 0;
+    animation: petalFall 4.5s linear infinite;
+}
+
+.fall-one {
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.fall-two {
+    left: 18%;
+    animation-delay: 1.2s;
+    font-size: 18px;
+}
+
+.fall-three {
+    left: 32%;
+    animation-delay: 2.3s;
+}
+
+.fall-four {
+    left: 48%;
+    animation-delay: 0.7s;
+}
+
+.fall-five {
+    left: 65%;
+    animation-delay: 1.8s;
+    font-size: 19px;
+}
+
+.fall-six {
+    left: 78%;
+    animation-delay: 0.4s;
+}
+
+.fall-seven {
+    left: 90%;
+    animation-delay: 2.7s;
+}
+
+.fall-eight {
+    left: 57%;
+    animation-delay: 3.1s;
+    font-size: 17px;
+}
+
+/* ========================================
+   LOADING TEXT
+======================================== */
+
+.loader-text {
+    text-align: center;
+    animation: textAppear 1s ease 1s both;
+}
+
+.loader-text h2 {
+    margin: 0;
+    color: #c77e9b;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-style: italic;
+}
+
+.loader-text p {
+    margin-top: 8px;
+    color: #a98b95;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* ========================================
+   PROGRESS BAR
+======================================== */
+
+.loader-progress {
+    width: 150px;
+    height: 4px;
+    overflow: hidden;
+    background: #f0d5e0;
+    border-radius: 20px;
+}
+
+.loader-progress span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #e9a9c1, #c77e9b);
+    border-radius: 20px;
+    animation: progressBloom 3s ease forwards;
+}
+
+/* ========================================
+   KEYFRAMES
+======================================== */
+
+@keyframes flowerAppear {
+    from {
+        transform: scale(0.5) rotate(-30deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes petalBloom {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -100%) rotate(var(--rotation, 0deg)) scale(0.1);
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes centerBloom {
+    to {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes petalFall {
+    0% {
+        top: -50px;
+        opacity: 0;
+        transform: translateX(0) rotate(0deg);
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    85% {
+        opacity: 0.7;
+    }
+
+    100% {
+        top: 110%;
+        opacity: 0;
+        transform: translateX(70px) rotate(360deg);
+    }
+}
+
+@keyframes textAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes progressBloom {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+    .bloom-flower {
+        transform: scale(0.85);
+    }
+
+    .loader-text h2 {
+        font-size: 27px;
+    }
+
+    .falling-petals {
+        inset: -100px -80px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .garden-loader *,
+    .garden-loader *::before,
+    .garden-loader *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }

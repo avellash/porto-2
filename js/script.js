@@ -1250,3 +1250,36 @@ if (galleryMain) {
         }
     }, { passive: true });
 }
+
+
+/* ========================================
+   BLOOMING GARDEN LOADER
+   Muncul sekali dalam satu sesi tab
+======================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const loader = document.getElementById("garden-loader");
+
+    if (!loader) return;
+
+    // Cek apakah loading sudah pernah muncul
+    if (sessionStorage.getItem("gardenLoaderShown")) {
+        loader.classList.add("loader-hidden");
+        return;
+    }
+
+    // Simpan status loading
+    sessionStorage.setItem("gardenLoaderShown", "true");
+
+    // Tunggu halaman selesai dimuat
+    window.addEventListener("load", () => {
+
+        // Durasi minimal agar animasi terlihat
+        setTimeout(() => {
+            loader.classList.add("loader-hidden");
+        }, 3200);
+
+    });
+
+});

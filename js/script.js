@@ -1464,3 +1464,170 @@ copyEmailButton?.addEventListener("click", async () => {
     }
 
 });
+
+/* ==========================================
+   CUSTOM FLOWER CURSOR
+   Kursor bunga dan kelopak berjatuhan
+========================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const flowerCursor = document.getElementById("flower-cursor");
+
+    // Hentikan jika elemen kursor tidak ditemukan
+    if (!flowerCursor) return;
+
+    // Periksa apakah perangkat menggunakan mouse
+    const hasMouse = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    // Hormati pengaturan pengurangan animasi
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!hasMouse || reduceMotion) return;
+
+    let lastPetalTime = 0;
+
+    // Warna kelopak bunga
+    const petalColors = [
+        "#E9B8D0",
+        "#DDB6E8",
+        "#F3C7D8",
+        "#F5DDAA",
+        "#C9D9B8"
+    ];
+
+    // Elemen yang bisa diklik
+    const clickableElements = [
+        "a",
+        "button",
+        "input",
+        "select",
+        "textarea",
+        "[role='button']",
+        ".level",
+        ".level-item",
+        ".project-card",
+        ".skill-card",
+        ".modal-close",
+        ".modal-cancel"
+    ].join(", ");
+
+    // ======================================
+    // GERAKAN KURSOR
+    // ======================================
+
+    document.addEventListener("mousemove", (event) => {
+
+        const mouseX = event.clientX;
+        const mouseY = event.clientY;
+
+        flowerCursor.style.left = `${mouseX}px`;
+        flowerCursor.style.top = `${mouseY}px`;
+
+        flowerCursor.classList.add("visible");
+
+        // Batasi jumlah kelopak yang muncul
+        const currentTime = Date.now();
+
+        if (currentTime - lastPetalTime < 65) return;
+
+        lastPetalTime = currentTime;
+
+        createFallingPetal(mouseX, mouseY);
+    });
+
+    // Sembunyikan kursor ketika keluar halaman
+    document.addEventListener("mouseout", (event) => {
+        if (!event.relatedTarget) {
+            flowerCursor.classList.remove("visible");
+            flowerCursor.classList.remove("hovering");
+        }
+    });
+
+    document.addEventListener("mouseenter", () => {
+        flowerCursor.classList.add("visible");
+    });
+
+    // ======================================
+    // PERUBAHAN KURSOR SAAT HOVER
+    // ======================================
+
+    document.addEventListener("mouseover", (event) => {
+
+        const target = event.target.closest(clickableElements);
+
+        if (target) {
+            flowerCursor.classList.add("hovering");
+        }
+    });
+
+    document.addEventListener("mouseout", (event) => {
+
+        const target = event.target.closest(clickableElements);
+        const nextTarget = event.relatedTarget;
+
+        if (
+            target &&
+            (!nextTarget || !nextTarget.closest(clickableElements))
+        ) {
+            flowerCursor.classList.remove("hovering");
+        }
+    });
+
+    // ======================================
+    // EFEK KETIKA DIKLIK
+    // ======================================
+
+    document.addEventListener("mousedown", () => {
+        flowerCursor.classList.add("clicking");
+    });
+
+    document.addEventListener("mouseup", () => {
+        flowerCursor.classList.remove("clicking");
+    });
+
+    // ======================================
+    // MEMBUAT KELOPAK BERJATUHAN
+    // ======================================
+
+    function createFallingPetal(x, y) {
+
+        const petal = document.createElement("span");
+
+        petal.classList.add("falling-petal");
+
+        // Pilih warna kelopak secara acak
+        const randomColor = petalColors[
+            Math.floor(Math.random() * petalColors.length)
+        ];
+
+        petal.style.background = randomColor;
+
+        // Posisi awal kelopak
+        petal.style.left = `${x + (Math.random() * 16 - 8)}px`;
+        petal.style.top = `${y + 8}px`;
+
+        // Arah jatuh dan putaran acak
+        petal.style.setProperty(
+            "--petal-x",
+            `${Math.random() * 70 - 35}px`
+        );
+
+        petal.style.setProperty(
+            "--petal-rotate",
+            `${Math.random() * 360 - 180}deg`
+        );
+
+        document.body.appendChild(petal);
+
+        // Hapus kelopak setelah animasi selesai
+        petal.addEventListener("animationend", () => {
+            petal.remove();
+        });
+    }
+
+});

@@ -208,7 +208,6 @@ button {
     margin: 0 auto;
 }
 
-
 /* ==========================================
    6. WELCOME SECTION
    Judul dan petunjuk untuk pengunjung
@@ -284,6 +283,122 @@ button {
     color: #887496;
 }
 
+/* ==========================================
+   ANIMASI WELCOME
+========================================== */
+
+@keyframes welcomeFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes welcomeTextIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flowerFloat {
+    0%, 100% {
+        transform: rotate(-10deg) translateY(0);
+    }
+    50% {
+        transform: rotate(10deg) translateY(-7px);
+    }
+}
+
+@keyframes welcomeUnderline {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes guideFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes beeFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-6px) rotate(5deg);
+    }
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 600px) {
+    .welcome-section {
+        padding: 25px 15px;
+    }
+
+    .welcome-decoration {
+        font-size: 42px;
+    }
+
+    .welcome-subtitle {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .welcome-section h1 {
+        font-size: 34px;
+    }
+
+    .welcome-description {
+        font-size: 14px;
+    }
+
+    .guide-note {
+        padding: 14px 16px;
+        gap: 10px;
+    }
+
+    .guide-note span {
+        font-size: 25px;
+    }
+
+    .guide-note p {
+        font-size: 12px;
+    }
+}
+
+/* Mengurangi animasi jika pengguna mengaktifkan pengaturan tersebut */
+@media (prefers-reduced-motion: reduce) {
+    .welcome-section,
+    .welcome-decoration,
+    .welcome-subtitle,
+    .welcome-section h1,
+    .welcome-description,
+    .guide-note,
+    .guide-note span {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .welcome-section h1 span::after {
+        transform: scaleX(1);
+    }
+}
 
 /* ==========================================
    7. GARDEN SECTION
@@ -1389,7 +1504,8 @@ button {
     pointer-events: auto;
 }
 
-/* Kotak utama modal */
+
+/* Kotak utama popup About */
 .about-modal-content {
     position: relative;
 
@@ -1402,9 +1518,10 @@ button {
     overflow-y: auto;
     overflow-x: hidden;
 
-    background: #FFF7F8;
+    /* Background soft pink */
+    background: #FFF0F5;
 
-    border: 2px solid #F3D5DE;
+    border: 2px solid #F2D3E0;
     border-radius: 28px;
 
     box-shadow:
@@ -1412,7 +1529,6 @@ button {
         inset 0 0 30px rgba(255, 255, 255, 0.7);
 
     transform: translateY(35px) scale(0.94);
-
     transition: transform 0.4s ease;
 }
 
@@ -1866,25 +1982,32 @@ button {
    Tema: Pastel School Scrapbook
 ===================================== */
 
+/* Kotak utama popup Education */
 .education-modal-content {
     width: min(900px, 94%);
     max-height: 90vh;
+
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
+
     scrollbar-width: thin;
-    scrollbar-color: #dfbfd8 #fff4f8;
+    scrollbar-color: #c9c2e2 #f1f0fa;
 
     padding: 45px;
-    background:
-        radial-gradient(circle at 5% 8%, #fce8f1 0, transparent 18%),
-        radial-gradient(circle at 95% 35%, #eee7ff 0, transparent 20%),
-        #fffafd;
 
-    border: 1px solid #eadcf2;
+    /* Background sage pastel */
+    background:
+        radial-gradient(circle at 5% 8%, #e9e4f8 0, transparent 20%),
+        radial-gradient(circle at 95% 90%, #f8e8f1 0, transparent 22%),
+        #f1f0fa;
+
+    border: 1px solid #ded9ef;
     border-radius: 28px;
+
     position: relative;
-    box-shadow: 0 20px 60px rgba(112, 83, 125, 0.13);
+
+    box-shadow: 0 20px 55px rgba(105, 93, 145, 0.13);
 }
 
 .education-modal-content::-webkit-scrollbar {
@@ -2448,26 +2571,37 @@ button {
     }
 }
 
-
 /* =====================================
    SKILLS MODAL
    Magical Lavender Theme
 ===================================== */
 
+
+/* Kotak utama popup Skills */
 .skills-modal-content {
     width: min(900px, 94%);
     max-height: 90vh;
+
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
+
     scrollbar-width: thin;
-    scrollbar-color: #d9bddf #fff4f8;
+    scrollbar-color: #c6d4b7 #f1f5e9;
 
     padding: 42px;
-    background: #fffafd;
-    border: 1px solid #eadcf2;
+
+    /* Background soft lilac */
+    background:
+        radial-gradient(circle at 5% 8%, #e5eedb 0, transparent 20%),
+        radial-gradient(circle at 95% 35%, #e8e6f5 0, transparent 22%),
+        #f1f5e9;
+
+    border: 1px solid #d8e3cd;
     border-radius: 25px;
+
     position: relative;
+    box-shadow: 0 20px 60px rgba(91, 112, 77, 0.15);
 }
 
 /* Scrollbar Chrome dan Edge */
@@ -2880,11 +3014,40 @@ button {
    POPUP PROYEK
 ======================================== */
 
+/* Kotak utama popup Projects */
 .projects-modal-content {
     width: min(1050px, 94%);
     max-height: 90vh;
+
+    overflow-x: hidden;
     overflow-y: auto;
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #e5cdb2 #fff5e9;
+
     padding: 45px;
+
+    /* Background cream peach */
+    background:
+        radial-gradient(
+            circle at 5% 5%,
+            #fbe8d8 0,
+            transparent 20%
+        ),
+        radial-gradient(
+            circle at 95% 90%,
+            #f8e9ed 0,
+            transparent 22%
+        ),
+        #fff5e9;
+
+    border: 1px solid #f0dfce;
+    border-radius: 28px;
+
+    position: relative;
+
+    box-shadow: 0 20px 60px rgba(133, 103, 76, 0.15);
 }
 
 /* Judul bagian proyek */
@@ -3928,4 +4091,128 @@ button {
 
 .contact-garden .garden-sun {
     z-index: 0;
+}
+
+
+/* ==========================================
+   CUSTOM FLOWER CURSOR
+========================================== */
+
+/* Kursor bunga */
+#flower-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 30px;
+    height: 30px;
+
+    pointer-events: none;
+    z-index: 99999;
+
+    transform: translate(-50%, -50%);
+    opacity: 0;
+
+    transition: opacity 0.2s ease;
+}
+
+#flower-cursor svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 2px 3px rgba(150, 100, 130, 0.2));
+}
+
+/* Kursor terlihat ketika mouse masuk halaman */
+#flower-cursor.visible {
+    opacity: 1;
+}
+
+/* Sembunyikan kursor bawaan di perangkat mouse */
+@media (hover: hover) and (pointer: fine) {
+    body,
+    body * {
+        cursor: none !important;
+    }
+}
+
+/* ==========================================
+   KELopak BUNGA BERJATUHAN
+========================================== */
+
+.falling-petal {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 11px;
+    height: 16px;
+
+    border-radius: 80% 20% 70% 30%;
+
+    pointer-events: none;
+    z-index: 99998;
+
+    animation: petalFall 1.2s ease-out forwards;
+}
+
+/* Animasi kelopak */
+@keyframes petalFall {
+    0% {
+        opacity: 0.9;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+
+    40% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(var(--petal-x), 65px)
+            rotate(var(--petal-rotate))
+            scale(0.5);
+    }
+}
+
+/* Matikan efek pada perangkat yang tidak memakai mouse */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+    #flower-cursor {
+        display: none;
+    }
+
+    .falling-petal {
+        display: none;
+    }
+}
+
+/* ==========================================
+   INTERAKSI KURSOR BUNGA
+========================================== */
+
+/* Saat diarahkan ke elemen yang bisa diklik */
+#flower-cursor.hovering {
+    width: 40px;
+    height: 40px;
+    transform: translate(-50%, -50%) rotate(15deg) scale(1.1);
+    filter: drop-shadow(0 3px 6px rgba(190, 125, 170, 0.35));
+}
+
+#flower-cursor.hovering svg g {
+    fill: #E99BC2;
+}
+
+/* Saat bunga ditekan */
+#flower-cursor.clicking {
+    transform: translate(-50%, -50%) scale(0.7);
+}
+
+/* Transisi perubahan bentuk */
+#flower-cursor {
+    transition:
+        width 0.2s ease,
+        height 0.2s ease,
+        transform 0.15s ease,
+        opacity 0.2s ease,
+        filter 0.2s ease;
 }

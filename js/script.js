@@ -969,7 +969,14 @@ const projectData = {
         extra: "Proyek Pengembangan Aplikasi · 2026",
 
         images: [
-            "assets/images/projects/app.png"
+            "assets/images/projects/app.png",
+            "assets/images/projects/appa.png",
+            "assets/images/projects/appb.png",
+            "assets/images/projects/appc.png",
+            "assets/images/projects/appd.png",
+            "assets/images/projects/appe.png",
+            "assets/images/projects/appf.png",
+            "assets/images/projects/appg.png"
         ],
 
         links: []
@@ -1007,7 +1014,14 @@ const projectData = {
         extra: "Proyek E-Commerce · 2026",
 
         images: [
-            "assets/images/projects/illit-store.png"
+            "assets/images/projects/illit-store.png",
+            "assets/images/projects/illit-store1.png",
+            "assets/images/projects/illit-store2.png",
+            "assets/images/projects/illit-store3.png",
+            "assets/images/projects/illit-store4.png",
+            "assets/images/projects/illit-store5.png",
+            "assets/images/projects/illit-store6.png"
+
         ],
 
         links: []

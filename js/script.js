@@ -924,7 +924,9 @@ const projectData = {
         extra: "Proyek Pembelajaran Mesin · 2026",
 
         images: [
-            "assets/images/projects/cnn.png"
+            "assets/images/projects/cnn.png",
+            "assets/images/projects/cnn1.png",
+            "assets/images/projects/cnn2.png"
         ],
 
         links: [
@@ -1005,11 +1007,7 @@ const projectData = {
         extra: "Proyek E-Commerce · 2026",
 
         images: [
-            "assets/images/projects/illit-store/cover.png",
-            "assets/images/projects/illit-store/homepage.png",
-            "assets/images/projects/illit-store/catalog.png",
-            "assets/images/projects/illit-store/queue.png",
-            "assets/images/projects/illit-store/dark-mode.png"
+            "assets/images/projects/illit-store.png"
         ],
 
         links: []
@@ -1044,10 +1042,11 @@ const projectData = {
         extra: "Proyek Pengembangan Web · 2025",
 
         images: [
-            "assets/images/projects/iland/cover.png",
-            "assets/images/projects/iland/homepage.png",
-            "assets/images/projects/iland/participant.png",
-            "assets/images/projects/iland/performance.png"
+            "assets/images/projects/iland.png",
+            "assets/images/projects/iland1.png",
+            "assets/images/projects/iland2.png",
+            "assets/images/projects/iland3.png",
+            "assets/images/projects/iland4.png"
         ],
 
         links: [
